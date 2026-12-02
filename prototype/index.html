@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Dental · prototype</title>
+<style>
+:root{--ink:#11181F;--mute:#5E6872;--soft:#8A949F;--line:rgba(17,24,31,.08);--red:#D93A52;--green:#2E9E62;--steel:rgb(46,98,140);--tb:rgb(187,198,207)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#E4E8ED;font-family:-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;gap:56px}
+/* side panel */
+.side{width:300px;flex:0 0 300px;align-self:center}
+.side h1{margin:0 0 6px;font:700 26px/1.15 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em}
+.side p{margin:0 0 22px;color:var(--mute);font-size:15px;line-height:1.45}
+.side h4{margin:22px 0 10px;font:600 13px system-ui;color:var(--soft)}
+.scn{display:flex;flex-direction:column;gap:8px}
+.scn button{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);font:500 15px system-ui;color:var(--ink)}
+.scn button b{flex:0 0 26px;height:26px;border-radius:13px;display:grid;place-items:center;font:600 13px system-ui;background:#fff;color:var(--mute);box-shadow:0 0 0 1px rgba(120,132,145,.25)}
+.scn button.on{background:#fff;box-shadow:0 6px 16px rgba(17,24,31,.08),inset 0 0 0 1px #fff}
+.scn button.on b{background:#1E252C;color:#fff;box-shadow:none}
+.hint{font-size:14px;line-height:1.5;color:var(--mute);margin:0;padding-left:18px}
+.hint li{margin-bottom:4px}
+.reset{margin-top:14px;font:500 14px system-ui;color:var(--steel)}
+.side-tg{display:none}
+/* phone */
+.phone-wrap{flex:0 0 auto;position:relative}
+.phone{position:relative;width:390px;height:844px;border-radius:50px;overflow:hidden;background:#E9ECF0;box-shadow:0 0 0 10px #151A20,0 0 0 11px #3A424B,0 40px 80px rgba(17,24,31,.28);transform-origin:center center;isolation:isolate}
+.island{position:absolute;z-index:60;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#0B0E12}
+.scr{position:absolute;inset:0;overflow:hidden;background:url(assets/bg-caustic.webp) center/cover,#E8EBEF}
+.scr.dk{background:var(--tb)}
+.scr.in{animation:fadeIn .22s ease}
+.scr.push{animation:pushIn .32s cubic-bezier(.2,.8,.2,1)}
+.scr.pop{animation:popIn .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes fadeIn{from{opacity:.0}to{opacity:1}}
+@keyframes pushIn{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes popIn{from{transform:translateX(-50px);opacity:0}to{transform:none;opacity:1}}
+.sb{position:absolute;z-index:50;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:4px 34px 0 40px;font:600 17px system-ui;pointer-events:none}
+.sb i{display:flex;gap:6px;align-items:center}
+.ttl{position:absolute;z-index:6;left:22px;right:22px}
+.ttl h2{margin:0;font:700 30px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em}
+.ttl p{margin:5px 0 0;font-size:16px;color:var(--mute)}
+.dk .ttl p{color:rgb(62,72,84)}
+.x{position:absolute;background-size:contain;background-repeat:no-repeat;background-position:center}
+/* glass */
+.lg{position:absolute;isolation:isolate;-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+ background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.58));
+ box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.35),0 18px 40px rgba(17,24,31,.10),0 2px 6px rgba(17,24,31,.05)}
+.lg::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 18%,rgba(255,255,255,.55) 30%,rgba(255,255,255,0) 44%),linear-gradient(155deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 28%,rgba(255,255,255,0) 74%,rgba(255,255,255,.3) 100%)}
+.lg::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;padding:1.6px;background:linear-gradient(135deg,#fff 0%,#C9D0D7 22%,rgba(255,255,255,.15) 45%,#AEB6BF 70%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.card{left:16px;right:16px;z-index:8;border-radius:30px;padding:18px 20px}
+.lbl{font:600 15px system-ui;color:var(--mute)}
+.big{font:700 25px/1.15 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.015em;margin-top:4px}
+.big.tr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.big.tr b{font:700 22px system-ui;font-variant-numeric:tabular-nums}
+.sub{font-size:16px;color:var(--mute);margin-top:4px;line-height:1.38}
+.btns{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;height:52px;border-radius:26px;color:#fff;font:600 17px system-ui;background:linear-gradient(180deg,#46505B 0%,#262E36 55%,#1B2229 100%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.45),0 0 0 1.5px rgba(214,220,226,.9),0 0 0 2.5px rgba(120,130,140,.35),0 10px 22px rgba(17,24,31,.24);transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.alt{flex:0 0 auto;padding:0 22px;color:var(--ink);background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.7));box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px rgba(190,198,206,.9),0 6px 14px rgba(17,24,31,.08)}
+.btn.sm{flex:0 0 auto;height:44px;padding:0 20px;font-size:16px}
+.dot,.ok,.gd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:7px;vertical-align:2px}
+.ok{background:var(--green)}.gd{background:var(--soft)}
+.pin{position:absolute;z-index:6;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px rgba(217,58,82,.22),inset 0 0 0 1.5px #fff}
+.pin.fill{background:#fff;box-shadow:0 0 0 6px rgba(46,158,98,.2),inset 0 0 0 2.5px var(--green)}
+.tag{z-index:7;border-radius:18px;padding:9px 14px;text-align:left;white-space:nowrap}
+.tag b{display:block;font:700 17px system-ui}.tag span{display:block;font-size:15px;color:var(--mute);margin-top:1px}
+.tag i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:1px}
+.tag i.g{background:var(--green)}
+.table{position:absolute;z-index:2;left:0;right:0;height:120px;background:radial-gradient(55% 60% at 50% 0%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0))}
+.table::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 30%,#fff 70%,rgba(255,255,255,0))}
+.back{position:absolute;z-index:9;top:62px;left:16px;height:46px;padding:0 18px 0 12px;border-radius:23px;display:flex;align-items:center;gap:4px;font:600 17px system-ui;color:var(--ink)}
+.back svg{width:22px;height:22px}
+/* tab bar */
+.tb{position:absolute;z-index:30;left:12px;right:12px;bottom:22px;height:68px;border-radius:34px;display:flex;justify-content:space-around;align-items:center;padding:0 4px;
+ background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28))!important}
+.tb a{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:68px;padding:6px 0;border-radius:24px;font:600 12.5px system-ui;color:#6B7480;cursor:pointer;transition:background .2s}
+.tb a svg{width:26px;height:26px;margin-bottom:1px}
+.tb a.on{background:rgba(255,255,255,.97);box-shadow:inset 0 0 0 1px #fff,0 3px 10px rgba(40,60,80,.10);color:var(--steel)}
+/* segmented */
+.seg{position:absolute;z-index:8;top:132px;left:95px;right:95px;height:44px;border-radius:22px;display:flex;padding:4px}
+.seg button{flex:1;display:grid;place-items:center;border-radius:18px;font:600 15px system-ui;color:var(--mute);transition:background .2s}
+.seg button.on{background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 2px 8px rgba(14,26,43,.08),inset 0 1px 0 #fff}
+/* lists */
+.list{left:16px;right:16px;z-index:8;border-radius:28px;padding:4px 18px}
+.it{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.it:last-child{border-bottom:0}
+.st{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(14,26,43,.22);color:#fff}
+.st.dn{background:var(--green);border-color:var(--green)}
+.st.nw{border-color:#1E252C;box-shadow:inset 0 0 0 5px #fff;background:#1E252C}
+.st svg{width:18px;height:18px}
+.tx{flex:1;min-width:0}.tx b{display:block;font:600 17px/1.25 system-ui}.tx span{display:block;font-size:15px;color:var(--mute);margin-top:2px}
+.pr{font:600 17px system-ui;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chev{color:#A3ACB6;font-size:22px;margin-left:-4px}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tot b{font:700 25px -apple-system,"SF Pro Display",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:rgba(14,26,43,.08);margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#6E7883,#2A323A);transition:width .5s}
+.note{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.4;margin-top:10px}.note i{flex:0 0 10px;height:10px;border-radius:50%;background:var(--soft);margin-top:6px}
+/* leaders */
+.cl{position:absolute;z-index:6;width:118px;font:600 15px/1.2 system-ui;color:var(--ink)}
+.cl span{display:block;font:500 13px/1.25 system-ui;color:var(--mute);margin-top:2px}
+.cl.r{text-align:right}
+.ldr{position:absolute;left:0;top:0;width:390px;height:844px;z-index:5;pointer-events:none}
+.crw{position:absolute;z-index:5;border:1.5px dashed rgba(17,24,31,.42);border-radius:46px 46px 22px 22px}
+/* map */
+.num{position:absolute;z-index:6;transform:translate(-50%,-50%);font:600 11.5px system-ui;color:rgb(74,84,96);pointer-events:none;font-variant-numeric:tabular-nums}
+.num.b{min-width:34px;height:26px;border-radius:13px;display:grid;place-items:center;background:#fff;font-size:13.5px;color:#3B444D;box-shadow:0 0 0 1px rgba(120,132,145,.28),0 2px 6px rgba(17,24,31,.06)}
+.num.b.r{color:#B8293F;background:#FFF1F3}
+.num.sel{background:#1E252C!important;color:#fff!important;min-width:34px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13.5px;box-shadow:0 4px 10px rgba(17,24,31,.2)}
+.hit{position:absolute;z-index:7;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;cursor:pointer}
+.ring{position:absolute;z-index:5;border-radius:50%;box-shadow:0 0 0 2.5px #1E252C,0 0 0 7px rgba(30,37,44,.12);pointer-events:none;transition:all .25s}
+.jaw{position:absolute;z-index:4;left:0;right:0;text-align:center;font:600 15px system-ui;color:rgb(92,102,114);pointer-events:none}
+/* row wheel */
+.trk{position:absolute;z-index:2;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);box-shadow:0 0 18px rgba(255,255,255,.35)}
+.wt{position:absolute;z-index:3;background:center bottom/contain no-repeat;transition:all .45s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+.wn{position:absolute;z-index:6;width:40px;margin-left:-20px;text-align:center;font:600 15px system-ui;color:rgb(74,84,96);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.cnum{position:absolute;z-index:6;left:0;right:0;text-align:center}
+.cnum b{display:block;font:700 22px system-ui}.cnum span{display:block;font:500 15px system-ui;color:rgb(62,72,84);margin-top:2px}
+.arr{position:absolute;z-index:9;top:352px;width:40px;height:40px;border-radius:20px;display:grid;place-items:center;color:var(--ink);font-size:22px}
+/* compact card */
+.cc{display:flex;align-items:center;gap:12px}
+.cc .tx b{font:700 21px/1.2 -apple-system,"SF Pro Display",system-ui,sans-serif}
+/* visits thumbs */
+.pth .it{border-bottom:0;position:relative;padding:11px 0;gap:12px}
+.pth .it:not(:last-child)::after{content:"";position:absolute;left:22px;top:calc(50% + 28px);bottom:calc(-50% + 28px);width:2px;border-radius:1px;background:rgba(17,24,31,.14)}
+.pth .it.d::after{background:rgba(46,158,98,.5)}
+.th{flex:0 0 46px;height:50px;position:relative;background:center/contain no-repeat;filter:drop-shadow(0 4px 6px rgba(17,24,31,.12))}
+.it.fut .th{opacity:.6}.it.fut .tx b{color:#3B444D}
+.bd{position:absolute;right:-3px;bottom:-1px;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.bd svg{width:14px;height:14px}
+.now .bd{background:#1E252C}.now .bd::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.pth .tx span{font-size:14px}.pth .pr{font-size:16px}.pth .it.d .pr{color:var(--mute);font-weight:500}
+/* smile */
+.smc{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.smc i.x{position:relative;flex:0 0 118px;height:78px;border-radius:16px;background-color:var(--tb);background-size:150px auto}
+.smc b{display:block;font:600 18px/1.25 system-ui}.smc span{display:block;font-size:15px;color:var(--mute);margin-top:3px}
+.smc em{margin-left:auto;font-style:normal;font-size:24px;color:var(--soft)}
+.tn{position:absolute;z-index:6;width:40px;margin-left:-20px;text-align:center;font:700 17px system-ui;color:#11181F}
+.tn.r{color:#B8293F}
+.xfade{transition:opacity .5s}
+/* me */
+.row2{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.row2:last-child{border-bottom:0}
+.row2 .tx b{font-size:16px}.row2 .tx span{font-size:14px}
+.sw{flex:0 0 51px;height:31px;border-radius:16px;background:#C9D0D7;position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sw.on{background:#2E9E62}.sw.on::after{transform:translateX(20px)}
+/* sheet */
+.dim{position:absolute;inset:0;z-index:70;background:rgba(17,24,31,.28);animation:fadeIn .2s}
+.sheet{position:absolute;z-index:71;left:8px;right:8px;bottom:8px;border-radius:38px;padding:10px 20px 22px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(246,248,250,.97));box-shadow:0 -10px 40px rgba(17,24,31,.18);animation:sheetIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:40px;height:5px;border-radius:3px;background:#C9D0D7;margin:0 auto 14px}
+.sheet h3{margin:0;font:700 22px/1.2 -apple-system,"SF Pro Display",system-ui,sans-serif}
+.sheet .sub{margin-bottom:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:14px 4px;border-bottom:1px solid var(--line);text-align:left}
+.opt:last-of-type{border-bottom:0}
+.opt .rd{flex:0 0 24px;height:24px;border-radius:50%;border:2px solid rgba(14,26,43,.25)}
+.opt.on .rd{border:7px solid #1E252C}
+.opt b{font:600 17px system-ui}.opt span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.qa{border-bottom:1px solid var(--line)}.qa:last-of-type{border-bottom:0}
+.qa button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 2px;font:600 17px system-ui;text-align:left}
+.qa button em{font-style:normal;color:var(--soft);transition:transform .2s}
+.qa.open button em{transform:rotate(90deg)}
+.qa p{display:none;margin:-4px 2px 14px;font-size:15.5px;line-height:1.45;color:var(--mute)}
+.qa.open p{display:block}
+.toast{position:absolute;z-index:80;top:58px;left:50%;transform:translateX(-50%);padding:11px 18px;border-radius:22px;background:rgba(30,37,44,.92);color:#fff;font:600 15px system-ui;white-space:nowrap;box-shadow:0 10px 24px rgba(17,24,31,.25);animation:toast 2.4s ease forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+@media (max-width:820px){
+ .side{position:fixed;z-index:100;left:12px;right:12px;bottom:12px;width:auto;padding:18px;border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(17,24,31,.25);display:none}
+ .side.open{display:block}
+ .side p,.side .hint,.side h4.h2{display:none}
+ .side-tg{display:block;position:fixed;z-index:101;right:12px;top:12px;padding:8px 13px;border-radius:17px;background:rgba(255,255,255,.92);font:600 14px system-ui;box-shadow:0 6px 16px rgba(17,24,31,.15)}
+ .stage{gap:0}
+}
+@media (max-width:520px){.phone{box-shadow:none;border-radius:0}.island,.sb{display:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+ <aside class="side" id="side">
+  <h1>Inside Dental</h1>
+  <p>Клікабельний прототип застосунку клініки. Пацієнтка Марта, у неї ранній карієс на зубі 36 і коронка на 46.</p>
+  <h4>Сценарій візиту</h4>
+  <div class="scn" id="scn"></div>
+  <button class="reset" data-a="reset">Почати спочатку</button>
+  <h4 class="h2">Що можна натискати</h4>
+  <ul class="hint">
+   <li>Home: Confirm, Change, бирка «Tooth 36»</li>
+   <li>Teeth: Map і Row, будь-який зуб, свайп або стрілки</li>
+   <li>Plan: рядки плану, «See your smile», Book next visit</li>
+   <li>Visits: рядки візитів, Me: нагадування</li>
+  </ul>
+ </aside>
+ <div class="phone-wrap" id="wrap"><div class="phone" id="phone"></div></div>
+</div>
+<button class="side-tg" id="sideTg">Сценарій</button>
+<script>
+(function(){
+const A='assets/';
+const IMG={tooth:A+'tooth.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart.webp',smileNow:A+'smile-now.webp',smileMid:A+'smile-mid.webp',smileAfter:A+'smile-after.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp',icTooth:A+'ic-tooth.webp',icClip:A+'ic-clipboard.webp',icCal:A+'ic-calendar.webp',icPerson:A+'ic-person.webp',icChat:A+'ic-chat.webp'};
+const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICONS={
+ home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l8 7.4c.6.6.2 1.6-.7 1.6H19v7.2c0 .8-.7 1.5-1.5 1.5H14v-5.5h-4V21H6.5c-.8 0-1.5-.7-1.5-1.5v-7.2H4c-.9 0-1.3-1-.7-1.6z"/></svg>',
+ teeth:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 3C5 3 3.5 5 3.5 7.6c0 2.3.9 3.6 1.5 5.4.6 1.9.8 4 1.3 6 .3 1.3.9 2 1.7 2 1 0 1.4-1 1.7-2.4l.5-2.6c.2-1 .9-1.6 1.8-1.6s1.6.6 1.8 1.6l.5 2.6c.3 1.4.7 2.4 1.7 2.4.8 0 1.4-.7 1.7-2 .5-2 .7-4.1 1.3-6 .6-1.8 1.5-3.1 1.5-5.4C20.5 5 19 3 16.5 3c-1.7 0-2.6 1-4.5 1S9.2 3 7.5 3z"/></svg>',
+ plan:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2.5h6a1 1 0 0 1 1 1V4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2v-.5a1 1 0 0 1 1-1z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
+ visits:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2.5a1 1 0 0 1 1 1V4h8v-.5a1 1 0 1 1 2 0V4h1a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1v-.5a1 1 0 0 1 1-1z"/><g fill="#fff"><circle cx="8" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="16" cy="12" r="1.3"/><circle cx="8" cy="16" r="1.3"/><circle cx="12" cy="16" r="1.3"/></g></svg>',
+ me:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 20.5c.6-4.4 4-7 8.5-7s7.9 2.6 8.5 7a1 1 0 0 1-1 1.1H4.5a1 1 0 0 1-1-1.1z"/></svg>'};
+const TABS=[['home','Home'],['teeth','Teeth'],['plan','Plan'],['visits','Visits'],['me','Me']];
+
+/* ---------- data ---------- */
+const SLOTS=[
+ {id:'d4',day:'Fri, 4 Dec',time:'10:30',rel:'In 2 days'},
+ {id:'d7',day:'Mon, 7 Dec',time:'9:00',rel:'In 5 days'},
+ {id:'d8',day:'Tue, 8 Dec',time:'16:30',rel:'In 6 days'},
+ {id:'d10',day:'Thu, 10 Dec',time:'12:00',rel:'In 8 days'}];
+const SLOTS46=[{id:'j7',day:'Thu, 7 Jan',time:'9:30'},{id:'j8',day:'Fri, 8 Jan',time:'14:00'},{id:'j12',day:'Tue, 12 Jan',time:'11:00'}];
+const SLOTSC=[{id:'f3',day:'Wed, 3 Feb',time:'10:00'},{id:'f5',day:'Fri, 5 Feb',time:'17:30'},{id:'f9',day:'Tue, 9 Feb',time:'8:30'}];
+const POS={21:[323,69],22:[250,90],23:[194,136],24:[156,201],25:[127,267],26:[105,352],27:[84,447],28:[75,531],11:[405,68],12:[477,89],13:[535,136],14:[573,201],15:[602,267],16:[625,352],17:[645,447],18:[655,530],31:[333,1117],32:[273,1099],33:[216,1064],34:[170,1009],35:[139,943],36:[124,850],37:[91,752],38:[80,654],41:[395,1117],42:[455,1099],43:[512,1066],44:[559,1009],45:[590,943],46:[608,845],47:[639,752],48:[650,654]};
+const TN=['','central incisor','lateral incisor','canine','first premolar','second premolar','first molar','second molar','wisdom tooth'];
+const QN={1:'upper right',2:'upper left',3:'lower left',4:'lower right'};
+const tname=n=>QN[Math.floor(n/10)]+' '+TN[n%10];
+const ROW=[38,37,36,35,34];
+const ROWIMG={38:IMG.molarB,37:IMG.molarA,36:IMG.molarA,35:IMG.preA,34:IMG.preB};
+
+const S0=()=>({tab:'home',stack:[],phase:'before',slot:SLOTS[0],teeth:'map',sel:36,ri:2,smileAfter:false,b46:null,bC:null,rem:true,sheet:null});
+let S=S0(), anim='in';
+
+/* ---------- helpers ---------- */
+const ph=()=>S.phase, after=()=>S.phase==='after', conf=()=>S.phase!=='before';
+const today=()=>S.phase==='day'||S.phase==='checkedin';
+const visitStr=()=>S.slot.day+', '+S.slot.time;
+const leaveBy=()=>{const [h,m]=S.slot.time.split(':').map(Number);let t=h*60+m-25;return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const paid=()=>3800+(after()?1800:0);
+const togo=()=>12500-(after()?1800:0);
+const fmt=n=>'₴'+n.toLocaleString('en-US');
+const SB='<div class="sb"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#11181F"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#11181F"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#11181F"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#11181F"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#11181F" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#11181F"/><rect x="23.5" y="4.5" width="2" height="4" rx="1" fill="#11181F" opacity=".4"/></svg></i></div>';
+function nav(on){return '<nav class="tb lg">'+TABS.map(t=>'<a class="'+(t[0]===on?'on':'')+'" data-a="tab" data-v="'+t[0]+'">'+ICONS[t[0]]+t[1]+'</a>').join('')+'</nav>'}
+function back(label){return '<button class="back lg" data-a="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+label+'</button>'}
+function img(src,l,t,w,h,extra){return '<i class="x" style="background-image:url('+src+');left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;'+(extra||'')+'"></i>'}
+function ldr(pts){return '<svg class="ldr" viewBox="0 0 390 844">'+pts.map(p=>'<path d="M'+p[0]+' '+p[1]+' L'+p[2]+' '+p[3]+' L'+p[4]+' '+p[3]+'" fill="none" stroke="rgba(17,24,31,.42)" stroke-width="1"/>'+(p[5]?'':'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" fill="#fff" stroke="rgba(17,24,31,.6)" stroke-width="1.2"/>')).join('')+'</svg>'}
+function cl(x,y,t,s,cls){return '<div class="cl '+(cls||'')+'" style="left:'+x+'px;top:'+y+'px">'+t+'<span>'+s+'</span></div>'}
+const card=(inner,bottom,cls,attrs)=>'<section class="card lg '+(cls||'')+'" '+(bottom===0?'':'data-bot="'+(bottom||740)+'"')+' '+(attrs||'')+'>'+inner+'</section>';
+const prevName=()=>{const st=S.stack;if(st.length>1){return {tooth36:'Tooth 36',tooth46:'Tooth 46',smile:'Your smile'}[st[st.length-2]]}return {home:'Home',teeth:'Teeth',plan:'Plan',visits:'Visits',me:'Me'}[S.tab]};
+
+/* ---------- screens ---------- */
+function home(){
+ if(after()) return homeAfter();
+ let h=SB+'<div class="ttl" style="top:58px"><h2>Hi, Marta</h2><p>Inside Dental, Podil</p></div>';
+ h+=img(IMG.tooth,75,138,280,394);
+ h+='<div class="table" style="top:526px"></div>';
+ h+='<i class="pin" style="left:226px;top:189px"></i>';
+ const tag=today()?'Filling today':conf()?'Filling on '+S.slot.day.split(',')[0]:'Early decay';
+ h+='<button class="tag lg" data-a="push" data-v="tooth36" style="left:250px;top:214px"><b>Tooth 36</b><span><i></i>'+tag+'</span></button>';
+ let c;
+ if(ph()==='before') c='<div class="lbl">Next visit</div><div class="big">'+visitStr()+'</div><div class="sub">Tooth 36, filling with Dr. Olena Koval</div><div class="btns"><button class="btn" data-a="confirm">Confirm</button><button class="btn alt" data-a="sheet" data-v="change">Change</button></div>';
+ else if(ph()==='confirmed') c='<div class="lbl"><i class="ok"></i>Confirmed</div><div class="big">'+visitStr()+'</div><div class="sub">'+S.slot.rel+'. Tooth 36, filling with Dr. Olena Koval, 40 min.</div><div class="btns"><button class="btn" data-a="toast" data-v="Added to your calendar">Add to calendar</button><button class="btn alt" data-a="sheet" data-v="change">Change</button></div>';
+ else if(ph()==='day') c='<div class="lbl"><i class="ok"></i>Confirmed</div><div class="big">Today, '+S.slot.time+'</div><div class="sub">Leave by '+leaveBy()+', it\'s an 18 min walk. Kostiantynivska 12, floor 3.</div><div class="btns"><button class="btn" data-a="checkin">I\'m here</button><button class="btn alt" data-a="sheet" data-v="late">Running late</button></div>';
+ else c='<div class="lbl"><i class="ok"></i>You\'re checked in</div><div class="big">Dr. Koval will call you in about 5 min</div><div class="sub">Take a seat in the lounge. Water and coffee are free.</div><div class="btns"><button class="btn alt" style="flex:1" data-a="sheet" data-v="ask">Ask a question</button></div>';
+ h+=card(c);
+ return {html:h+nav('home')};
+}
+function homeAfter(){
+ let h=SB+'<div class="ttl" style="top:58px"><h2>Done for today</h2><p>'+S.slot.day+', Dr. Olena Koval</p></div>';
+ h+=img(IMG.t36f,93,112,236,332);
+ h+='<i class="pin fill" style="left:219px;top:152px"></i>';
+ h+='<button class="tag lg" data-a="push" data-v="tooth36" style="left:247px;top:176px"><b>Tooth 36</b><span><i class="g"></i>Filled</span></button>';
+ h+=card('<div class="lbl">Next 2 hours</div><div class="note"><i></i><span>Eat once the numbness wears off.</span></div><div class="note"><i></i><span>Cold may feel sharp for a few days. That\'s normal.</span></div>',0,'','data-stack="1"');
+ const b46=S.b46?'<button class="btn alt" style="flex:1" data-a="push" data-v="tooth46">Tooth 46: '+S.b46.day+'</button>':'<button class="btn" data-a="sheet" data-v="book46">Book tooth 46, crown</button>';
+ h+=card('<div class="tot"><span class="lbl">Paid today ₴1,800</span><b>'+fmt(togo())+' left</b></div><div class="bar"><i style="width:'+(1800/12500*100)+'%"></i></div><div class="btns">'+b46+'</div>');
+ return {html:h+nav('home')};
+}
+function teeth(){
+ const map=S.teeth==='map';
+ let h=SB+'<div class="ttl" style="top:58px"><h2>Your teeth</h2><p>'+(map?'Tap a tooth to see it':'Lower left side. Swipe to move')+'</p></div>';
+ h+='<div class="seg lg"><button class="'+(map?'on':'')+'" data-a="teeth" data-v="map">Map</button><button class="'+(map?'':'on')+'" data-a="teeth" data-v="row">Row</button></div>';
+ return map?mapView(h):rowView(h);
+}
+const CH={l:75,t:188,w:240,s:240/728};
+function mapView(h){
+ h+=img(IMG.chart,CH.l,CH.t,CH.w,Math.round(1190*CH.s),'-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)');
+ h+='<div class="jaw" style="top:'+(CH.t+140)+'px">Upper jaw</div><div class="jaw" style="top:'+(CH.t+236)+'px">Lower jaw</div>';
+ const cx=364,cy=595;
+ for(const k in POS){const n=+k,[px,py]=POS[k];const X=CH.l+px*CH.s,Y=CH.t+py*CH.s;
+  let dx=cx-px,dy=cy-py,d=Math.hypot(dx,dy);
+  let cls='num';if(n===36&&!after())cls+=' b r';else if(n===36||n===46)cls+=' b';if(n===S.sel)cls+=' sel';
+  const lx=(n===36||n===46)?X+(n===36?-36:36):X+dx/d*33, ly=(n===36||n===46)?Y:Y+dy/d*33;
+  h+='<span class="'+cls+'" style="left:'+lx.toFixed(1)+'px;top:'+ly.toFixed(1)+'px">'+n+'</span>';
+  h+='<button class="hit" data-a="sel" data-v="'+n+'" style="left:'+X.toFixed(1)+'px;top:'+Y.toFixed(1)+'px"></button>';
+  if(n===S.sel){const r=(n%10>=6?20:15);h+='<i class="ring" style="left:'+(X-r)+'px;top:'+(Y-r)+'px;width:'+2*r+'px;height:'+2*r+'px"></i>'}
+ }
+ h+=card(toothCard(S.sel,true),740,'tcard');
+ return {html:h+nav('teeth'),dk:true};
+}
+function toothInfo(n){
+ if(n===36) return after()?{st:'<i class="ok"></i>Filled on '+S.slot.day.split(', ')[1],sub:'Healthy now. We\'ll check it at your next cleaning.',open:1}:{st:'<i class="dot"></i>Early decay',sub:'A small spot on the chewing surface. One filling, 40 min.',open:1};
+ if(n===46) return {st:'<i class="gd"></i>Root canal done',sub:'Temporary crown now, ceramic crown in January.',open:1};
+ if(n%10===8) return {st:'<i class="ok"></i>Healthy',sub:'Wisdom tooth, fully grown. Checked on 12 Nov.'};
+ return {st:'<i class="ok"></i>Healthy',sub:'Checked on 12 Nov. Nothing to do.'};
+}
+function toothCard(n,compact){
+ const i=toothInfo(n);
+ return '<div class="lbl">Tooth '+n+', '+tname(n)+'</div><div class="cc"><div class="tx"><b>'+i.st+'</b></div>'+(i.open?'<button class="btn sm" data-a="push" data-v="tooth'+n+'">Open</button>':'')+'</div><div class="sub" style="margin-top:6px">'+i.sub+'</div>';
+}
+function rowView(h){
+ h+='<i class="trk" style="left:35px;top:436px;width:320px;height:132px"></i>';
+ const n=ROW[S.ri];
+ ROW.forEach((t,i)=>{const k=i-S.ri,a=Math.abs(k);let x,b,ht,op,z;
+  if(k===0){x=195;b=576;ht=290;op=1;z=5}else if(a===1){x=195+k*128;b=508;ht=184;op=1;z=4}else if(a===2){x=195+Math.sign(k)*158;b=446;ht=136;op=.8;z=3}else{x=195+Math.sign(k)*175;b=420;ht=100;op=0;z=2}
+  const glass=(t===36&&k===0);const src=glass?(after()?IMG.t36f:IMG.tooth):ROWIMG[t];
+  const ratio=glass?540/760:(t>=37||t===36?255/440:175/440);
+  const w=Math.round(ht*ratio);const L=glass?x-0.43*w:x-w/2;
+  h+='<i class="wt" data-a="ri" data-v="'+i+'" style="background-image:url('+src+');left:'+L.toFixed(1)+'px;top:'+(b-ht)+'px;width:'+w+'px;height:'+ht+'px;opacity:'+op+';z-index:'+z+'"></i>';
+  if(k!==0&&a<=2) h+='<span class="wn" style="left:'+x+'px;top:'+(b+8)+'px">'+t+'</span>';
+ });
+ h+='<div class="cnum" style="top:582px"><b>'+n+'</b><span>'+tname(n)[0].toUpperCase()+tname(n).slice(1)+'</span></div>';
+ h+='<button class="arr lg" data-a="ri" data-v="'+(S.ri-1)+'" style="left:14px">‹</button><button class="arr lg" data-a="ri" data-v="'+(S.ri+1)+'" style="right:14px">›</button>';
+ const i=toothInfo(n);
+ h+=card('<div class="cc"><div class="tx"><b>'+i.st+'</b><span>'+i.sub+'</span></div>'+(i.open?'<button class="btn sm" data-a="push" data-v="tooth'+n+'">Open</button>':'')+'</div>',740,'tcard');
+ return {html:h+nav('teeth'),dk:true,swipe:true};
+}
+function tooth36(){
+ const A=after();
+ let h=SB+back(prevName())+'<div class="ttl" style="top:116px"><h2>Tooth 36</h2><p>Lower left molar</p></div>';
+ h+=img(A?IMG.t36f:IMG.tooth,4,186,240,338);
+ h+=ldr([[195,302,258,296,262],[121,333,258,340,262],[104,500,258,480,262],[150,236,258,232,262,1]]);
+ h+=A?'<i class="pin fill" style="left:132px;top:227px"></i>':'<i class="pin" style="left:132px;top:227px"></i>';
+ h+=A?cl(266,222,'<i class="ok"></i>Filling','Done on '+S.slot.day.split(', ')[1]):cl(266,222,'<i class="dot"></i>Decay','Early, in enamel');
+ h+=cl(266,286,'Enamel','Outer layer')+cl(266,330,'Pulp','Healthy nerve')+cl(266,470,'Roots','No infection');
+ let c;
+ if(ph()==='before') c='<div class="lbl">Found on 12 Nov</div><div class="big tr"><span>One filling, 40 min</span><b>₴1,800</b></div><div class="sub">Numb, clean the spot, fill. '+visitStr()+' with Dr.&nbsp;Olena Koval.</div><div class="btns"><button class="btn" data-a="confirm">Confirm visit</button><button class="btn alt" data-a="sheet" data-v="ask">Ask</button></div>';
+ else if(!A) c='<div class="lbl"><i class="ok"></i>'+(ph()==='checkedin'?'You\'re checked in':'Visit confirmed')+'</div><div class="big tr"><span>'+(today()?'Today, '+S.slot.time:visitStr())+'</span><b>₴1,800</b></div><div class="sub">One filling, 40 min. You pay after the visit.</div><div class="btns"><button class="btn" data-a="sheet" data-v="ask">Ask the doctor</button>'+(today()?'':'<button class="btn alt" data-a="sheet" data-v="change">Change</button>')+'</div>';
+ else c='<div class="lbl">Filled on '+S.slot.day+'</div><div class="big tr"><span>Done, paid</span><b>₴1,800</b></div><div class="sub">Composite filling, matched to your enamel. We\'ll check it at your next cleaning.</div><div class="btns"><button class="btn alt" style="flex:1" data-a="sheet" data-v="ask">Ask the doctor</button></div>';
+ h+=card(c);
+ return {html:h+nav(S.tab)};
+}
+function tooth46(){
+ let h=SB+back(prevName())+'<div class="ttl" style="top:116px"><h2>Tooth 46</h2><p>Lower right molar</p></div>';
+ h+=img(IMG.t46,146,186,240,338);
+ h+='<div class="crw" style="left:184px;top:194px;width:196px;height:106px"></div>';
+ h+=ldr([[184,246,132,240,128],[279,435,132,402,128],[221,470,132,474,128]]);
+ h+=cl(10,224,'Crown','Ceramic, '+(S.b46?'from '+S.b46.day.split(', ')[1]:'in January'),'r')+cl(10,386,'<i class="ok"></i>Canals','Filled on 20 Nov','r')+cl(10,458,'Roots','Healthy','r');
+ const imp=S.b46?'<div class="tx"><b>Impressions</b><span>'+S.b46.day+', '+S.b46.time+', booked</span></div><span class="pr">₴4,000</span>':'<div class="tx"><b>Impressions</b><span>January, 30 min</span></div><span class="pr" style="color:var(--steel)">Book ›</span>';
+ h+='<div class="list lg" data-bot="740"><div class="it"><i class="st dn">'+CK+'</i><div class="tx"><b>Root canal</b><span>Fri, 20 Nov</span></div><span class="pr" style="color:var(--mute);font-weight:500">Paid</span></div><button class="it now" data-a="sheet" data-v="book46"><i class="st nw"></i>'+imp+'</button><div class="it"><i class="st"></i><div class="tx"><b>Crown fitted</b><span>'+(S.b46?'Two weeks later, 50 min':'January, 50 min')+'</span></div><span class="pr">₴5,500</span></div></div>';
+ return {html:h+nav(S.tab)};
+}
+function plan(){
+ let h=SB+'<div class="ttl" style="top:58px"><h2>Your plan</h2><p>3 treatments, about 2 months</p></div>';
+ h+='<button class="card lg" style="top:136px;padding:12px 16px" data-a="push" data-v="smile"><div class="smc"><i class="x" style="background-image:url('+(after()?IMG.smileMid:IMG.smileNow)+')"></i><div><b>See your smile after the plan</b><span>Now and after, side by side</span></div><em>›</em></div></button>';
+ const r36=after()?['dn','Tooth 36, filling','Done, '+S.slot.day]:['nw','Tooth 36, filling',conf()?visitStr()+', confirmed':visitStr()];
+ const it=(k,t,s,p,a,v)=>'<button class="it '+(k==='nw'?'now':'')+'" data-a="'+a+'" data-v="'+v+'"><i class="st '+k+'">'+(k==='dn'?CK:'')+'</i><div class="tx"><b>'+t+'</b><span>'+s+'</span></div><span class="pr">'+p+'</span></button>';
+ h+='<div class="list lg" style="top:264px">'+it(r36[0],r36[1],r36[2],'₴1,800','push','tooth36')+it(after()?'nw':'','Tooth 46, crown',S.b46?'Impressions '+S.b46.day:'January, 2 visits','₴9,500','push','tooth46')+it('','Cleaning',S.bC?S.bC.day+', '+S.bC.time:'Any day, 50 min','₴1,200','sheet','cleaning')+'</div>';
+ const pd=after()?1800:0;
+ h+=card('<div class="tot"><span class="lbl">'+(pd?'Paid ₴1,800':'Total, paid after each visit')+'</span><b>'+fmt(12500-pd)+(pd?' left':'')+'</b></div>'+(pd?'<div class="bar"><i style="width:14.4%"></i></div>':'')+'<div class="btns"><button class="btn" data-a="next">Book next visit</button></div>');
+ return {html:h+nav('plan')};
+}
+function smile(){
+ const A=S.smileAfter;
+ let h=SB+back(prevName())+'<div class="ttl" style="top:116px"><h2>Your smile</h2></div>';
+ h+='<div class="seg lg" style="top:172px;left:80px;right:80px"><button class="'+(A?'':'on')+'" data-a="smile" data-v="0">Now</button><button class="'+(A?'on':'')+'" data-a="smile" data-v="1">After plan</button></div>';
+ const now=after()?IMG.smileMid:IMG.smileNow;
+ h+=img(now,0,212,390,312,'transition:opacity .5s;opacity:'+(A?0:1));
+ h+=img(IMG.smileAfter,0,212,390,312,'transition:opacity .5s;opacity:'+(A?1:0));
+ h+='<span class="tn '+(!A&&!after()?'r':'')+'" style="left:48px;top:506px">36</span><span class="tn" style="left:331px;top:506px">46</span>';
+ const r=(t,s,p,v,dot)=>'<button class="it" data-a="push" data-v="'+v+'"><div class="tx"><b><i class="'+dot+'"></i>'+t+'</b><span>'+s+'</span></div><span class="pr">'+p+'</span></button>';
+ const l=A?r('Tooth 36, filled','Matched to your enamel','₴1,800','tooth36','ok')+r('Tooth 46, ceramic crown','Same colour as your teeth','₴9,500','tooth46','ok')
+          :r('Tooth 36, '+(after()?'filled':'filling'),after()?'Done, '+S.slot.day:visitStr(),'₴1,800','tooth36',after()?'ok':'dot')+r('Tooth 46, crown','Temporary now, ceramic in January','₴9,500','tooth46','gd');
+ h+='<div class="list lg" data-bot="740" style="padding-top:10px"><div class="lbl" style="padding-top:4px">'+(A?'After the plan':'In your plan')+'</div>'+l+'</div>';
+ return {html:h+nav('plan'),dk:true};
+}
+function visits(){
+ let h=SB+'<div class="ttl" style="top:58px"><h2>Your visits</h2><p>6 visits, November to February</p></div>';
+ h+=img(IMG.icCal,276,52,96,96,'z-index:4');
+ h+=card('<div class="tot"><span class="lbl">Paid so far '+fmt(paid())+'</span><b>'+fmt(togo())+' to go</b></div><div class="bar"><i style="width:'+(paid()/16300*100)+'%"></i></div><div class="sub" style="font-size:15px;margin-top:10px">You pay after each visit, never upfront.</div>',0,'','style="top:170px"');
+ const T=(k,src,t,s,p,a,v)=>'<button class="it '+(k==='dn'?'d':k==='nw'?'now':'fut')+'" data-a="'+a+'" data-v="'+v+'"><i class="th" style="background-image:url('+src+')">'+(k==='dn'?'<b class="bd">'+CK+'</b>':k==='nw'?'<b class="bd"></b>':'')+'</i><div class="tx"><b>'+t+'</b><span>'+s+'</span></div><span class="pr">'+p+'</span></button>';
+ const A=after();
+ let l=T('dn',IMG.icClip,'Check-up, X-ray','Thu, 12 Nov','₴600','toast','X-ray from 12 Nov is in Me')+T('dn',IMG.t46,'Root canal, 46','Fri, 20 Nov','₴3,200','push','tooth46');
+ l+=T(A?'dn':'nw',A?IMG.t36f:IMG.tooth,'Filling, 36',A?S.slot.day:(today()?'Today, '+S.slot.time:visitStr()),'₴1,800','push','tooth36');
+ l+=T(A?'nw':'',IMG.t46,'Impressions, 46',S.b46?S.b46.day+', '+S.b46.time:'January, not booked','₴4,000',S.b46?'push':'sheet',S.b46?'tooth46':'book46');
+ l+=T('',IMG.t46,'Crown, 46',S.b46?'Two weeks after':'January','₴5,500','push','tooth46');
+ l+=T('',IMG.icTooth,'Cleaning',S.bC?S.bC.day+', '+S.bC.time:'February, any day','₴1,200','sheet','cleaning');
+ h+='<div class="list lg pth" data-bot="740">'+l+'</div>';
+ return {html:h+nav('visits')};
+}
+function me(){
+ let h=SB+'<div class="ttl" style="top:58px"><h2>Marta Ivanenko</h2><p>Patient since November 2026</p></div>';
+ h+=img(IMG.icPerson,284,52,88,88,'z-index:4');
+ h+=card('<div class="lbl">Your clinic</div><div class="big" style="font-size:22px">Inside Dental, Podil</div><div class="sub">Kostiantynivska 12, floor 3. Mon to Sat, 9:00 to 20:00.</div><div class="btns"><button class="btn" data-a="toast" data-v="Calling +380 44 000 12 12">Call</button><button class="btn alt" data-a="toast" data-v="Route opened in Maps">Route</button></div>',0,'','style="top:162px"');
+ h+='<div class="list lg" style="top:382px">'+
+  '<button class="row2" data-a="rem"><div class="tx"><b>Visit reminders</b><span>A day before and 2 hours before</span></div><i class="sw '+(S.rem?'on':'')+'"></i></button>'+
+  '<button class="row2" data-a="toast" data-v="Dr. Olena Koval, 12 years in practice"><div class="tx"><b>Your dentist</b><span>Dr. Olena Koval</span></div><span class="chev">›</span></button>'+
+  '<button class="row2" data-a="toast" data-v="X-ray, 12 Nov, opened"><div class="tx"><b>X-rays and documents</b><span>2 files</span></div><span class="chev">›</span></button>'+
+  '<div class="row2"><div class="tx"><b>Payment</b><span>Card or cash at the clinic, after each visit</span></div></div></div>';
+ return {html:h+nav('me')};
+}
+
+/* ---------- sheets ---------- */
+function sheet(){
+ const s=S.sheet;if(!s)return '';
+ let h='<div class="dim" data-a="close"></div><div class="sheet"><div class="grab"></div>';
+ const opts=(list,cur,act)=>list.map(o=>'<button class="opt '+(cur&&cur.id===o.id?'on':'')+'" data-a="'+act+'" data-v="'+o.id+'"><i class="rd"></i><div><b>'+o.day+', '+o.time+'</b><span>'+(o.rel||'Dr. Olena Koval')+'</span></div></button>').join('');
+ if(s.t==='change'){h+='<h3>Change the time</h3><div class="sub">Tooth 36, filling, 40 min with Dr. Olena Koval</div>'+opts(SLOTS,s.pick||S.slot,'pick')+'<div class="btns"><button class="btn" data-a="applySlot">Confirm this time</button></div>'}
+ if(s.t==='book46'){h+='<h3>Tooth 46, impressions</h3><div class="sub">30 min. The crown is fitted two weeks later.</div>'+opts(SLOTS46,s.pick||S.b46,'pick')+'<div class="btns"><button class="btn" data-a="apply46">Book</button></div>'}
+ if(s.t==='cleaning'){h+='<h3>Cleaning</h3><div class="sub">50 min with a hygienist, ₴1,200</div>'+opts(SLOTSC,s.pick||S.bC,'pick')+'<div class="btns"><button class="btn" data-a="applyC">Book</button></div>'}
+ if(s.t==='late'){h+='<h3>How late will you be?</h3><div class="sub">We\'ll let Dr. Koval know.</div>'+[['5','5 minutes'],['10','10 minutes'],['20','20 minutes or more']].map(o=>'<button class="opt '+(s.pick===o[0]?'on':'')+'" data-a="pickLate" data-v="'+o[0]+'"><i class="rd"></i><div><b>'+o[1]+'</b></div></button>').join('')+'<div class="btns"><button class="btn" data-a="applyLate">Send</button></div>'}
+ if(s.t==='ask'){const q=[['Will it hurt?','No. We numb the area first, so you\'ll only feel light pressure.'],['Can I eat before the visit?','Yes, eat as usual. After the filling, wait until the numbness wears off.'],['How long does a filling last?','Usually 7 to 10 years. We check it at every cleaning.']];
+  h+='<div style="display:flex;align-items:center;gap:12px"><i class="x" style="position:relative;flex:0 0 52px;height:46px;background-image:url('+IMG.icChat+')"></i><div><h3>Ask Dr. Koval</h3><div class="sub" style="margin:2px 0 0">She answers within a day</div></div></div><div style="margin-top:8px">'+q.map((x,i)=>'<div class="qa '+(s.open===i?'open':'')+'"><button data-a="qa" data-v="'+i+'">'+x[0]+'<em>›</em></button><p>'+x[1]+'</p></div>').join('')+'</div><div class="btns"><button class="btn" data-a="toast2" data-v="Message sent to Dr. Koval">Write your question</button></div>'}
+ return h+'</div>';
+}
+
+/* ---------- render ---------- */
+const phone=document.getElementById('phone');
+function render(){
+ const top=S.stack[S.stack.length-1];
+ const v=top==='tooth36'?tooth36():top==='tooth46'?tooth46():top==='smile'?smile():({home,teeth,plan,visits,me})[S.tab]();
+ phone.innerHTML='<div class="scr '+(v.dk?'dk ':'')+anim+'" id="scr">'+v.html+'</div>'+sheet()+'<div class="island"></div>'+(S.toast?'<div class="toast">'+S.toast+'</div>':'');
+ anim='';
+ // bottom stacking of cards
+ const scr=document.getElementById('scr');const st=[...scr.querySelectorAll('[data-bot],[data-stack]')];let y=740;
+ for(let k=st.length-1;k>=0;k--){const e=st[k];e.style.top=(y-e.offsetHeight)+'px';y=y-e.offsetHeight-12}
+ if(v.swipe)bindSwipe(scr);
+ document.querySelectorAll('#scn button').forEach(b=>b.classList.toggle('on',b.dataset.v===phaseKey()));
+ S.toast=null;
+}
+function phaseKey(){return S.phase==='checkedin'?'day':S.phase}
+let toastT;
+function toast(t){S.toast=t;render()}
+function go(tab){S.tab=tab;S.stack=[];anim='in';render()}
+function push(v){if(S.stack[S.stack.length-1]===v)return;S.stack.push(v);anim='push';render()}
+function pop(){S.stack.pop();anim='pop';render()}
+function bindSwipe(el){let x0=null;el.addEventListener('pointerdown',e=>{x0=e.clientX});el.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){setRi(S.ri+(dx<0?1:-1))}})}
+function setRi(i){if(i<0||i>=ROW.length)return;S.ri=i;S.sel=ROW[i];render()}
+
+phone.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ switch(a){
+  case 'tab':S.sheet=null;go(v);break;
+  case 'push':S.sheet=null;push(v);break;
+  case 'back':pop();break;
+  case 'confirm':S.phase='confirmed';toast('Visit confirmed, '+visitStr());break;
+  case 'checkin':S.phase='checkedin';toast('Checked in. See you in a minute');break;
+  case 'teeth':S.teeth=v;render();break;
+  case 'sel':S.sel=+v;const ri=ROW.indexOf(+v);if(ri>=0)S.ri=ri;render();break;
+  case 'ri':setRi(+v);break;
+  case 'smile':S.smileAfter=v==='1';render();break;
+  case 'sheet':S.sheet={t:v};render();break;
+  case 'close':S.sheet=null;render();break;
+  case 'pick':S.sheet.pick=[...SLOTS,...SLOTS46,...SLOTSC].find(o=>o.id===v);render();break;
+  case 'applySlot':{const p=S.sheet.pick||S.slot;S.slot=p;S.sheet=null;if(!after())S.phase=today()?'confirmed':'confirmed';toast('Moved to '+p.day+', '+p.time);break}
+  case 'apply46':{const p=S.sheet.pick||SLOTS46[0];S.b46=p;S.sheet=null;toast('Booked '+p.day+', '+p.time);break}
+  case 'applyC':{const p=S.sheet.pick||SLOTSC[0];S.bC=p;S.sheet=null;toast('Cleaning booked, '+p.day);break}
+  case 'pickLate':S.sheet.pick=v;render();break;
+  case 'applyLate':{const m=S.sheet.pick||'10';S.sheet=null;toast('The clinic knows you\'re '+m+' min late');break}
+  case 'qa':S.sheet.open=S.sheet.open===+v?null:+v;render();break;
+  case 'toast2':S.sheet=null;toast(v);break;
+  case 'toast':toast(v);break;
+  case 'rem':S.rem=!S.rem;render();break;
+  case 'next':
+   if(!conf()){S.phase='confirmed';toast('Visit confirmed, '+visitStr())}
+   else if(!S.b46){S.sheet={t:'book46'};render()}
+   else if(!S.bC){S.sheet={t:'cleaning'};render()}
+   else toast('All visits are booked');
+   break;
+ }
+});
+
+/* ---------- scenario panel ---------- */
+const SCN=[['before','До візиту','Confirm або Change'],['confirmed','Візит підтверджено','за 2 дні до візиту'],['day','День візиту','«I\'m here» або «Running late»'],['after','Після візиту','пломба, поради, оплата']];
+document.getElementById('scn').innerHTML=SCN.map((s,i)=>'<button data-v="'+s[0]+'"><b>'+(i+1)+'</b><span>'+s[1]+'<br><small style="color:var(--soft)">'+s[2]+'</small></span></button>').join('');
+document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.a==='reset'){S=S0();anim='in';render();return}
+ if(b.dataset.v){S.phase=b.dataset.v;S.tab='home';S.stack=[];S.sheet=null;anim='in';if(innerWidth<=820)document.getElementById('side').classList.remove('open');render()}});
+document.getElementById('sideTg').onclick=()=>document.getElementById('side').classList.toggle('open');
+
+/* ---------- fit ---------- */
+function fit(){const wrap=document.getElementById('wrap');const small=innerWidth<=820;
+ const tiny=innerWidth<=520;const s=tiny?Math.min(innerWidth/390,innerHeight/844):small?Math.min((innerWidth-40)/412,(innerHeight-40)/866):Math.min(1,(innerHeight-48)/866);
+ phone.style.transform='scale('+s+')';wrap.style.width=390*s+'px';wrap.style.height=844*s+'px';
+ phone.style.position='absolute';phone.style.left=(390*s-390)/2+'px';phone.style.top=(844*s-844)/2+'px'}
+addEventListener('resize',fit);fit();
+render();
+// preload
+Object.values(IMG).forEach(u=>{const i=new Image();i.src=u});
+})();
+</script>
+</body>
+</html>
