@@ -228,6 +228,36 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .shadow{background:radial-gradient(closest-side,rgba(60,80,100,.20),rgba(60,80,100,0))}
 .appic{background:linear-gradient(180deg,#F6F8FA,#D8E0E6)}
 .topfade{background:linear-gradient(180deg,var(--list) 75%,rgba(244,246,248,0))}
+
+/* what if I wait */
+.wpill{position:absolute;z-index:9;right:16px;top:122px;height:36px;padding:0 14px 0 10px;border-radius:18px;display:flex;align-items:center;gap:6px;font:600 15px system-ui;color:var(--ink)}
+.wpill svg{width:18px;height:18px}
+.dsv{position:absolute;z-index:4;pointer-events:none;overflow:visible}
+.dsv .dk{mix-blend-mode:multiply}
+.throb{animation:throb 1.1s ease-in-out infinite}
+@keyframes throb{0%,100%{opacity:1}50%{opacity:.45}}
+.wcol{position:absolute;z-index:6;left:262px;top:200px;width:120px}
+.wbig{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.wbig b{font:600 36px/1 system-ui;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+.wbig span{font:500 17px system-ui;color:var(--ink)}
+.wcol .t17{margin-top:14px}
+.wcol .t15{margin-top:2px}
+.wr{position:relative;height:40px;margin-top:12px;touch-action:none;cursor:grab}
+.wr.drag{cursor:grabbing}
+.wtk{position:absolute;left:0;right:0;bottom:9px;border-right:1px solid rgba(17,24,31,.28)}
+.wtk.mi{height:9px;background:repeating-linear-gradient(90deg,rgba(17,24,31,.18) 0 1px,transparent 1px calc(100%/24))}
+.wtk.ma{height:20px;background:repeating-linear-gradient(90deg,rgba(17,24,31,.34) 0 1.5px,transparent 1.5px 25%)}
+.wbase{position:absolute;left:0;right:0;bottom:8px;height:2px;border-radius:1px;background:rgba(17,24,31,.08)}
+.wfl{position:absolute;left:0;bottom:7px;height:4px;border-radius:2px;background:linear-gradient(90deg,#F4C3CB,var(--red))}
+.wth{position:absolute;top:0;bottom:0;width:28px;margin-left:-14px}
+.wth::before{content:"";position:absolute;left:13px;top:-2px;bottom:10px;width:2px;border-radius:1px;background:var(--ink)}
+.wth::after{content:"";position:absolute;left:4px;bottom:0;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 5.5px var(--ink),0 3px 8px rgba(17,24,31,.25)}
+.wlb{position:relative;height:18px;margin-top:6px}
+.wlb button{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%);font:500 13px system-ui;color:var(--soft);padding:0}
+.wlb button:first-child{transform:none}.wlb button:last-child{transform:translateX(-100%)}
+.wlb button.on{color:var(--ink);font-weight:600}
+.wd{font-weight:600;color:var(--red)}
+#wTr{font-size:20px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -255,6 +285,7 @@ const A='assets/';
 const IMG={tooth:A+'tooth.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
 const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC={
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
  home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l8 7.4c.6.6.2 1.6-.7 1.6H19v7.2c0 .8-.7 1.5-1.5 1.5H14v-5.5h-4V21H6.5c-.8 0-1.5-.7-1.5-1.5v-7.2H4c-.9 0-1.3-1-.7-1.6z"/></svg>',
  teeth:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 3C5 3 3.5 5 3.5 7.6c0 2.3.9 3.6 1.5 5.4.6 1.9.8 4 1.3 6 .3 1.3.9 2 1.7 2 1 0 1.4-1 1.7-2.4l.5-2.6c.2-1 .9-1.6 1.8-1.6s1.6.6 1.8 1.6l.5 2.6c.3 1.4.7 2.4 1.7 2.4.8 0 1.4-.7 1.7-2 .5-2 .7-4.1 1.3-6 .6-1.8 1.5-3.1 1.5-5.4C20.5 5 19 3 16.5 3c-1.7 0-2.6 1-4.5 1S9.2 3 7.5 3z"/></svg>',
  plan:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2.5h6a1 1 0 0 1 1 1V4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2v-.5a1 1 0 0 1 1-1z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>',
@@ -276,7 +307,7 @@ const ROW=[38,37,36,35,34];
 const ROWIMG={38:IMG.molarB,37:IMG.molarA,35:IMG.preA,34:IMG.preB};
 const HERO={36:{l:24,t:176,w:230,h:324},46:{l:136,t:176,w:230,h:324}};
 const CH={l:50,t:176,w:290,s:290/728};
-const S0=()=>({tab:'home',stack:[],phase:'before',day:DAYS36[0],time:'10:30',teeth:'map',sel:36,ri:2,after:false,b46:null,bC:null,rem:true,sheet:null,ob:0,code:'',lock:false,late:0,lifted:false});
+const S0=()=>({tab:'home',stack:[],phase:'before',day:DAYS36[0],time:'10:30',teeth:'map',sel:36,ri:2,after:false,b46:null,bC:null,rem:true,sheet:null,ob:0,code:'',lock:false,late:0,lifted:false,wait:null,waitPlay:false});
 let S=S0(),anim='in',lastSheet=null,toastMsg=null;
 
 /* helpers */
@@ -328,6 +359,7 @@ function homeAfter(){
 /* tooth details */
 function tooth36(){
  const A=after(),H=HERO[36];
+ if(S.wait!=null&&!A)return waitView();
  let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 36</div><div class="t15">Lower left first molar</div></div>`;
  h+=`<i class="shadow" style="left:20px;top:470px;width:230px;height:50px"></i>`;
  h+=img(A?IMG.t36f:IMG.tooth,H.l,H.t,H.w,H.h);
@@ -335,12 +367,80 @@ function tooth36(){
  h+=`<i class="pin ${A?'g':''}" style="left:147px;top:215px;animation-delay:.25s"></i>`;
  h+=cl(266,212,A?'<i class="dot g"></i>Filling':'<i class="dot"></i>Decay',A?'Done on '+S.day.n:'Early, in enamel',0);
  h+=cl(266,272,'Enamel','Outer layer',1)+cl(266,320,'Pulp','Healthy nerve',2)+cl(266,452,'Roots','No infection',3);
+ if(!A&&!today())h+=`<button class="wpill lg" data-a="wait">${IC.clock}What if I wait?</button>`;
  let c;const P=S.phase;
  if(P==='before')c=`<div class="t13">Found on 12 Nov</div><div class="row" style="margin-top:6px"><div class="t22 sp">One filling, 40 min</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Numb, clean the spot, fill. ${visitStr()} with Dr. Olena Koval.</div><div class="btns"><button class="btn" data-a="confirm">Confirm visit</button><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button></div>`;
  else if(!A)c=`<div class="t13"><i class="dot g"></i>${P==='checkedin'?"You're checked in":'Visit confirmed'}</div><div class="row" style="margin-top:6px"><div class="t22 sp num">${today()?'Today, '+S.time:visitStr()}</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">One filling, 40 min. You pay after the visit.</div><div class="btns"><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button>${today()?'':'<button class="btn sec" data-a="sheet" data-v="change">Change</button>'}</div>`;
  else c=`<div class="t13">Filled on ${dayStr()}</div><div class="row" style="margin-top:6px"><div class="t22 sp">Done, paid</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Composite filling, matched to your enamel. We'll check it at your next cleaning.</div><div class="btns"><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button></div>`;
  h+=card(c);
  return {html:h+nav(S.tab),cls:'st'};
+}
+
+/* what if I wait: drag time, watch the decay grow and the price change */
+const WST=[
+ {t:'In enamel',s:"Doesn't hurt yet",tr:'Small filling',v:'1 visit, 40 min',p:1800},
+ {t:'In dentin',s:'Sharp with cold and sweet',tr:'Deep filling',v:'1 visit, 60 min',p:2600},
+ {t:'Near the nerve',s:'Aches at night',tr:'Root canal and filling',v:'2 visits',p:5000},
+ {t:'Nerve infected',s:'Constant pain. What happened to tooth 46',tr:'Root canal and crown',v:'3 visits',p:12700}];
+const wStage=m=>m>=18?3:m>=10?2:m>=4?1:0;
+function wBig(m){const r=Math.round(m);if(r===0)return '<b>Now</b>';if(r===12)return '<b>1</b><span>year</span>';if(r===24)return '<b>2</b><span>years</span>';return `<b>${r}</b><span>${r===1?'month':'months'}</span>`}
+let wM=0,wS=-1,wRaf=null;
+const WH={l:34,t:166,w:206,h:290};
+function waitView(){
+ const H=WH;
+ let h=SB()+`<button class="ibtn back lg" data-a="waitOff" aria-label="Back">${IC.back}</button><div class="ttl" style="top:110px"><div class="t34">Tooth 36</div><div class="t15">What happens if you wait</div></div>`;
+ h+=`<i class="shadow" style="left:32px;top:432px;width:210px;height:44px"></i>`;
+ h+=img(IMG.tooth,H.l,H.t,H.w,H.h);
+ h+=`<svg class="dsv" viewBox="0 0 540 760" style="left:${H.l}px;top:${H.t}px;width:${H.w}px;height:${H.h}px"><defs>
+<radialGradient id="gDk"><stop offset="0" stop-color="#3A1810" stop-opacity=".95"/><stop offset=".6" stop-color="#6E3020" stop-opacity=".6"/><stop offset="1" stop-color="#8A4030" stop-opacity="0"/></radialGradient>
+<radialGradient id="gPu"><stop offset="0" stop-color="#FF1F45" stop-opacity=".95"/><stop offset=".55" stop-color="#E8203F" stop-opacity=".55"/><stop offset="1" stop-color="#E8203F" stop-opacity="0"/></radialGradient>
+<radialGradient id="gAb"><stop offset="0" stop-color="#7A0F22" stop-opacity=".9"/><stop offset="1" stop-color="#B0182F" stop-opacity="0"/></radialGradient></defs>
+<g id="wPu"><ellipse id="wPuE" cx="262" cy="350" rx="70" ry="120" fill="url(#gPu)" opacity="0"/></g>
+<ellipse id="wAb" cx="226" cy="712" rx="58" ry="46" fill="url(#gAb)" opacity="0"/>
+<ellipse class="dk" id="wDk" cx="309" cy="112" rx="18" ry="18" fill="url(#gDk)"/></svg>`;
+ h+=`<svg class="ldr" viewBox="0 0 390 844"><path id="wLd" d="" fill="none" stroke="rgba(17,24,31,.5)" stroke-width="1"/><circle id="wLc" r="3.2" fill="#fff" stroke="rgba(17,24,31,.65)" stroke-width="1.2" cx="0" cy="0"/></svg>`;
+ h+=`<i class="pin" style="left:143px;top:202px"></i>`;
+ h+=`<div class="wcol"><div class="wbig" id="wBig"><b>Now</b></div><div class="t17" id="wT"><i class="dot"></i>In enamel</div><div class="t15" id="wS">Doesn't hurt yet</div></div>`;
+ const lbl=(S.phase==='before'?'Confirm visit':'Keep my visit')+` · ${S.day.d}, ${S.day.n}`;
+ h+=`<section class="card" style="bottom:104px">`+(`<div class="t13">Dr. Koval's estimate from your X-ray, 12 Nov</div>
+<div class="wr" id="wr" role="slider" aria-label="Time from now" aria-valuemin="0" aria-valuemax="24"><div class="wbase"></div><div class="wfl" id="wfl"></div><div class="wtk mi"></div><div class="wtk ma"></div><div class="wth" id="wth"></div></div>
+<div class="wlb"><button data-a="wstop" data-v="0" style="left:0">Now</button><button data-a="wstop" data-v="6" style="left:25%">6 mo</button><button data-a="wstop" data-v="12" style="left:50%">1 yr</button><button data-a="wstop" data-v="24" style="left:100%">2 yrs</button></div>
+<div class="row" style="margin-top:14px"><div class="t22 sp" id="wTr">Small filling</div><div class="t22 num" id="wP">₴1,800</div></div>
+<div class="t15" id="wV" style="margin-top:4px">1 visit, 40 min</div>
+<div class="btns"><button class="btn" data-a="waitKeep">${lbl}</button></div>`)+`</section>`;
+ return {html:h+nav(S.tab),cls:'st'};
+}
+function countTo(el,to){const from=+(el.dataset.n||1800);el.dataset.n=to;const tok={};el._tok=tok;if(reduce||from===to){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);if(el._tok!==tok)return;el.textContent=fmt(k<1?Math.round((from+(to-from)*e)/10)*10:to);if(k<1&&el.isConnected&&el._tok===tok)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function wUpdate(m){
+ const $=id=>document.getElementById(id);if(!$('wr'))return;
+ wM=Math.max(0,Math.min(24,m));S.wait=Math.round(wM);const f=wM/24;
+ $('wth').style.left=f*100+'%';$('wfl').style.width=f*100+'%';$('wr').setAttribute('aria-valuenow',S.wait);
+ $('wBig').innerHTML=wBig(wM);
+ const s=wStage(wM),W=WST[s];
+ if(s!==wS){wS=s;$('wT').innerHTML=`<i class="dot"></i>${W.t}`;$('wS').textContent=W.s;$('wTr').textContent=W.tr;countTo($('wP'),W.p);
+  $('wV').innerHTML=W.v+(W.p>1800?` · <span class="wd">+${fmt(W.p-1800)} vs now</span>`:'');
+  $('wPu').classList.toggle('throb',s>=2)}
+ document.querySelectorAll('.wlb button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.wait));
+ /* decay grows from the spot on the crown down toward the pulp */
+ const k=Math.min(1,f*1.6),front=112+(330-112)*k,cx=309+(274-309)*k,cy=(100+front)/2,ry=(front-100)/2+16,rx=18+34*k;
+ const dk=$('wDk');dk.setAttribute('cx',cx);dk.setAttribute('cy',cy);dk.setAttribute('rx',rx);dk.setAttribute('ry',ry);dk.setAttribute('opacity',.45+.45*k);
+ $('wPuE').setAttribute('opacity',Math.max(0,Math.min(1,(wM-9)/6))*.8);
+ $('wAb').setAttribute('opacity',Math.max(0,Math.min(1,(wM-17)/5))*.9);
+ const H=WH,sc=H.w/540,fx=H.l+cx*sc,fy=H.t+(front-6)*sc;
+ $('wLd').setAttribute('d',`M${fx} ${fy} L250 270 L258 270`);$('wLc').setAttribute('cx',fx);$('wLc').setAttribute('cy',fy);
+}
+function wCancel(){if(wRaf)cancelAnimationFrame(wRaf);wRaf=null}
+function wTween(to,dur){wCancel();const from=wM,t0=performance.now(),d=reduce?1:(dur||Math.max(260,Math.abs(to-from)*55));
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;wUpdate(from+(to-from)*e);if(k<1&&document.getElementById('wr'))wRaf=requestAnimationFrame(step);else wRaf=null};wRaf=requestAnimationFrame(step)}
+function initWait(){
+ const wr=document.getElementById('wr');if(!wr)return;
+ wS=-1;wUpdate(S.wait||0);
+ const fromX=x=>{const r=wr.getBoundingClientRect();return (x-r.left)/r.width*24};
+ wr.addEventListener('pointerdown',e=>{wCancel();wr.setPointerCapture(e.pointerId);wr.classList.add('drag');wUpdate(fromX(e.clientX))});
+ wr.addEventListener('pointermove',e=>{if(wr.classList.contains('drag'))wUpdate(fromX(e.clientX))});
+ const end=()=>{if(!wr.classList.contains('drag'))return;wr.classList.remove('drag');const t=[0,6,12,24].reduce((a,b)=>Math.abs(b-wM)<Math.abs(a-wM)?b:a);wTween(t)};
+ wr.addEventListener('pointerup',end);wr.addEventListener('pointercancel',end);
+ if(S.waitPlay){S.waitPlay=false;setTimeout(()=>{if(document.getElementById('wr')&&wM===0)wTween(12,1500)},700)}
 }
 function tooth46(){
  const H=HERO[46];
@@ -511,13 +611,15 @@ function render(){
  const scr=document.getElementById('scr');const st=[...scr.querySelectorAll(':scope > [data-bot], :scope > [data-stack]')];let y=740;
  for(let k=st.length-1;k>=0;k--){const e=st[k];e.style.top=(y-e.offsetHeight)+'px';y-=e.offsetHeight+12}
  if(v.swipe)bindSwipe(scr);
- const key=S.ob!=null?'ob':S.lock?'lock':S.phase==='checkedin'?'day':S.phase;
+ initWait();
+ const key=S.wait!=null?'wait':S.ob!=null?'ob':S.lock?'lock':S.phase==='checkedin'?'day':S.phase;
  document.querySelectorAll('#scn button').forEach(b=>b.classList.toggle('on',b.dataset.v===key));
 }
 function toast(t){toastMsg=t;render()}
-function go(tab){S.tab=tab;S.stack=[];S.lifted=false;anim='in';render()}
-function push(v){if(S.stack[S.stack.length-1]===v)return;S.stack.push(v);S.lifted=false;anim='push';render()}
+function go(tab){S.wait=null;S.tab=tab;S.stack=[];S.lifted=false;anim='in';render()}
+function push(v){if(S.stack[S.stack.length-1]===v)return;S.wait=null;S.stack.push(v);S.lifted=false;anim='push';render()}
 function pop(){
+ S.wait=null;wCancel();
  const top=S.stack[S.stack.length-1];
  if(S.lifted&&S.tab==='teeth'&&S.teeth==='map'&&S.stack.length===1){const n=top==='tooth36'?36:46;S.stack.pop();S.lifted=false;anim='';render();dropBack(n);return}
  S.stack.pop();anim='pop';render();
@@ -548,6 +650,10 @@ phone.addEventListener('click',e=>{
   case 'tab':S.sheet=null;go(v);break;
   case 'push':S.sheet=null;push(v);break;
   case 'back':pop();break;
+  case 'wait':S.wait=0;S.waitPlay=true;anim='in';render();break;
+  case 'waitOff':wCancel();S.wait=null;anim='in';render();break;
+  case 'wstop':wTween(+v);break;
+  case 'waitKeep':{wCancel();const b=S.phase==='before';S.wait=null;anim='in';if(b){S.phase='confirmed';toast('Visit confirmed for '+visitStr())}else toast('Your visit stays on '+visitStr());break}
   case 'see':lift(+v);break;
   case 'maptap':mapTap(e);break;
   case 'confirm':S.phase='confirmed';toast('Visit confirmed for '+visitStr());break;
@@ -575,12 +681,12 @@ phone.addEventListener('click',e=>{
  }
 });
 /* scenario panel */
-const SCN=[['ob','Перший запуск','вхід за номером, план від лікаря'],['before','До візиту','Confirm або Change'],['confirmed','Підтверджено','за 2 дні до візиту'],['lock','Нагадування','ранок дня візиту'],['day','День візиту','«I\'m here», «Running late»'],['after','Після візиту','пломба, поради, оплата']];
+const SCN=[['ob','Перший запуск','вхід за номером, план від лікаря'],['before','До візиту','Confirm або Change'],['confirmed','Підтверджено','за 2 дні до візиту'],['lock','Нагадування','ранок дня візиту'],['day','День візиту','«I\'m here», «Running late»'],['after','Після візиту','пломба, поради, оплата'],['wait','Що, як почекати','шкала часу, зуб 36']];
 document.getElementById('scn').innerHTML=SCN.map((s,i)=>`<button data-v="${s[0]}"><b>${i}</b><span>${s[1]}<small>${s[2]}</small></span></button>`).join('');
 document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.a==='reset'){S=S0();anim='in';render();return}
  const v=b.dataset.v;if(!v)return;const keep={day:S.day,time:S.time,b46:S.b46,bC:S.bC,rem:S.rem};
- if(v==='ob'){S=S0()}else{S.ob=null;S.lock=false;S.sheet=null;S.stack=[];S.tab='home';S.late=0;if(v==='lock'){S.lock=true;S.phase='confirmed'}else S.phase=v;Object.assign(S,keep)}
+ if(v==='wait'){wCancel();Object.assign(S,{ob:null,lock:false,sheet:null,tab:'home',stack:['tooth36'],late:0,lifted:false,phase:S.phase==='confirmed'?'confirmed':'before'});Object.assign(S,keep);S.wait=0;S.waitPlay=true}else if(v==='ob'){S=S0()}else{S.wait=null;S.ob=null;S.lock=false;S.sheet=null;S.stack=[];S.tab='home';S.late=0;if(v==='lock'){S.lock=true;S.phase='confirmed'}else S.phase=v;Object.assign(S,keep)}
  anim='in';if(innerWidth<=820)document.getElementById('side').classList.remove('open');render()});
 document.getElementById('sideTg').onclick=()=>document.getElementById('side').classList.toggle('open');
 /* fit */
