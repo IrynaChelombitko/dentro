@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Inside Dental">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="Inside Dental: a clickable patient app prototype for a dental clinic in Podil, Kyiv. A Behance case by Iryna Chelombitko.">
+<meta name="description" content="Inside Dental: a clickable patient app prototype for a dental clinic in DUMBO, Brooklyn. A Behance case by Iryna Chelombitko.">
 <link rel="manifest" href="manifest.webmanifest"><!--pwa-->
 <link rel="apple-touch-icon" href="pwa/icon-180.png"><!--pwa-->
 <link rel="icon" type="image/png" href="pwa/icon-192.png"><!--pwa-->
@@ -359,6 +359,17 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .dl .t17{color:#fff}
 .dl .chev{color:rgba(255,255,255,.4)}
 .dl .dot{flex:0 0 10px;height:10px;margin:0}
+
+/* plan: more air */
+.flow.pl{padding-bottom:220px}
+.flow .plsum{display:block;width:100%;text-align:left;margin-top:20px}
+.tl{padding:6px 16px}
+.tl .it{padding:12px 0}
+.tl .it:not(:last-child)::after{left:23px;top:calc(50% + 31px);bottom:calc(-50% + 31px)}
+.tl .th{flex:0 0 48px;height:56px}
+.tl .tx .t15{margin-top:2px}
+.ctaw{position:absolute;z-index:22;left:0;right:0;top:636px;height:122px;padding:32px 16px 0;display:flex;background:linear-gradient(180deg,rgba(244,246,248,0),var(--list) 30%)}
+.t34 .tm{font-size:26px;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -383,7 +394,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 {
 const A='assets/';
-const IMG={tooth:A+'tooth.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
+const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
 const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC={
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
@@ -397,12 +408,12 @@ const IC={
  phone:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 3.2c.5-.2 1.1 0 1.4.5l1.8 3c.3.5.2 1.1-.2 1.5L8.3 9.4c1 2.2 3 4.2 5.3 5.3l1.2-1.3c.4-.4 1-.5 1.5-.2l3 1.8c.5.3.7.9.5 1.4l-.8 2.1c-.3.8-1.1 1.3-1.9 1.2C10.4 19 5 13.6 4.3 6.9c-.1-.8.4-1.6 1.2-1.9z"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 const TABS=[['home','Home'],['teeth','Teeth'],['plan','Plan'],['clinic','Clinic']];
-const CLINIC={name:'Inside Dental',addr:'Kostiantynivska 12, Podil',tel:'+380 44 000 12 12',msg:'+380 67 000 34 34'};
+const CLINIC={name:'Inside Dental',addr:'145 Front Street, Brooklyn',tel:'(718) 555-0142',msg:'(718) 555-0186'};
 
 /* data */
-const DAYS36=[{id:'d4',d:'Fri',n:'4 Dec',rel:'In 2 days',t:['10:30','15:00']},{id:'d7',d:'Mon',n:'7 Dec',rel:'In 5 days',t:['9:00','13:30','18:00']},{id:'d8',d:'Tue',n:'8 Dec',rel:'In 6 days',t:['16:30']},{id:'d10',d:'Thu',n:'10 Dec',rel:'In 8 days',t:['12:00','17:30']}];
-const DAYS46=[{id:'j7',d:'Thu',n:'7 Jan',t:['9:30','14:00']},{id:'j8',d:'Fri',n:'8 Jan',t:['11:00']},{id:'j12',d:'Tue',n:'12 Jan',t:['10:00','16:00']}];
-const DAYSC=[{id:'f3',d:'Wed',n:'3 Feb',t:['10:00','17:30']},{id:'f5',d:'Fri',n:'5 Feb',t:['8:30']},{id:'f9',d:'Tue',n:'9 Feb',t:['12:00','15:30']}];
+const DAYS36=[{id:'d4',d:'Fri',n:'Dec 4',rel:'In 2 days',t:['10:30','15:00']},{id:'d7',d:'Mon',n:'Dec 7',rel:'In 5 days',t:['9:00','13:30','18:00']},{id:'d8',d:'Tue',n:'Dec 8',rel:'In 6 days',t:['16:30']},{id:'d10',d:'Thu',n:'Dec 10',rel:'In 8 days',t:['12:00','17:30']}];
+const DAYS46=[{id:'j7',d:'Thu',n:'Jan 7',t:['9:30','14:00']},{id:'j8',d:'Fri',n:'Jan 8',t:['11:00']},{id:'j12',d:'Tue',n:'Jan 12',t:['10:00','16:00']}];
+const DAYSC=[{id:'f3',d:'Wed',n:'Feb 3',t:['10:00','17:30']},{id:'f5',d:'Fri',n:'Feb 5',t:['8:30']},{id:'f9',d:'Tue',n:'Feb 9',t:['12:00','15:30']}];
 const POS={21:[323,69],22:[250,90],23:[194,136],24:[156,201],25:[127,267],26:[105,352],27:[84,447],28:[75,531],11:[405,68],12:[477,89],13:[535,136],14:[573,201],15:[602,267],16:[625,352],17:[645,447],18:[655,530],31:[333,1117],32:[273,1099],33:[216,1064],34:[170,1009],35:[139,943],36:[124,850],37:[91,752],38:[80,654],41:[395,1117],42:[455,1099],43:[512,1066],44:[559,1009],45:[590,943],46:[608,845],47:[639,752],48:[650,654]};
 const TN=['','central incisor','lateral incisor','canine','first premolar','second premolar','first molar','second molar','wisdom tooth'];
 const QN={1:'Upper right',2:'Upper left',3:'Lower left',4:'Lower right'};
@@ -417,12 +428,17 @@ let S=S0(),anim='in',lastSheet=null,toastMsg=null;
 /* helpers */
 const after=()=>S.phase==='after',conf=()=>S.phase!=='before',today=()=>S.phase==='day'||S.phase==='checkedin';
 const dayStr=()=>S.day.d+', '+S.day.n;
-const visitStr=()=>dayStr()+', '+S.time;
+const visitStr=()=>dayStr()+', '+t12(S.time);
 const tAt=o=>{const[h,m]=S.time.split(':').map(Number);const t=h*60+m+o;return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-const leaveBy=()=>tAt(-25),eatAt=()=>tAt(70);
-const fmt=n=>'₴'+n.toLocaleString('en-US');
-const paid=()=>3800+(after()?1800:0);
-const sbTime=()=>S.ob!=null?'9:41':{before:'9:41',confirmed:'9:41',day:tAt(-70),checkedin:tAt(-3),after:tAt(42)}[S.phase];
+const leaveBy=()=>t12(tAt(-25)),eatAt=()=>t12(tAt(70));
+const fmt=n=>'$'+n.toLocaleString('en-US');
+const TOTAL=3320;
+/* US dentists use Universal numbering (1-32); the code keys teeth by FDI, so convert for display */
+const U=n=>{const q=Math.floor(n/10),d=n%10;return q===1?9-d:q===2?8+d:q===3?25-d:24+d};
+const t12=s=>{const[h,m]=s.split(':').map(Number);return `${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
+const c12=s=>{const[h,m]=s.split(':').map(Number);return `${(h+11)%12+1}:${String(m).padStart(2,'0')}`};
+const paid=()=>1440+(after()?220:0);
+const sbTime=()=>S.ob!=null?'9:41':{before:'9:41',confirmed:'9:41',day:c12(tAt(-70)),checkedin:c12(tAt(-3)),after:c12(tAt(42))}[S.phase];
 const SB=()=>`<div class="sb"><span>${sbTime()}</span><i><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="23.5" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></i></div>`;
 const nav=on=>`<nav class="tb lg">${TABS.map(t=>`<a class="${t[0]===on?'on':''}" data-a="tab" data-v="${t[0]}">${IC[t[0]]}${t[1]}</a>`).join('')}</nav>`;
 const backBtn=()=>`<button class="ibtn back lg" data-a="back" aria-label="Back">${IC.back}</button>`;
@@ -442,11 +458,11 @@ function home(){
  h+=img(IMG.tooth,87,116,252,355);
  h+=`<i class="pin" style="left:222px;top:159px"></i>`;
  const tag=today()?'Filling today':conf()?'Filling on '+S.day.d:'Early decay';
- h+=`<button class="tag lg" style="left:246px;top:184px" data-a="push" data-v="tooth36"><div class="t17">Tooth 36</div><div class="t15"><i class="dot"></i>${tag}</div></button>`;
+ h+=`<button class="tag lg" style="left:246px;top:184px" data-a="push" data-v="tooth36"><div class="t17">Tooth 19</div><div class="t15"><i class="dot"></i>${tag}</div></button>`;
  let c='';const P=S.phase;
- if(P==='before')c=`<div class="t13">Next visit · Dr. Olena Koval</div><div class="t34 num" style="margin-top:6px">${visitStr()}</div>${steps(0)}<div class="t15" style="margin-top:12px">Tooth 36, filling · 40 min · ₴1,800</div><div class="btns"><button class="btn" data-a="confirm">Confirm</button><button class="btn sec" data-a="sheet" data-v="change">Change</button></div>`;
- if(P==='confirmed')c=`<div class="row"><div class="t13 sp">Confirmed · ${S.day.rel.toLowerCase()}</div><button class="t13" style="color:var(--ink);font-weight:600" data-a="sheet" data-v="change">Change</button></div><div class="t34 num" style="margin-top:6px">${visitStr()}</div>${steps(1)}<div class="t15" style="margin-top:12px">Tooth 36, filling · 40 min · ₴1,800</div><div class="btns"><button class="btn" data-a="toast" data-v="Route to Kostiantynivska 12 opened">Route</button><button class="btn sec" data-a="toast" data-v="Added to your calendar">Add to calendar</button></div>`;
- if(P==='day')c=`<div class="t13">Today · Dr. Olena Koval</div><div class="t34 num" style="margin-top:6px">Today, ${S.time}</div>${steps(2)}<div class="t15" style="margin-top:12px">${S.late?`Running ${S.late} min late · the clinic knows`:`Leave by ${leaveBy()} · 18 min walk`}</div><div class="btns"><button class="btn" data-a="checkin">I'm here</button><button class="btn sec" data-a="sheet" data-v="late">Running late</button></div>`;
+ if(P==='before')c=`<div class="t13">Next visit · Dr. Olivia Koval</div><div class="t34 num" style="margin-top:6px;white-space:nowrap">${dayStr()}<span class="tm">, ${t12(S.time)}</span></div>${steps(0)}<div class="t15" style="margin-top:12px">Tooth 19, filling · 40 min · $220</div><div class="btns"><button class="btn" data-a="confirm">Confirm</button><button class="btn sec" data-a="sheet" data-v="change">Change</button></div>`;
+ if(P==='confirmed')c=`<div class="row"><div class="t13 sp">Confirmed · ${S.day.rel.toLowerCase()}</div><button class="t13" style="color:var(--ink);font-weight:600" data-a="sheet" data-v="change">Change</button></div><div class="t34 num" style="margin-top:6px;white-space:nowrap">${dayStr()}<span class="tm">, ${t12(S.time)}</span></div>${steps(1)}<div class="t15" style="margin-top:12px">Tooth 19, filling · 40 min · $220</div><div class="btns"><button class="btn" data-a="toast" data-v="Route to 145 Front Street opened">Route</button><button class="btn sec" data-a="toast" data-v="Added to your calendar">Add to calendar</button></div>`;
+ if(P==='day')c=`<div class="t13">Today · Dr. Olivia Koval</div><div class="t34 num" style="margin-top:6px">Today, ${t12(S.time)}</div>${steps(2)}<div class="t15" style="margin-top:12px">${S.late?`Running ${S.late} min late · the clinic knows`:`Leave by ${leaveBy()} · 18 min walk`}</div><div class="btns"><button class="btn" data-a="checkin">I'm here</button><button class="btn sec" data-a="sheet" data-v="late">Running late</button></div>`;
  if(P==='checkedin')c=`<div class="t13"><i class="dot g"></i>You're checked in</div><div class="t22" style="margin-top:6px">Dr. Koval will call you in about 5 min</div>${steps(2)}<div class="t15" style="margin-top:12px">Room 3, floor 3. Water and coffee are in the lounge.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
  h+=card(c);
  return {html:h+nav('home'),cls:'st'};
@@ -455,17 +471,17 @@ function homeAfter(){
  let h=SB()+topbar();
  h+=`<i class="shadow" style="left:95px;top:380px;width:200px;height:50px"></i><i class="floor" style="left:75px;top:372px;width:240px;height:66px"></i>`;
  h+=img(IMG.t36f,105,112,210,296);
- h+=`<i class="pin g" style="left:216px;top:147px"></i><button class="tag lg" style="left:240px;top:172px" data-a="push" data-v="tooth36"><div class="t17">Tooth 36</div><div class="t15"><i class="dot g"></i>Filled today</div></button>`;
- h+=card(`<div class="t13">Done today · ${dayStr()}</div><div class="t22" style="margin-top:6px">Tooth 36 is filled</div><div class="r17" style="margin-top:10px">Eat once the numbness wears off, about ${eatAt()}.</div><div class="t15" style="margin-top:6px">Cold may feel sharp for a few days. That's normal.</div>`,{stack:1});
- const b=S.b46?`<button class="btn sec" data-a="push" data-v="tooth46">Impressions booked · ${S.b46.d}, ${S.b46.n}</button>`:`<button class="btn" data-a="sheet" data-v="book46">Book impressions, tooth 46</button>`;
- h+=card(`<div class="row"><div class="t15 sp">Paid today ₴1,800</div><div class="t17 num">${fmt(paid())} of ₴16,300</div></div><div class="bar"><i style="width:${paid()/16300*100}%"></i></div><div class="btns">${b}</div>`);
+ h+=`<i class="pin g" style="left:216px;top:147px"></i><button class="tag lg" style="left:240px;top:172px" data-a="push" data-v="tooth36"><div class="t17">Tooth 19</div><div class="t15"><i class="dot g"></i>Filled today</div></button>`;
+ h+=card(`<div class="t13">Done today · ${dayStr()}</div><div class="t22" style="margin-top:6px">Tooth 19 is filled</div><div class="r17" style="margin-top:10px">Eat once the numbness wears off, about ${eatAt()}.</div><div class="t15" style="margin-top:6px">Cold may feel sharp for a few days. That's normal.</div>`,{stack:1});
+ const b=S.b46?`<button class="btn sec" data-a="push" data-v="tooth46">Impressions booked · ${S.b46.d}, ${S.b46.n}</button>`:`<button class="btn" data-a="sheet" data-v="book46">Book impressions, tooth 30</button>`;
+ h+=card(`<div class="row"><div class="t15 sp">Paid today $220</div><div class="t17 num">${fmt(paid())} of $3,320</div></div><div class="bar"><i style="width:${paid()/TOTAL*100}%"></i></div><div class="btns">${b}</div>`);
  return {html:h+nav('home'),cls:'st'};
 }
 /* tooth details */
 function tooth36(){
  const A=after(),H=HERO[36];
  if(S.wait!=null&&!A)return waitView();
- let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 36</div><div class="t15">Lower left first molar</div></div>`;
+ let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 19</div><div class="t15">Lower left first molar</div></div>`;
  h+=`<i class="shadow" style="left:20px;top:470px;width:230px;height:50px"></i>`;
  h+=img(A?IMG.t36f:IMG.tooth,H.l,H.t,H.w,H.h);
  h+=ldr([[156,224,258,222,262],[207,287,258,282,262],[136,317,258,330,262],[120,480,258,462,262]]);
@@ -474,26 +490,26 @@ function tooth36(){
  h+=cl(266,272,'Enamel','Outer layer',1)+cl(266,320,'Pulp','Healthy nerve',2)+cl(266,452,'Roots','No infection',3);
  if(!A&&!today())h+=`<button class="wpill lg" data-a="wait">${IC.clock}What if I wait?</button>`;
  let c;const P=S.phase;
- if(P==='before')c=`<div class="t13">Found on 12 Nov</div><div class="row" style="margin-top:6px"><div class="t22 sp">One filling, 40 min</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Numb, clean the spot, fill. ${visitStr()} with Dr. Olena Koval.</div><div class="btns"><button class="btn" data-a="confirm">Confirm visit</button><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
- else if(!A)c=`<div class="t13"><i class="dot g"></i>${P==='checkedin'?"You're checked in":'Visit confirmed'}</div><div class="row" style="margin-top:6px"><div class="t22 sp num">${today()?'Today, '+S.time:visitStr()}</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">One filling, 40 min. You pay after the visit.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button>${today()?'':'<button class="btn sec" data-a="sheet" data-v="change">Change</button>'}</div>`;
- else c=`<div class="t13">Filled on ${dayStr()}</div><div class="row" style="margin-top:6px"><div class="t22 sp">Done, paid</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Composite filling, matched to your enamel. We'll check it at your next cleaning.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
+ if(P==='before')c=`<div class="t13">Found on Nov 12</div><div class="row" style="margin-top:6px"><div class="t22 sp">One filling, 40 min</div><div class="t22 num">$220</div></div><div class="t15" style="margin-top:6px">Numb, clean the spot, fill. ${visitStr()} with Dr. Olivia Koval.</div><div class="btns"><button class="btn" data-a="confirm">Confirm visit</button><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
+ else if(!A)c=`<div class="t13"><i class="dot g"></i>${P==='checkedin'?"You're checked in":'Visit confirmed'}</div><div class="row" style="margin-top:6px"><div class="t22 sp num">${today()?'Today, '+t12(S.time):visitStr()}</div><div class="t22 num">$220</div></div><div class="t15" style="margin-top:6px">One filling, 40 min. You pay after the visit.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button>${today()?'':'<button class="btn sec" data-a="sheet" data-v="change">Change</button>'}</div>`;
+ else c=`<div class="t13">Filled on ${dayStr()}</div><div class="row" style="margin-top:6px"><div class="t22 sp">Done, paid</div><div class="t22 num">$220</div></div><div class="t15" style="margin-top:6px">Composite filling, matched to your enamel. We'll check it at your next cleaning.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
  h+=card(c);
  return {html:h+nav(S.tab),cls:'st'};
 }
 
 /* what if I wait: drag time, watch the decay grow and the price change */
 const WST=[
- {t:'In enamel',s:"Doesn't hurt yet",tr:'Small filling',v:'1 visit, 40 min',p:1800},
- {t:'In dentin',s:'Sharp with cold and sweet',tr:'Deep filling',v:'1 visit, 60 min',p:2600},
- {t:'Near the nerve',s:'Aches at night',tr:'Root canal and filling',v:'2 visits',p:5000},
- {t:'Nerve infected',s:'Constant pain. What happened to tooth 46',tr:'Root canal and crown',v:'3 visits',p:12700}];
+ {t:'In enamel',s:"Doesn't hurt yet",tr:'Small filling',v:'1 visit, 40 min',p:220},
+ {t:'In dentin',s:'Sharp with cold and sweet',tr:'Deep filling',v:'1 visit, 60 min',p:320},
+ {t:'Near the nerve',s:'Aches at night',tr:'Root canal and filling',v:'2 visits',p:1420},
+ {t:'Nerve infected',s:'Constant pain. What happened to tooth 30',tr:'Root canal and crown',v:'3 visits',p:2700}];
 const wStage=m=>m>=18?3:m>=10?2:m>=4?1:0;
 function wBig(m){const r=Math.round(m);if(r===0)return '<b>Now</b>';if(r===12)return '<b>1</b><span>year</span>';if(r===24)return '<b>2</b><span>years</span>';return `<b>${r}</b><span>${r===1?'month':'months'}</span>`}
 let wM=0,wS=-1,wRaf=null;
 const WH={l:34,t:166,w:206,h:290};
 function waitView(){
  const H=WH;
- let h=SB()+`<button class="ibtn back lg" data-a="waitOff" aria-label="Back">${IC.back}</button><div class="ttl" style="top:110px"><div class="t34">Tooth 36</div><div class="t15">What happens if you wait</div></div>`;
+ let h=SB()+`<button class="ibtn back lg" data-a="waitOff" aria-label="Back">${IC.back}</button><div class="ttl" style="top:110px"><div class="t34">Tooth 19</div><div class="t15">What happens if you wait</div></div>`;
  h+=`<i class="shadow" style="left:32px;top:432px;width:210px;height:44px"></i>`;
  h+=img(IMG.tooth,H.l,H.t,H.w,H.h);
  h+=`<svg class="dsv" viewBox="0 0 540 760" style="left:${H.l}px;top:${H.t}px;width:${H.w}px;height:${H.h}px"><defs>
@@ -507,15 +523,15 @@ function waitView(){
  h+=`<i class="pin" style="left:143px;top:202px"></i>`;
  h+=`<div class="wcol"><div class="wbig" id="wBig"><b>Now</b></div><div class="t17" id="wT"><i class="dot"></i>In enamel</div><div class="t15" id="wS">Doesn't hurt yet</div></div>`;
  const lbl=(S.phase==='before'?'Confirm visit':'Keep my visit')+` · ${S.day.d}, ${S.day.n}`;
- h+=`<section class="card" style="bottom:104px">`+(`<div class="t13">Dr. Koval's estimate from your X-ray, 12 Nov</div>
+ h+=`<section class="card" style="bottom:104px">`+(`<div class="t13">Dr. Koval's estimate from your X-ray, Nov 12</div>
 <div class="wr" id="wr" role="slider" aria-label="Time from now" aria-valuemin="0" aria-valuemax="24"><div class="wbase"></div><div class="wfl" id="wfl"></div><div class="wtk mi"></div><div class="wtk ma"></div><div class="wth" id="wth"></div></div>
 <div class="wlb"><button data-a="wstop" data-v="0" style="left:0">Now</button><button data-a="wstop" data-v="6" style="left:25%">6 mo</button><button data-a="wstop" data-v="12" style="left:50%">1 yr</button><button data-a="wstop" data-v="24" style="left:100%">2 yrs</button></div>
-<div class="row" style="margin-top:14px"><div class="t22 sp" id="wTr">Small filling</div><div class="t22 num" id="wP">₴1,800</div></div>
+<div class="row" style="margin-top:14px"><div class="t22 sp" id="wTr">Small filling</div><div class="t22 num" id="wP">$220</div></div>
 <div class="t15" id="wV" style="margin-top:4px">1 visit, 40 min</div>
 <div class="btns"><button class="btn" data-a="waitKeep">${lbl}</button></div>`)+`</section>`;
  return {html:h+nav(S.tab),cls:'st'};
 }
-function countTo(el,to){const from=+(el.dataset.n||1800);el.dataset.n=to;const tok={};el._tok=tok;if(reduce||from===to){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);if(el._tok!==tok)return;el.textContent=fmt(k<1?Math.round((from+(to-from)*e)/10)*10:to);if(k<1&&el.isConnected&&el._tok===tok)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function countTo(el,to){const from=+(el.dataset.n||220);el.dataset.n=to;const tok={};el._tok=tok;if(reduce||from===to){el.textContent=fmt(to);return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/420),e=1-Math.pow(1-k,3);if(el._tok!==tok)return;el.textContent=fmt(k<1?Math.round((from+(to-from)*e)/10)*10:to);if(k<1&&el.isConnected&&el._tok===tok)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function wUpdate(m){
  const $=id=>document.getElementById(id);if(!$('wr'))return;
  wM=Math.max(0,Math.min(24,m));S.wait=Math.round(wM);const f=wM/24;
@@ -523,7 +539,7 @@ function wUpdate(m){
  $('wBig').innerHTML=wBig(wM);
  const s=wStage(wM),W=WST[s];
  if(s!==wS){wS=s;$('wT').innerHTML=`<i class="dot"></i>${W.t}`;$('wS').textContent=W.s;$('wTr').textContent=W.tr;countTo($('wP'),W.p);
-  $('wV').innerHTML=W.v+(W.p>1800?` · <span class="wd">+${fmt(W.p-1800)} vs now</span>`:'');
+  $('wV').innerHTML=W.v+(W.p>220?` · <span class="wd">+${fmt(W.p-220)} vs now</span>`:'');
   $('wPu').classList.toggle('throb',s>=2)}
  document.querySelectorAll('.wlb button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.wait));
  /* decay grows from the spot on the crown down toward the pulp */
@@ -558,19 +574,19 @@ const QA={
  'Can I brush tonight?':'Yes, brush as usual. The filling is already fully hard.'};
 function chatMsgs(){
  const P=S.phase;const m=[
-  {d:'Thu, 12 Nov'},
-  {t:'Marta, here is your X-ray from today. The spot on tooth 36 is small and only in the enamel: one filling, 40 minutes.',att:1},
-  {t:'Tooth 46 needs a root canal first, then a crown. I booked the root canal for Fri, 20 Nov.'},
+  {d:'Thu, Nov 12'},
+  {t:'Marta, here is your X-ray from today. The spot on tooth 19 is small and only in the enamel: one filling, 40 minutes.',att:1},
+  {t:'Tooth 30 needs a root canal first, then a crown. I booked the root canal for Fri, Nov 20.'},
   {me:1,t:'Thank you! Will the crown look like my other teeth?'},
-  {t:'Yes. Dr. Melnyk matches the ceramic to your enamel. Nobody will see the difference.'},
-  {d:'Fri, 20 Nov'},
-  {t:'The root canal on 46 is done. It may ache a little for 2 or 3 days. Write to me if it gets worse.'},
+  {t:'Yes. Dr. Miller matches the ceramic to your enamel. Nobody will see the difference.'},
+  {d:'Fri, Nov 20'},
+  {t:'The root canal on tooth 30 is done. It may ache a little for 2 or 3 days. Write to me if it gets worse.'},
   {me:1,t:'All good, no pain at all.'},
   {d:'Today'}];
- if(P==='before')m.push({sys:`Filling, tooth 36 · ${visitStr()} · waiting for your confirmation`});
+ if(P==='before')m.push({sys:`Filling, tooth 19 · ${visitStr()} · waiting for your confirmation`});
  else if(P==='confirmed')m.push({sys:`Visit confirmed · ${visitStr()}`});
- else if(P==='day'||P==='checkedin')m.push({t:`See you at ${S.time}, Marta. If you feel nervous, tell me at the start and we'll go slowly.`});
- else m.push({t:`All done, tooth 36 is filled. Eat after ${eatAt()} and skip very hot drinks today.`});
+ else if(P==='day'||P==='checkedin')m.push({t:`See you at ${t12(S.time)}, Marta. If you feel nervous, tell me at the start and we'll go slowly.`});
+ else m.push({t:`All done, tooth 19 is filled. Eat after ${eatAt()} and skip very hot drinks today.`});
  return m.concat(S.chat||[]);
 }
 function chat(){
@@ -578,13 +594,13 @@ function chat(){
  let th=ms.map(x=>{
   if(x.d)return `<div class="dsep">${x.d}</div>`;
   if(x.sys)return `<div class="sysm">${x.sys}</div>`;
-  let b=`<div class="bub ${x.me?'me':''}">${x.t}${x.att?`<button class="att" data-a="push" data-v="xray"><i></i><span>Panoramic X-ray <em>· 12 Nov</em></span></button>`:''}</div>`;
+  let b=`<div class="bub ${x.me?'me':''}">${x.t}${x.att?`<button class="att" data-a="push" data-v="xray"><i></i><span>Panoramic X-ray <em>· Nov 12</em></span></button>`:''}</div>`;
   if(x.saved)b+=`<div class="bmeta">Saved answer from Dr. Koval</div>`;
   if(x.sent)b+=`<div class="bmeta me">Delivered · Dr. Koval replies within a few hours</div>`;
   return b}).join('');
  if(S.typing)th+=`<div class="bub typing"><i></i><i></i><i></i></div>`;
  const qs=(after()?['It feels sharp with cold','When can I eat?','Can I brush tonight?']:['Will it hurt?','Can I eat before?','How long does a filling last?']).filter(q=>!(S.asked||[]).includes(q));
- let h=SB()+`<div class="chd"><button class="ibtn back lg" data-a="back" aria-label="Back">${IC.back}</button><div class="who"><span class="ini">OK</span><div><div class="t17">Dr. Olena Koval</div><div class="t13">Dentist · replies within a few hours</div></div></div></div>`;
+ let h=SB()+`<div class="chd"><button class="ibtn back lg" data-a="back" aria-label="Back">${IC.back}</button><div class="who"><span class="ini">OK</span><div><div class="t17">Dr. Olivia Koval</div><div class="t13">Dentist · replies within a few hours</div></div></div></div>`;
  h+=`<div class="thr" id="thr">${th}</div>`;
  if(qs.length&&!S.typing)h+=`<div class="chips">${qs.map(q=>`<button data-a="ask" data-v="${q}">${q}</button>`).join('')}</div>`;
  h+=`<div class="cmp"><button class="pl" data-a="toast" data-v="Camera opened" aria-label="Add a photo">+</button><input id="cin" placeholder="Message Dr. Koval" autocomplete="off" enterkeyhint="send"><button class="sd" data-a="csend" aria-label="Send">${IC.send}</button></div>`;
@@ -597,47 +613,48 @@ function askQ(q){
 function sendMsg(){const el=document.getElementById('cin');const t=(el&&el.value||'').trim();if(!t)return;S.chat=[...(S.chat||[]).map(x=>({...x,sent:0})),{me:1,t:t.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])),sent:1}];render()}
 /* ---------- payments and receipts ---------- */
 const RCPT={
- c12:{n:'Check-up and X-ray',d:()=>'Thu, 12 Nov',by:'Card',it:[['Check-up and consultation',350],['Panoramic X-ray',250]]},
- r20:{n:'Root canal, tooth 46',d:()=>'Fri, 20 Nov',by:'Card',it:[['Root canal treatment, 2 canals',2600],['Local anaesthesia',200],['Temporary crown',400]]},
- f36:{n:'Filling, tooth 36',d:()=>dayStr(),by:'Card',it:[['Composite filling',1600],['Local anaesthesia',200]]}};
+ c12:{n:'Check-up and X-ray',d:()=>'Thu, Nov 12',by:'Card',it:[['Exam and consultation',95],['Panoramic X-ray',145]]},
+ r20:{n:'Root canal, tooth 30',d:()=>'Fri, Nov 20',by:'Card',it:[['Root canal, molar',1050],['Core buildup',150]]},
+ f36:{n:'Filling, tooth 19',d:()=>dayStr(),by:'Card',it:[['Composite filling, 1 surface',220]]}};
 const rsum=k=>RCPT[k].it.reduce((a,b)=>a+b[1],0);
 function pay(){
- const A=after(),P=paid(),left=16300-P;
+ const A=after(),P=paid(),left=TOTAL-P;
  const ri=(t,s,r,a,v)=>`<button class="it" ${a?`data-a="${a}" data-v="${v}"`:''}><div class="tx"><span class="t17">${t}</span><span class="t15">${s}</span></div>${r}</button>`;
  let f=`<div class="hd"><div class="t34">Payments</div><div class="t15" style="margin-top:6px">You pay at the clinic after each visit, by card or cash. Receipts arrive here.</div></div>`;
- f+=`<section class="card"><div class="big"><span class="t34 num">${fmt(P)}</span><span class="t15">paid of ₴16,300</span></div><div class="bar"><i style="width:${P/16300*100}%"></i></div><div class="t15" style="margin-top:10px">${fmt(left)} left · ${A?3:4} visits</div></section>`;
- if(!A)f+=`<section class="card"><div class="t13">Next payment</div><div class="row" style="margin-top:6px"><div class="t17 sp">Filling, tooth 36</div><div class="t17 num">₴1,800</div></div><div class="t15" style="margin-top:2px">After your visit, ${visitStr()}</div></section>`;
+ f+=`<section class="card"><div class="big"><span class="t34 num">${fmt(P)}</span><span class="t15">paid of $3,320</span></div><div class="bar"><i style="width:${P/TOTAL*100}%"></i></div><div class="t15" style="margin-top:10px">${fmt(left)} left · ${A?3:4} visits · prices before insurance</div></section>`;
+ f+=`<div class="list"><button class="it" data-a="toast" data-v="Take a photo of your insurance card"><div class="tx sp"><span class="t17">Dental insurance</span><span class="t15">Not added · we'll show what your plan covers</span></div><span class="btn sm sec">Add</span></button></div>`;
+ if(!A)f+=`<section class="card"><div class="t13">Next payment</div><div class="row" style="margin-top:6px"><div class="t17 sp">Filling, tooth 19</div><div class="t17 num">$220</div></div><div class="t15" style="margin-top:2px">After your visit, ${visitStr()}</div></section>`;
  const ks=A?['f36','r20','c12']:['r20','c12'];
  f+=`<div class="t13 sec">Receipts</div><div class="list" style="margin-top:8px">${ks.map(k=>ri(RCPT[k].n,RCPT[k].d()+' · '+RCPT[k].by,`<span class="t17 num">${fmt(rsum(k))}</span><span class="chev">›</span>`,'sheet','rc:'+k)).join('')}</div>`;
- const fut=[];if(!A)fut.push(['Filling, tooth 36',visitStr(),1800]);
- fut.push(['Impressions, tooth 46',S.b46?`${S.b46.d}, ${S.b46.n}`:'January, not booked',4000],['Ceramic crown, tooth 46','Two weeks after impressions',5500],['Cleaning',S.bC?`${S.bC.d}, ${S.bC.n}`:'February, any day',1200]);
+ const fut=[];if(!A)fut.push(['Filling, tooth 19',visitStr(),220]);
+ fut.push(['Impressions, tooth 30',S.b46?`${S.b46.d}, ${S.b46.n}`:'January, not booked',700],['Ceramic crown, tooth 30','Two weeks after impressions',800],['Cleaning',S.bC?`${S.bC.d}, ${S.bC.n}`:'February, any day',160]);
  f+=`<div class="t13 sec">Still in your plan</div><div class="list" style="margin-top:8px">${fut.map(x=>ri(x[0],x[1],`<span class="t17 num" style="font-weight:500;color:var(--mute)">${fmt(x[2])}</span>`)).join('')}</div>`;
  return {html:SB()+`<div class="topfade"></div><button class="ibtn back lg" data-a="back" aria-label="Back" style="z-index:25">${IC.back}</button><div class="flow pushed">${f}</div>`};
 }
 function rcptSheet(k){const r=RCPT[k];
- return `<div class="t22">Receipt</div><div class="t15" style="margin-top:4px">${CLINIC.name} · ${CLINIC.addr}, Kyiv</div><div class="t13" style="margin-top:14px">${r.n} · ${r.d()} · Dr. ${k==='c12'||k==='f36'?'Olena Koval':'Olena Koval'}</div><div style="margin-top:6px">${r.it.map(x=>`<div class="rc"><span>${x[0]}</span><span class="num">${fmt(x[1])}</span></div>`).join('')}<div class="rc tot"><span>Paid by ${r.by.toLowerCase()}</span><span class="num">${fmt(rsum(k))}</span></div></div><div class="btns"><button class="btn sec" data-a="toast2" data-v="Receipt saved as PDF">Save PDF</button><button class="btn" data-a="close">Done</button></div>`}
+ return `<div class="t22">Receipt</div><div class="t15" style="margin-top:4px">${CLINIC.name} · 145 Front Street, Brooklyn, NY 11201</div><div class="t13" style="margin-top:14px">${r.n} · ${r.d()} · Dr. ${k==='c12'||k==='f36'?'Olivia Koval':'Olivia Koval'}</div><div style="margin-top:6px">${r.it.map(x=>`<div class="rc"><span>${x[0]}</span><span class="num">${fmt(x[1])}</span></div>`).join('')}<div class="rc tot"><span>Paid by ${r.by.toLowerCase()}</span><span class="num">${fmt(rsum(k))}</span></div></div><div class="btns"><button class="btn sec" data-a="toast2" data-v="Receipt saved as PDF">Save PDF</button><button class="btn" data-a="close">Done</button></div>`}
 /* ---------- x-rays and documents ---------- */
 const XS=390/1396;
 const XLOW=[[48,270],[47,355],[46,440],[45,505],[44,555],[43,600],[42,640],[41,675],[31,715],[32,750],[33,800],[34,841],[35,896],[36,950],[37,1046],[38,1126]];
 const XUP=[[18,315],[17,370],[16,425],[15,490],[14,535],[13,580],[12,625],[11,670],[21,725],[22,770],[23,815],[24,860],[25,905],[26,965],[27,1030],[28,1085]];
-const XNOTE={36:()=>after()?'36 · filled today':'36 · small decay',46:()=>'46 · canals filled, temporary crown',16:()=>'16 · old filling, looks good'};
+const XNOTE={36:()=>after()?'19 · filled today':'19 · small decay',46:()=>'30 · canals filled, temporary crown',16:()=>'3 · old filling, looks good'};
 const XPT={36:[950,416],46:[443,419],16:[425,343]};
 function xNear(x,y){const nx=x/XS,ny=y/XS,arr=ny<384?XUP:XLOW;let b=arr[0];for(const t of arr)if(Math.abs(t[1]-nx)<Math.abs(b[1]-nx))b=t;return b[0]}
 function xray(){
- const A=after();const mk=n=>{const p=XPT[n];return `<span class="mk ${n===36&&!A?'':'w'}" style="left:${p[0]*XS}px;top:${p[1]*XS}px">${n}</span>`};
- let f=`<div class="hd"><div class="t34" style="color:#fff">X-rays</div><div class="t15" style="margin-top:6px">Panoramic X-ray · Thu, 12 Nov · Dr. Olena Koval</div></div>`;
+ const A=after();const mk=n=>{const p=XPT[n];return `<span class="mk ${n===36&&!A?'':'w'}" style="left:${p[0]*XS}px;top:${p[1]*XS}px">${U(n)}</span>`};
+ let f=`<div class="hd"><div class="t34" style="color:#fff">X-rays</div><div class="t15" style="margin-top:6px">Panoramic X-ray · Thu, Nov 12 · Dr. Olivia Koval</div></div>`;
  f+=`<div class="xv" id="xv"><span class="rl" style="left:14px">R</span><span class="rl" style="right:14px">L</span>${mk(46)}${mk(36)}${mk(16)}<div class="lens" id="lens"></div><div class="lensl" id="lensl"></div></div>`;
  f+=`<div class="t13" style="margin:10px 6px 0">Drag the lens. You're facing your own teeth, so your right side is on the left.</div>`;
  const fi=(n,c,t,sub)=>`<button class="it" data-a="xgo" data-v="${n}"><i class="dot ${c}"></i><div class="tx sp"><span class="t17">${t}</span><span class="t15">${sub}</span></div><span class="chev">›</span></button>`;
- f+=`<div class="t13 sec">What Dr. Koval found</div><div class="dl">${fi(36,A?'g':'',A?'Tooth 36 is filled':'Small decay on tooth 36',A?'Composite filling, '+dayStr():'Only in the enamel · filling on '+visitStr())}${fi(46,'g','Tooth 46, root canal done','Fri, 20 Nov · ceramic crown in January')}${fi(16,'n','Old filling on tooth 16','Looks good, nothing to do')}</div>`;
- f+=`<div class="t13 sec">Documents</div><div class="dl"><button class="it" data-a="toast" data-v="Treatment plan opened"><div class="tx sp"><span class="t17">Treatment plan, PDF</span><span class="t15">₴16,300 · 6 visits</span></div><span class="chev">›</span></button><button class="it" data-a="toast" data-v="Consent form opened"><div class="tx sp"><span class="t17">Consent for treatment</span><span class="t15">Signed on 12 Nov</span></div><span class="chev">›</span></button><button class="it" data-a="push" data-v="pay"><div class="tx sp"><span class="t17">Receipts</span><span class="t15">${after()?3:2} receipts · ${fmt(paid())}</span></div><span class="chev">›</span></button></div>`;
+ f+=`<div class="t13 sec">What Dr. Koval found</div><div class="dl">${fi(36,A?'g':'',A?'Tooth 19 is filled':'Small decay on tooth 19',A?'Composite filling, '+dayStr():'Only in the enamel · filling on '+visitStr())}${fi(46,'g','Tooth 30, root canal done','Fri, Nov 20 · ceramic crown in January')}${fi(16,'n','Old filling on tooth 3','Looks good, nothing to do')}</div>`;
+ f+=`<div class="t13 sec">Documents</div><div class="dl"><button class="it" data-a="toast" data-v="Treatment plan opened"><div class="tx sp"><span class="t17">Treatment plan, PDF</span><span class="t15">$3,320 · 6 visits</span></div><span class="chev">›</span></button><button class="it" data-a="toast" data-v="Consent form opened"><div class="tx sp"><span class="t17">Consent for treatment</span><span class="t15">Signed on Nov 12</span></div><span class="chev">›</span></button><button class="it" data-a="push" data-v="pay"><div class="tx sp"><span class="t17">Receipts</span><span class="t15">${after()?3:2} receipts · ${fmt(paid())}</span></div><span class="chev">›</span></button></div>`;
  return {html:SB()+`<div class="topfade"></div><button class="ibtn back lg" data-a="back" aria-label="Back" style="z-index:25">${IC.back}</button><div class="flow pushed">${f}</div>`,cls:'dk'};
 }
 let lensXY=null;
 function lensTo(x,y){const xv=document.getElementById('xv');if(!xv)return;const L=document.getElementById('lens'),T=document.getElementById('lensl');
  x=Math.max(0,Math.min(390,x));y=Math.max(0,Math.min(192,y));lensXY=[x,y];const Z=3;
  L.style.left=x+'px';L.style.top=y+'px';L.style.backgroundPosition=`${-(x*Z-62)}px ${-(y*Z-62)}px`;
- const n=xNear(x,y);const note=XNOTE[n]?XNOTE[n]():`Tooth ${n} · healthy`;T.textContent=note}
+ const n=xNear(x,y);const note=XNOTE[n]?XNOTE[n]():`Tooth ${U(n)} · healthy`;T.textContent=note}
 function lensGo(n){const p=XPT[n],from=lensXY||[195,96],to=[p[0]*XS,p[1]*XS];const t0=performance.now();
  const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);lensTo(from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
  const fl=document.querySelector('.flow');if(fl)fl.scrollTo({top:0,behavior:'smooth'})}
@@ -653,13 +670,13 @@ function save(){try{const o={...S,sheet:null,typing:false,waitPlay:false};localS
 function restore(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o&&typeof o==='object'){S={...S0(),...o,sheet:null,typing:false,waitPlay:false};return true}}catch(e){}return false}
 function tooth46(){
  const H=HERO[46];
- let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 46</div><div class="t15">Lower right first molar</div></div>`;
+ let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 30</div><div class="t15">Lower right first molar</div></div>`;
  h+=`<i class="shadow" style="left:150px;top:470px;width:230px;height:50px"></i>`;
  h+=img(IMG.t46,H.l,H.t,H.w,H.h);
  h+=ldr([[183,227,138,222,134],[259,405,138,380,134],[208,440,138,436,134]]);
- h+=cl(24,212,'Crown','Ceramic in January',0,1)+cl(24,370,'<i class="dot g"></i>Canals','Filled on 20 Nov',1,1)+cl(24,426,'Roots','Healthy',2,1);
- const imp=S.b46?`<div class="tx"><span class="t17">Impressions</span><span class="t15">${S.b46.d}, ${S.b46.n}, ${S.b46.t} · booked</span></div><span class="pr">₴4,000</span>`:`<div class="tx"><span class="t17">Impressions</span><span class="t15">30 min · not booked yet</span></div><span class="btn sm">Book</span>`;
- h+=`<div class="list" data-bot="740"><div class="t13" style="padding-top:12px">With Dr. Andrii Melnyk · ₴9,500 in total</div><div class="it"><div class="tx"><span class="t17">Root canal</span><span class="t15">Fri, 20 Nov</span></div><span class="pr m">Paid</span></div><button class="it" data-a="sheet" data-v="book46">${imp}</button><div class="it"><div class="tx"><span class="t17">Ceramic crown fitted</span><span class="t15">Two weeks after impressions, 50 min</span></div><span class="pr">₴5,500</span></div></div>`;
+ h+=cl(24,212,'Crown','Ceramic in January',0,1)+cl(24,370,'<i class="dot g"></i>Canals','Filled on Nov 20',1,1)+cl(24,426,'Roots','Healthy',2,1);
+ const imp=S.b46?`<div class="tx"><span class="t17">Impressions</span><span class="t15">${S.b46.d}, ${S.b46.n}, ${t12(S.b46.t)} · booked</span></div><span class="pr">$700</span>`:`<div class="tx"><span class="t17">Impressions</span><span class="t15">30 min · not booked yet</span></div><span class="btn sm">Book</span>`;
+ h+=`<div class="list" data-bot="740"><div class="t13" style="padding-top:12px">With Dr. Andrew Miller · $1,500 in total</div><div class="it"><div class="tx"><span class="t17">Root canal</span><span class="t15">Fri, Nov 20</span></div><span class="pr m">Paid</span></div><button class="it" data-a="sheet" data-v="book46">${imp}</button><div class="it"><div class="tx"><span class="t17">Ceramic crown fitted</span><span class="t15">Two weeks after impressions, 50 min</span></div><span class="pr">$800</span></div></div>`;
  return {html:h+nav(S.tab),cls:'st'};
 }
 /* teeth */
@@ -676,14 +693,14 @@ function info(n){
  if(n===46)return {st:'<i class="dot n"></i>Temporary crown',open:1};
  return {st:'<i class="dot g"></i>Healthy'};
 }
-function tcard(n){const i=info(n);return card(`<div class="row"><div class="sp"><div class="t17">Tooth ${n} · ${i.st}</div><div class="t15">${tname(n)}${i.open?'':' · checked 12 Nov'}</div></div>${i.open?`<button class="btn sm" data-a="see" data-v="${n}">See inside</button>`:''}</div>`)}
+function tcard(n){const i=info(n);return card(`<div class="row"><div class="sp"><div class="t17">Tooth ${U(n)} · ${i.st}</div><div class="t15">${tname(n)}${i.open?'':' · checked Nov 12'}</div></div>${i.open?`<button class="btn sm" data-a="see" data-v="${n}">See inside</button>`:''}</div>`)}
 function mapView(h){
  h+=img(IMG.chart,CH.l,CH.t,CH.w,Math.round(1190*CH.s));
  h+=`<div class="jaw" style="top:${CH.t+145}px">Upper jaw</div><div class="jaw" style="top:${CH.t+240}px">Lower jaw</div>`;
  const [sx,sy]=tpos(S.sel);const big=S.sel%10>=6,r=big?21:16;
  h+=`<i class="ring" style="left:${sx-r}px;top:${sy-r}px;width:${2*r}px;height:${2*r}px"></i>`;
- for(const n of [36,46]){const[x,y]=tpos(n);h+=`<span class="badge ${n===36&&!after()?'r':''} ${S.sel===n?'sel':''}" style="left:${x+(n===36?-38:38)}px;top:${y}px">${n}</span>`}
- if(S.sel!==36&&S.sel!==46){const[x,y]=tpos(S.sel);const cx=CH.l+364*CH.s,cy=CH.t+595*CH.s;const dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy);h+=`<span class="badge sel" style="left:${x+dx/d*40}px;top:${y+dy/d*40}px">${S.sel}</span>`}
+ for(const n of [36,46]){const[x,y]=tpos(n);h+=`<span class="badge ${n===36&&!after()?'r':''} ${S.sel===n?'sel':''}" style="left:${x+(n===36?-38:38)}px;top:${y}px">${U(n)}</span>`}
+ if(S.sel!==36&&S.sel!==46){const[x,y]=tpos(S.sel);const cx=CH.l+364*CH.s,cy=CH.t+595*CH.s;const dx=cx-x,dy=cy-y,d=Math.hypot(dx,dy);h+=`<span class="badge sel" style="left:${x+dx/d*40}px;top:${y+dy/d*40}px">${U(S.sel)}</span>`}
  h+=`<div class="maphit" data-a="maptap" style="left:${CH.l-10}px;top:${CH.t-10}px;width:${CH.w+20}px;height:${Math.round(1190*CH.s)+20}px"></div>`;
  h+=tcard(S.sel);
  return {html:h};
@@ -695,7 +712,7 @@ function rowView(h){
   const glass=t===36;const src=glass?(after()?IMG.t36f:IMG.tooth):ROWIMG[t];
   const ratio=glass?540/760:(t>=37?255/440:175/440);const w=Math.round(ht*ratio);const L=glass?x-.43*w:x-w/2;
   h+=`<i class="wt" data-a="ri" data-v="${i}" style="background-image:url(${src});left:${L.toFixed(1)}px;top:${b-ht}px;width:${w}px;height:${ht}px;opacity:${op};z-index:${z}"></i>`;
-  if(k!==0&&a<=2)h+=`<span class="wn" style="left:${x}px;top:${b+8}px">${t}</span>`;
+  if(k!==0&&a<=2)h+=`<span class="wn" style="left:${x}px;top:${b+8}px">${U(t)}</span>`;
  });
  h+=`<button class="arr lg" data-a="ri" data-v="${S.ri-1}" style="left:12px" aria-label="Previous tooth">‹</button><button class="arr lg" data-a="ri" data-v="${S.ri+1}" style="right:12px" aria-label="Next tooth">›</button>`;
  h+=tcard(ROW[S.ri]);
@@ -706,48 +723,47 @@ function smileView(h){
  const mask='-webkit-mask-image:linear-gradient(180deg,transparent 18%,#000 30%,#000 70%,transparent 84%);mask-image:linear-gradient(180deg,transparent 18%,#000 30%,#000 70%,transparent 84%);transition:opacity .5s;';
  h+=img(now,0,150,390,312,mask+'opacity:'+(A?0:1));
  h+=img(IMG.smAfter,0,150,390,312,mask+'opacity:'+(A?1:0));
- h+=`<span class="tn ${!A&&!after()?'r':''}" style="left:48px;top:420px">36</span><span class="tn" style="left:331px;top:420px">46</span>`;
+ h+=`<span class="tn ${!A&&!after()?'r':''}" style="left:48px;top:420px">19</span><span class="tn" style="left:331px;top:420px">30</span>`;
  h+=`<div class="seg lg" style="top:456px;left:105px;right:105px"><button class="${A?'':'on'}" data-a="smile" data-v="0">Now</button><button class="${A?'on':''}" data-a="smile" data-v="1">After plan</button></div>`;
  const r=(t,s,p,v,dot)=>`<button class="it" data-a="push" data-v="${v}"><div class="tx"><span class="t17"><i class="dot ${dot}"></i>${t}</span><span class="t15">${s}</span></div><span class="pr">${p}</span></button>`;
- const l=A?r('Tooth 36, filled','Matched to your enamel','₴1,800','tooth36','g')+r('Tooth 46, ceramic crown','Same colour as your teeth','₴9,500','tooth46','g')
-  :r('Tooth 36, '+(after()?'filled':'filling'),after()?'Done, '+dayStr():visitStr(),'₴1,800','tooth36',after()?'g':'')+r('Tooth 46, temporary crown','Ceramic crown in January','₴9,500','tooth46','n');
+ const l=A?r('Tooth 19, filled','Matched to your enamel','$220','tooth36','g')+r('Tooth 30, ceramic crown','Same color as your teeth','$1,500','tooth46','g')
+  :r('Tooth 19, '+(after()?'filled':'filling'),after()?'Done, '+dayStr():visitStr(),'$220','tooth36',after()?'g':'')+r('Tooth 30, temporary crown','Ceramic crown in January','$1,500','tooth46','n');
  h+=`<div class="list" data-bot="740">${l}</div>`;
  return {html:h};
 }
 /* plan */
 function plan(){
  const A=after();
- let h=SB()+`<div class="ttl" style="top:58px"><div class="t34">Your plan</div><div class="t15">6 visits, November to February</div></div>`;
- h+=card(`<div class="row" style="align-items:baseline;gap:8px"><span class="t34 num">${fmt(paid())}</span><span class="t15">of ₴16,300 paid</span></div><div class="bar"><i style="width:${paid()/16300*100}%"></i></div><div class="t13" style="margin-top:10px">You pay after each visit, never upfront.</div>`,{top:130});
  const T=(k,src,t,s,p,a,v)=>`<button class="it ${k==='dn'?'d':k==='nw'?'now':'fut'}" data-a="${a}" data-v="${v}"><i class="th" style="background-image:url(${src})">${k==='dn'?`<b class="bd">${CK}</b>`:''}</i><div class="tx"><span class="t17">${t}</span><span class="t15">${s}</span></div><span class="pr ${k==='dn'?'m':''}">${p}</span></button>`;
- let l=T('dn',IMG.chart,'Check-up, X-ray','Thu, 12 Nov','₴600','sheet','docs')+T('dn',IMG.t46,'Root canal, 46','Fri, 20 Nov','₴3,200','push','tooth46');
- l+=T(A?'dn':'nw',A?IMG.t36f:IMG.tooth,'Filling, 36',A?dayStr():(today()?'Today, '+S.time:visitStr()),'₴1,800','push','tooth36');
- l+=T(A?'nw':'',IMG.t46,'Impressions, 46',S.b46?`${S.b46.d}, ${S.b46.n}, ${S.b46.t}`:'January, not booked','₴4,000',S.b46?'push':'sheet',S.b46?'tooth46':'book46');
- l+=T('',IMG.t46,'Ceramic crown, 46',S.b46?'After impressions':'January','₴5,500','push','tooth46');
- l+=T('',IMG.molarA,'Cleaning',S.bC?`${S.bC.d}, ${S.bC.n}, ${S.bC.t}`:'February, any day','₴1,200','sheet','cleaning');
- h+=`<div class="list tl" style="top:264px">${l}</div>`;
+ let l=T('dn',IMG.checkup,'Check-up and X-ray','Thu, Nov 12','$240','push','xray')+T('dn',IMG.t46,'Root canal, 30','Fri, Nov 20','$1,200','push','tooth46');
+ l+=T(A?'dn':'nw',A?IMG.t36f:IMG.tooth,'Filling, 19',A?dayStr():(today()?'Today, '+t12(S.time):visitStr()),'$220','push','tooth36');
+ l+=T(A?'nw':'',IMG.t46,'Impressions, 30',S.b46?`${S.b46.d}, ${S.b46.n}, ${t12(S.b46.t)}`:'January, not booked','$700',S.b46?'push':'sheet',S.b46?'tooth46':'book46');
+ l+=T('',IMG.t46,'Ceramic crown, 30',S.b46?'Two weeks after impressions':'January','$800','push','tooth46');
+ l+=T('',IMG.molarA,'Cleaning',S.bC?`${S.bC.d}, ${S.bC.n}, ${t12(S.bC.t)}`:'February, any day','$160','sheet','cleaning');
+ let f=`<div class="hd"><div class="t34">Your plan</div><div class="t15" style="margin-top:6px">6 visits, November to February</div></div>`;
+ f+=`<button class="card plsum" data-a="push" data-v="pay"><div class="row" style="align-items:baseline;gap:8px"><span class="t34 num">${fmt(paid())}</span><span class="t15 sp">of ${fmt(TOTAL)} paid</span><span class="chev">›</span></div><div class="bar"><i style="width:${paid()/TOTAL*100}%"></i></div><div class="t13" style="margin-top:10px">You pay after each visit, never upfront. Prices before insurance.</div></button>`;
+ f+=`<div class="t13 sec">Visits</div><div class="list tl">${l}</div>`;
  let cta;
- if(!conf())cta=`<button class="btn" data-a="confirm">Confirm ${dayStr()}, ${S.time}</button>`;
- else if(!S.b46)cta=`<button class="btn" data-a="sheet" data-v="book46">Book impressions, tooth 46</button>`;
+ if(!conf())cta=`<button class="btn" data-a="confirm">Confirm ${dayStr()}, ${t12(S.time)}</button>`;
+ else if(!S.b46)cta=`<button class="btn" data-a="sheet" data-v="book46">Book impressions, tooth 30</button>`;
  else if(!S.bC)cta=`<button class="btn" data-a="sheet" data-v="cleaning">Book cleaning</button>`;
  else cta=`<button class="btn sec">All visits are booked</button>`;
- h+=`<div style="position:absolute;z-index:8;left:16px;right:16px;top:672px;display:flex">${cta}</div>`;
- return {html:h+nav('plan')};
+ return {html:SB()+`<div class="topfade"></div><div class="flow pl">${f}</div><div class="ctaw">${cta}</div>`+nav('plan')};
 }
 /* clinic */
-const MAP=`<svg class="mapsvg" viewBox="0 0 342 170" role="img" aria-label="Map of Podil with the clinic on Kostiantynivska Street"><rect width="342" height="170" fill="#E6EAEE"/><g fill="#DCE1E6"><rect x="6" y="8" width="70" height="50" rx="6"/><rect x="96" y="70" width="60" height="44" rx="6"/><rect x="214" y="10" width="64" height="40" rx="6"/><rect x="250" y="112" width="80" height="50" rx="6"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-10 52 L352 128" stroke-width="12"/><path d="M-10 104 L352 180" stroke-width="10"/><path d="M70 -10 L36 180" stroke-width="7"/><path d="M190 -10 L156 180" stroke-width="7"/><path d="M300 -10 L266 180" stroke-width="7"/></g><g font-family="system-ui" font-size="9" fill="#5E6872"><text transform="translate(212 92) rotate(11.8)">Kostiantynivska St</text><text transform="translate(212 146) rotate(11.8)">Mezhyhirska St</text></g><circle cx="44" cy="34" r="9" fill="#1E252C"/><text x="44" y="38" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#fff">M</text><text x="58" y="30" font-family="system-ui" font-size="9" fill="#3E4853">Kontraktova Ploshcha</text><g transform="translate(176 66)"><path d="M0 -24c-7 0-12 5-12 12 0 9 12 20 12 20s12-11 12-20c0-7-5-12-12-12z" fill="#1E252C"/><circle cx="0" cy="-12" r="4.5" fill="#fff"/></g><rect x="194" y="40" width="84" height="22" rx="11" fill="#fff"/><text x="236" y="55" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="600" fill="#11181F">Inside Dental</text></svg>`;
+const MAP=`<svg class="mapsvg" viewBox="0 0 1120 554" role="img" aria-label="Map: Inside Dental on Front Street in DUMBO, Brooklyn, near York St station"><image href="${IMG.map}" width="1120" height="554"/><text x="560" y="128" font-family="system-ui" font-size="30" font-style="italic" fill="#6F8798" letter-spacing="2">East River</text><g transform="translate(790 470)"><circle r="22" fill="#FF6319"/><text y="10" text-anchor="middle" font-family="system-ui" font-size="28" font-weight="700" fill="#fff">F</text><rect x="32" y="-20" width="112" height="40" rx="20" fill="#fff"/><text x="88" y="9" text-anchor="middle" font-family="system-ui" font-size="24" font-weight="600" fill="#3E4853">York St</text></g><g transform="translate(480 352)"><ellipse cx="0" cy="4" rx="16" ry="6" fill="rgba(17,24,31,.18)"/><path d="M0-62c-19 0-34 15-34 34 0 26 34 58 34 58s34-32 34-58c0-19-15-34-34-34z" fill="#1E252C"/><circle cx="0" cy="-28" r="12" fill="#fff"/><rect x="44" y="-82" width="236" height="52" rx="26" fill="#fff"/><text x="162" y="-47" text-anchor="middle" font-family="system-ui" font-size="26" font-weight="600" fill="#11181F">Inside Dental</text></g></svg>`;
 function clinic(){
  const row=(t,s,r,a,v)=>`<button class="it" ${a?`data-a="${a}" data-v="${v||''}"`:''}><div class="tx"><span class="t17">${t}</span><span class="t15">${s}</span></div>${r||''}</button>`;
  const doc=(i,n,s,a)=>a?`<button class="it" data-a="push" data-v="chat"><span class="ini">${i}</span><div class="tx sp"><span class="t17">${n}</span><span class="t15">${s}</span></div><span class="btn sm sec">Message</span></button>`:`<div class="it"><span class="ini">${i}</span><div class="tx"><span class="t17">${n}</span><span class="t15">${s}</span></div></div>`;
- let f=`<div class="hd row"><div class="sp"><div class="t34">${CLINIC.name}</div><div class="t15" style="margin-top:6px">Dental clinic in Podil, Kyiv</div></div><div class="appic" style="width:60px;height:60px;flex:0 0 60px"><i></i></div></div>`;
- f+=`<section class="card">${MAP}<div class="t17" style="margin-top:14px">Kostiantynivska 12, floor 3</div><div class="t15" style="margin-top:4px">Entrance from the courtyard, lift to floor 3. 6 min walk from Kontraktova Ploshcha metro.</div><div class="btns"><button class="btn" data-a="toast" data-v="Route opened in Maps">Route</button><button class="btn sec" data-a="sheet" data-v="call">Call</button></div></section>`;
- f+=`<div class="list">${row('Reception',CLINIC.tel,`<span class="btn sm sec">${IC.phone.replace('<svg','<svg width="18" height="18"')}</span>`,'toast','Calling '+CLINIC.tel)}${row('Viber and Telegram',CLINIC.msg,'<span class="chev">›</span>','toast','Opening a chat with the clinic')}${row('Opening hours','Mon to Fri 8:00–21:00 · Sat 9:00–18:00 · Sun closed')}</div>`;
- f+=`<div class="t13" style="margin:22px 6px 0">Your care team</div><div class="list" style="margin-top:8px">${doc('OK','Dr. Olena Koval','Dentist · fillings, root canals',1)}${doc('AM','Dr. Andrii Melnyk','Prosthodontist · crowns, implants')}${doc('SL','Sofiia Lysenko','Hygienist · cleaning')}</div>`;
- f+=`<div class="t13" style="margin:22px 6px 0">Your account · Marta Ivanenko</div><div class="list" style="margin-top:8px">${row('Visit reminders','A day before and 2 hours before',`<i class="sw ${S.rem?'on':''}"></i>`,'rem')}${row('X-rays and documents','Panoramic X-ray, plan, consent','<span class="chev">›</span>','push','xray')}${row('Payments and receipts',`${fmt(paid())} paid · card or cash at the clinic`,'<span class="chev">›</span>','push','pay')}</div>`;
+ let f=`<div class="hd row"><div class="sp"><div class="t34">${CLINIC.name}</div><div class="t15" style="margin-top:6px">Dental clinic in DUMBO, Brooklyn</div></div><div class="appic" style="width:60px;height:60px;flex:0 0 60px"><i></i></div></div>`;
+ f+=`<section class="card">${MAP}<div class="t17" style="margin-top:14px">145 Front Street, 3rd floor</div><div class="t15" style="margin-top:4px">Entrance on Front Street, elevator to the 3rd floor. 4 min walk from York St station, F train.</div><div class="btns"><button class="btn" data-a="toast" data-v="Route opened in Maps">Route</button><button class="btn sec" data-a="sheet" data-v="call">Call</button></div></section>`;
+ f+=`<div class="list">${row('Reception',CLINIC.tel,`<span class="btn sm sec">${IC.phone.replace('<svg','<svg width="18" height="18"')}</span>`,'toast','Calling '+CLINIC.tel)}${row('Text the front desk',CLINIC.msg,'<span class="chev">›</span>','toast','Opening Messages')}${row('Opening hours','Mon to Fri 8 AM to 8 PM · Sat 9 AM to 3 PM · Sun closed')}</div>`;
+ f+=`<div class="t13" style="margin:22px 6px 0">Your care team</div><div class="list" style="margin-top:8px">${doc('OK','Dr. Olivia Koval','Dentist · fillings, root canals',1)}${doc('AM','Dr. Andrew Miller','Prosthodontist · crowns, implants')}${doc('SR','Sofia Reyes','Hygienist · cleaning')}</div>`;
+ f+=`<div class="t13" style="margin:22px 6px 0">Your account · Marta Ellis</div><div class="list" style="margin-top:8px">${row('Visit reminders','A day before and 2 hours before',`<i class="sw ${S.rem?'on':''}"></i>`,'rem')}${row('X-rays and documents','Panoramic X-ray, plan, consent','<span class="chev">›</span>','push','xray')}${row('Payments and receipts',`${fmt(paid())} paid · card or cash at the clinic`,'<span class="chev">›</span>','push','pay')}</div>`;
  return {html:SB()+`<div class="topfade"></div><div class="flow">${f}</div>`+nav('clinic')};
 }
 /* first launch */
-const PHONE='+380 67 214 55 08';
+const PHONE='(917) 555-0128';
 const KB=`<div class="kb">${[['1',''],['2','ABC'],['3','DEF'],['4','GHI'],['5','JKL'],['6','MNO'],['7','PQRS'],['8','TUV'],['9','WXYZ'],['',''],['0',''],['⌫','']].map(k=>`<span class="${k[0]===''?'e':''}">${k[0]}${k[1]?`<small>${k[1]}</small>`:''}</span>`).join('')}</div>`;
 function onboarding(){
  const o=S.ob;let h=SB(),cls='';
@@ -755,11 +771,11 @@ function onboarding(){
   h+=`<i class="shadow" style="left:70px;top:430px;width:250px;height:60px"></i><i class="floor" style="left:40px;top:418px;width:310px;height:84px"></i>`+img(IMG.tooth,88,110,252,355);
   h+=`<div class="obt" style="top:512px"><div class="t34">Inside Dental</div><div class="t15">See inside your teeth, your plan and every visit.</div></div>`;
   h+=`<div style="position:absolute;z-index:8;left:16px;right:16px;top:676px;display:flex"><button class="btn" data-a="ob" data-v="1">Continue with phone number</button></div>`;
-  h+=`<div class="t13" style="position:absolute;left:30px;right:30px;top:742px;text-align:center;color:#3E4853">The clinic sent you this link by SMS after your check-up on 12 November.</div>`;
+  h+=`<div class="t13" style="position:absolute;left:30px;right:30px;top:742px;text-align:center;color:#3E4853">The clinic sent you this link by SMS after your check-up on November 12.</div>`;
  }
  if(o===1){
   h+=`<button class="ibtn back" style="background:#fff" data-a="ob" data-v="0" aria-label="Back">${IC.back}</button><div class="ttl" style="top:116px"><div class="t34">Your phone number</div><div class="t15">The one you gave at the clinic. We'll send you a code.</div></div>`;
-  h+=card(`<div class="t13">Phone</div><div class="fld"><div class="v"><em>UA</em>${PHONE}<span class="cur"></span></div></div>`,{top:236});
+  h+=card(`<div class="t13">Phone</div><div class="fld"><div class="v"><em>US +1</em>${PHONE}<span class="cur"></span></div></div>`,{top:236});
   h+=`<div style="position:absolute;z-index:8;left:16px;right:16px;top:344px;display:flex"><button class="btn" data-a="ob" data-v="2">Send code</button></div><div class="t13" style="position:absolute;left:30px;right:30px;top:410px;text-align:center">No password. You sign in with this number only.</div>`+KB;
  }
  if(o===2){
@@ -769,14 +785,14 @@ function onboarding(){
   h+=c?KB:`<div class="sug" style="bottom:290px"><button data-a="code"><span>From Messages</span>2947</button></div>`+KB;
  }
  if(o===3){
-  h+=`<div class="ttl" style="top:58px"><div class="t34">Welcome, Marta</div><div class="t15">We found your record at Inside Dental, Podil.</div></div>`;
-  h+=`<div class="list" style="top:150px"><div class="t13" style="padding-top:12px">Already done</div><div class="it"><span class="bd" style="position:static;flex:0 0 22px;height:22px">${CK}</span><div class="tx"><span class="t17">Check-up and X-ray</span><span class="t15">Thu, 12 Nov, Dr. Olena Koval</span></div><span class="pr m">₴600</span></div><div class="it"><span class="bd" style="position:static;flex:0 0 22px;height:22px">${CK}</span><div class="tx"><span class="t17">Tooth 46, root canal</span><span class="t15">Fri, 20 Nov</span></div><span class="pr m">₴3,200</span></div></div>`;
-  h+=`<div class="list" style="top:372px"><div class="t13" style="padding-top:12px">Your plan from Dr. Koval · ₴12,500</div><div class="it"><div class="tx"><span class="t17">Tooth 36, filling</span><span class="t15">Next visit, ${visitStr()}</span></div><span class="pr">₴1,800</span></div><div class="it"><div class="tx"><span class="t17">Tooth 46, crown</span><span class="t15">January, 2 visits</span></div><span class="pr">₴9,500</span></div><div class="it"><div class="tx"><span class="t17">Cleaning</span><span class="t15">Any day</span></div><span class="pr">₴1,200</span></div></div>`;
+  h+=`<div class="ttl" style="top:58px"><div class="t34">Welcome, Marta</div><div class="t15">We found your record at Inside Dental in Brooklyn.</div></div>`;
+  h+=`<div class="list" style="top:150px"><div class="t13" style="padding-top:12px">Already done</div><div class="it"><span class="bd" style="position:static;flex:0 0 22px;height:22px">${CK}</span><div class="tx"><span class="t17">Check-up and X-ray</span><span class="t15">Thu, Nov 12, Dr. Olivia Koval</span></div><span class="pr m">$240</span></div><div class="it"><span class="bd" style="position:static;flex:0 0 22px;height:22px">${CK}</span><div class="tx"><span class="t17">Tooth 30, root canal</span><span class="t15">Fri, Nov 20</span></div><span class="pr m">$1,200</span></div></div>`;
+  h+=`<div class="list" style="top:372px"><div class="t13" style="padding-top:12px">Your plan from Dr. Koval · $1,880</div><div class="it"><div class="tx"><span class="t17">Tooth 19, filling</span><span class="t15">Next visit, ${visitStr()}</span></div><span class="pr">$220</span></div><div class="it"><div class="tx"><span class="t17">Tooth 30, crown</span><span class="t15">January, 2 visits</span></div><span class="pr">$1,500</span></div><div class="it"><div class="tx"><span class="t17">Cleaning</span><span class="t15">Any day</span></div><span class="pr">$160</span></div></div>`;
   h+=`<div style="position:absolute;z-index:8;left:16px;right:16px;top:676px;display:flex"><button class="btn" data-a="ob" data-v="4">See my teeth</button></div>`;
  }
  if(o===4){
   h+=`<div class="ttl" style="top:110px;text-align:center"><div class="t34">Remind you before visits?</div><div class="t15" style="font-size:17px">A day before and 2 hours before, with the time to leave home. You can change this in Clinic.</div></div>`;
-  h+=`<div class="ntf" style="top:380px;left:16px;right:16px;background:#fff"><span class="appic" style="flex:0 0 40px;height:40px"><i></i></span><div class="nt"><b>Inside Dental<em>8:05</em></b><span><strong>Today at ${S.time}</strong></span><span>Filling, tooth 36. Leave by ${leaveBy()}, it's an 18 min walk.</span></div></div>`;
+  h+=`<div class="ntf" style="top:380px;left:16px;right:16px;background:#fff"><span class="appic" style="flex:0 0 40px;height:40px"><i></i></span><div class="nt"><b>Inside Dental<em>8:05</em></b><span><strong>Today at ${t12(S.time)}</strong></span><span>Filling, tooth 19. Leave by ${leaveBy()}, it's an 18 min walk.</span></div></div>`;
   h+=`<div style="position:absolute;z-index:8;left:16px;right:16px;top:620px;display:flex;flex-direction:column;gap:10px"><button class="btn" style="flex:0 0 52px" data-a="obDone" data-v="1">Allow reminders</button><button class="btn sec" style="flex:0 0 52px" data-a="obDone" data-v="0">Not now</button></div>`;
  }
  return {html:h,cls};
@@ -785,45 +801,45 @@ const DAYNAME={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Fr
 
 /* live activity on the lock screen: one card that follows the whole visit */
 const LAST=[
- {o:-40,h:()=>`Filling · ${S.time}`},
- {o:-15,h:()=>`Filling · ${S.time}`},
- {o:-4,h:()=>`Filling · ${S.time}`},
- {o:22,h:()=>'Dr. Olena Koval'},
- {o:45,h:()=>'Tooth 36'}];
+ {o:-40,h:()=>`Filling · ${t12(S.time)}`},
+ {o:-15,h:()=>`Filling · ${t12(S.time)}`},
+ {o:-4,h:()=>`Filling · ${t12(S.time)}`},
+ {o:22,h:()=>'Dr. Olivia Koval'},
+ {o:45,h:()=>'Tooth 19'}];
 function laCard(){
  const k=S.la||0;let m='',x='';
  const track=(f,me)=>`<div class="latr"><div class="ln"></div><div class="lf" style="width:calc((100% - 28px) * ${f})"></div><span class="nd on" style="left:0">${IC.house}</span>${me>0&&me<1?`<span class="me" style="left:calc(14px + (100% - 28px) * ${me})">${IC.walk}</span>`:''}<span class="nd ${f>=1?'on':''}" style="right:0">${IC.teeth}</span></div>`;
  if(k===0){m=`<div><div class="lb">Leave in 15 min</div><div class="ls">By ${leaveBy()} · 18 min walk</div></div>`;x=track(.1,.1)}
- else if(k===1){m=`<div><div class="lb">Arrive ${tAt(-7)}</div><div class="ls">Kostiantynivska 12, floor 3</div></div>`;x=track(.58,.58)}
+ else if(k===1){m=`<div><div class="lb">Arrive ${t12(tAt(-7))}</div><div class="ls">145 Front Street, 3rd floor</div></div>`;x=track(.58,.58)}
  else if(k===2){m=`<div><div class="lb">Dr. Koval in 5 min</div><div class="ls">You're checked in · Room 3</div></div>`;x=track(1,1)}
- else if(k===3){m=`<div><div class="lb">About 18 min left</div><div class="ls">Filling tooth 36 · nothing to do</div></div>`;x=`<div class="lasg"><span class="d">Numb</span><span class="d">Clean</span><span class="o">Fill</span><span>Polish</span></div>`}
- else {m=`<div><div class="lb">Eat after ${eatAt()}</div><div class="ls">Tooth 36 is filled · ₴1,800 paid</div></div><svg class="laring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="rgba(17,24,31,.12)" stroke-width="4"/><circle cx="23" cy="23" r="19" fill="none" stroke="${'var(--green)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="${119.4*.17}" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="13" font-weight="600" fill="#11181F" font-family="system-ui">25m</text></svg>`}
+ else if(k===3){m=`<div><div class="lb">About 18 min left</div><div class="ls">Filling tooth 19 · nothing to do</div></div>`;x=`<div class="lasg"><span class="d">Numb</span><span class="d">Clean</span><span class="o">Fill</span><span>Polish</span></div>`}
+ else {m=`<div><div class="lb">Eat after ${eatAt()}</div><div class="ls">Tooth 19 is filled · $220 paid</div></div><svg class="laring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="rgba(17,24,31,.12)" stroke-width="4"/><circle cx="23" cy="23" r="19" fill="none" stroke="${'var(--green)'}" stroke-width="4" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="${119.4*.17}" transform="rotate(-90 23 23)"/><text x="23" y="27.5" text-anchor="middle" font-size="13" font-weight="600" fill="#11181F" font-family="system-ui">25m</text></svg>`}
  return `<div class="lastk"><button class="la" data-a="la"><div class="lh"><span class="appic"><i></i></span>Inside Dental<em>${LAST[k].h()}</em></div><div class="lm">${m}</div>${x}</button><div class="lapg">${LAST.map((_,i)=>`<i class="${i===k?'on':''}"></i>`).join('')}</div><div class="lahint">Tap the activity to move through the day</div>`;
 }
 const laEnd=()=>`</div>`;
 function lockScreen(){
  const k=S.la||0;
- let h=`<div class="ldate">${DAYNAME[S.day.d]}, ${S.day.n.replace('Dec','December')}</div><div class="ltime">${tAt(LAST[k].o)}</div>`;
+ let h=`<div class="ldate">${DAYNAME[S.day.d]}, ${S.day.n.replace('Dec','December')}</div><div class="ltime">${c12(tAt(LAST[k].o))}</div>`;
  h+=laCard();
- h+=`<button class="ntf" data-a="unlock"><span class="appic" style="flex:0 0 40px;height:40px"><i></i></span><div class="nt"><b>Inside Dental<em>8:05</em></b><span><strong>Today at ${S.time}</strong></span><span>Filling, tooth 36. Leave by ${leaveBy()}, it's an 18 min walk.</span></div></button>`+laEnd();
+ h+=`<button class="ntf" data-a="unlock"><span class="appic" style="flex:0 0 40px;height:40px"><i></i></span><div class="nt"><b>Inside Dental<em>8:05</em></b><span><strong>Today at ${t12(S.time)}</strong></span><span>Filling, tooth 19. Leave by ${leaveBy()}, it's an 18 min walk.</span></div></button>`+laEnd();
  h+=`<span class="lbtn" style="left:46px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8v4l-2 4v11a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 6z"/></svg></span><span class="lbtn" style="right:46px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></span><button class="hbar" data-a="unlock" aria-label="Open"></button>`;
  return {html:h,cls:'lk'};
 }
 /* sheets */
 function slotSheet(title,sub,days,act){
  const s=S.sheet;const d=s.day||days[0];const t=s.time||d.t[0];
- return `<div class="t22">${title}</div><div class="t15" style="margin-top:4px">${sub}</div><div class="days">${days.map(x=>`<button class="${x.id===d.id?'on':''}" data-a="sday" data-v="${x.id}"><b>${x.d}</b><span>${x.n}</span></button>`).join('')}</div><div class="times">${d.t.map(x=>`<button class="${x===t?'on':''}" data-a="stime" data-v="${x}">${x}</button>`).join('')}</div><div class="btns"><button class="btn" data-a="${act}">${act==='applySlot'?'Move to':'Book'} ${d.d}, ${d.n}, ${t}</button></div>`;
+ return `<div class="t22">${title}</div><div class="t15" style="margin-top:4px">${sub}</div><div class="days">${days.map(x=>`<button class="${x.id===d.id?'on':''}" data-a="sday" data-v="${x.id}"><b>${x.d}</b><span>${x.n}</span></button>`).join('')}</div><div class="times">${d.t.map(x=>`<button class="${x===t?'on':''}" data-a="stime" data-v="${x}">${t12(x)}</button>`).join('')}</div><div class="btns"><button class="btn" data-a="${act}">${act==='applySlot'?'Move to':'Book'} ${d.d}, ${d.n}, ${t12(t)}</button></div>`;
 }
 function sheet(){
  const s=S.sheet;if(!s)return '';
  let h='<div class="dim" data-a="close"></div><div class="sheet"><div class="grab"></div>';
- if(s.t==='change')h+=slotSheet('Change the time','Tooth 36, filling, 40 min with Dr. Olena Koval',DAYS36,'applySlot');
- if(s.t==='book46')h+=slotSheet('Tooth 46, impressions','30 min with Dr. Andrii Melnyk. The crown is fitted two weeks later.',DAYS46,'apply46');
- if(s.t==='cleaning')h+=slotSheet('Cleaning','50 min with Sofiia Lysenko, ₴1,200',DAYSC,'applyC');
+ if(s.t==='change')h+=slotSheet('Change the time','Tooth 19, filling, 40 min with Dr. Olivia Koval',DAYS36,'applySlot');
+ if(s.t==='book46')h+=slotSheet('Tooth 30, impressions','30 min with Dr. Andrew Miller. The crown is fitted two weeks later.',DAYS46,'apply46');
+ if(s.t==='cleaning')h+=slotSheet('Cleaning','50 min with Sofia Reyes, $160',DAYSC,'applyC');
  if(s.t==='late')h+=`<div class="t22">How late will you be?</div><div class="t15" style="margin-top:4px">We'll tell Dr. Koval.</div><div class="times">${['5','10','20'].map(m=>`<button class="${s.m===m?'on':''}" data-a="lateM" data-v="${m}">${m} min</button>`).join('')}</div><div class="btns"><button class="btn" data-a="applyLate">Send</button></div>`;
- if(s.t==='call')h+=`<div class="t22">Call Inside Dental</div><div class="t15" style="margin-top:4px">${CLINIC.addr} · open today until 21:00</div><button class="opt" data-a="toast2" data-v="Calling ${CLINIC.tel}"><div class="tx sp"><span class="t17" style="display:block">Reception</span><span class="t15">${CLINIC.tel}</span></div><span class="btn sm">Call</span></button><button class="opt" data-a="toast2" data-v="Opening Viber"><div class="tx sp"><span class="t17" style="display:block">Viber or Telegram</span><span class="t15">${CLINIC.msg}</span></div><span class="btn sm sec">Write</span></button>`;
+ if(s.t==='call')h+=`<div class="t22">Call Inside Dental</div><div class="t15" style="margin-top:4px">${CLINIC.addr} · open today until 8 PM</div><button class="opt" data-a="toast2" data-v="Calling ${CLINIC.tel}"><div class="tx sp"><span class="t17" style="display:block">Reception</span><span class="t15">${CLINIC.tel}</span></div><span class="btn sm">Call</span></button><button class="opt" data-a="toast2" data-v="Opening Messages"><div class="tx sp"><span class="t17" style="display:block">Text message</span><span class="t15">${CLINIC.msg}</span></div><span class="btn sm sec">Write</span></button>`;
  if(s.t&&s.t.startsWith('rc:'))h+=rcptSheet(s.t.slice(3));
- if(s.t==='docs')h+=`<div class="t22">X-rays and documents</div><button class="opt" data-a="toast2" data-v="Panoramic X-ray opened"><div class="tx sp"><span class="t17" style="display:block">Panoramic X-ray</span><span class="t15">Thu, 12 Nov · Dr. Olena Koval</span></div><span class="chev">›</span></button><button class="opt" data-a="toast2" data-v="Treatment plan opened"><div class="tx sp"><span class="t17" style="display:block">Treatment plan, PDF</span><span class="t15">₴12,500 · 3 treatments</span></div><span class="chev">›</span></button>`;
+ if(s.t==='docs')h+=`<div class="t22">X-rays and documents</div><button class="opt" data-a="toast2" data-v="Panoramic X-ray opened"><div class="tx sp"><span class="t17" style="display:block">Panoramic X-ray</span><span class="t15">Thu, Nov 12 · Dr. Olivia Koval</span></div><span class="chev">›</span></button><button class="opt" data-a="toast2" data-v="Treatment plan opened"><div class="tx sp"><span class="t17" style="display:block">Treatment plan, PDF</span><span class="t15">$1,880 · 3 treatments</span></div><span class="chev">›</span></button>`;
  if(s.t==='ask'){const q=[['Will it hurt?','No. Dr. Koval numbs the area first, so you only feel light pressure.'],['Can I eat before the visit?','Yes, eat as usual. After the filling, wait until the numbness wears off.'],['How long does a filling last?','Usually 7 to 10 years. We check it at every cleaning.']];
   h+=`<div class="t22">Ask Dr. Koval</div><div class="t15" style="margin-top:4px">${today()?'Or ask her in the room, she has time for questions':'She replies within a day'}</div><div style="margin-top:6px">${q.map((x,i)=>`<div class="qa ${s.open===i?'open':''}"><button data-a="qa" data-v="${i}">${x[0]}<em>›</em></button><p>${x[1]}</p></div>`).join('')}</div><div class="btns"><button class="btn" data-a="toast2" data-v="Message sent to Dr. Koval">Write to Dr. Koval</button></div>`}
  return h+'</div>';
@@ -910,7 +926,7 @@ phone.addEventListener('click',e=>{
   case 'sday':{const all=[...DAYS36,...DAYS46,...DAYSC];S.sheet.day=all.find(x=>x.id===v);S.sheet.time=S.sheet.day.t[0];render();break}
   case 'stime':S.sheet.time=v;render();break;
   case 'applySlot':{const d=S.sheet.day||DAYS36[0],t=S.sheet.time||d.t[0];S.day=d;S.time=t;S.sheet=null;if(!after())S.phase='confirmed';S.late=0;toast('Moved to '+visitStr());break}
-  case 'apply46':{const d=S.sheet.day||DAYS46[0],t=S.sheet.time||d.t[0];S.b46={...d,t};S.sheet=null;toast(`Impressions booked, ${d.d}, ${d.n}, ${t}`);break}
+  case 'apply46':{const d=S.sheet.day||DAYS46[0],t=S.sheet.time||d.t[0];S.b46={...d,t};S.sheet=null;toast(`Impressions booked, ${d.d}, ${d.n}, ${t12(t)}`);break}
   case 'applyC':{const d=S.sheet.day||DAYSC[0],t=S.sheet.time||d.t[0];S.bC={...d,t};S.sheet=null;toast(`Cleaning booked, ${d.d}, ${d.n}`);break}
   case 'lateM':S.sheet.m=v;render();break;
   case 'applyLate':{S.late=+(S.sheet.m||10);S.sheet=null;toast(`The clinic knows you're ${S.late} min late`);break}
@@ -926,7 +942,7 @@ phone.addEventListener('click',e=>{
  }
 });
 /* scenario panel */
-const SCN=[['ob','Перший запуск','вхід за номером, план від лікаря'],['before','До візиту','Confirm або Change'],['confirmed','Підтверджено','за 2 дні до візиту'],['lock','Live Activity','день візиту на екрані блокування'],['day','День візиту','«I\'m here», «Running late»'],['after','Після візиту','пломба, поради, оплата'],['wait','Що, як почекати','шкала часу, зуб 36']];
+const SCN=[['ob','Перший запуск','вхід за номером, план від лікаря'],['before','До візиту','Confirm або Change'],['confirmed','Підтверджено','за 2 дні до візиту'],['lock','Live Activity','день візиту на екрані блокування'],['day','День візиту','«I\'m here», «Running late»'],['after','Після візиту','пломба, поради, оплата'],['wait','Що, як почекати','шкала часу, зуб 19']];
 document.getElementById('scn').innerHTML=SCN.map((s,i)=>`<button data-v="${s[0]}"><b>${i}</b><span>${s[1]}<small>${s[2]}</small></span></button>`).join('');
 document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.a==='reset'){try{localStorage.removeItem(SKEY)}catch(e){};lensXY=null;S=S0();anim='in';render();return}

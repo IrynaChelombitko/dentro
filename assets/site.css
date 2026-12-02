@@ -133,7 +133,8 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 .facts div{display:grid;grid-template-columns:110px 1fr;padding:14px 0;border-top:1px solid var(--line)}
 .facts dt{color:var(--mute);font-size:16px}
 .facts dd{margin:0;font-size:17px}
-.map{border-radius:var(--r-lg);background:linear-gradient(135deg,#D6DEE4,#C3CDD5);min-height:340px;display:grid;place-items:center;color:#7C8C99;font-weight:600}
+.map{border-radius:var(--r-lg);background:#E9ECEF;min-height:340px;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* faq */
 .faq{background:var(--paper);padding:88px 0}
