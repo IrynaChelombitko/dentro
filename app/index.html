@@ -2,8 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inside Dental · prototype</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F4F6F8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Inside Dental">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Inside Dental: a clickable patient app prototype for a dental clinic in Podil, Kyiv. A Behance case by Iryna Chelombitko.">
+<link rel="manifest" href="manifest.webmanifest"><!--pwa-->
+<link rel="apple-touch-icon" href="pwa/icon-180.png"><!--pwa-->
+<link rel="icon" type="image/png" href="pwa/icon-192.png"><!--pwa-->
+<title>Inside Dental</title>
 <style>
 /* VOICE: calm, clinical, exact. IDEA: a studio light-box where one glass tooth shows what is inside.
    PICTURE: real 3D teeth on one blue-grey stage. COLOUR: graphite, white, stage blue-grey; the only
@@ -292,6 +301,64 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .island.act{width:206px;margin-left:-103px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px;color:#fff;font:600 14px system-ui;font-variant-numeric:tabular-nums;transition:width .4s,margin .4s}
 .island.act svg{width:16px;height:16px}
 .island.act em{font-style:normal;display:flex;align-items:center;gap:5px}
+
+/* real app icon */
+.appic{background:url(assets/appicon.webp) center/cover}
+.appic i{display:none}
+/* pushed list screens */
+.scr.dk{background:#0B1015;color:#fff}
+.scr.dk .sb{color:#fff}
+.scr.dk .t15,.scr.dk .t13{color:rgba(255,255,255,.6)}
+.scr.dk .ibtn.lg{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.scr.dk .topfade{background:linear-gradient(180deg,#0B1015 75%,rgba(11,16,21,0))}
+.flow.pushed{padding-top:112px}
+.flow .t13.sec{margin:24px 6px 0}
+/* chat */
+.chd{position:absolute;z-index:20;left:0;right:0;top:0;height:112px;background:rgba(244,246,248,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:.5px solid var(--line)}
+.chd .who{position:absolute;left:72px;right:20px;top:58px;display:flex;align-items:center;gap:10px}
+.chd .ini{flex:0 0 40px;height:40px;background:#fff;box-shadow:0 0 0 .5px rgba(17,24,31,.1)}
+.thr{position:absolute;left:0;right:0;top:112px;bottom:146px;overflow-y:auto;padding:10px 14px 16px;scrollbar-width:none;display:flex;flex-direction:column;gap:6px}
+.thr::-webkit-scrollbar{display:none}
+.bub{max-width:80%;padding:10px 14px;border-radius:20px;font:400 16px/1.38 system-ui;align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px;box-shadow:0 0 0 .5px rgba(17,24,31,.07)}
+.bub.me{align-self:flex-end;background:var(--gr);color:#fff;border-bottom-left-radius:20px;border-bottom-right-radius:6px;box-shadow:none}
+.bub .att{display:block;margin:10px -4px -4px;border-radius:14px;overflow:hidden;background:#0B1015;text-align:left}
+.bub .att i{display:block;height:104px;background:url(assets/xray.webp) center/cover}
+.bub .att span{display:block;padding:8px 12px;font:600 14px system-ui;color:#fff}
+.bub .att span em{font-style:normal;font-weight:400;color:rgba(255,255,255,.6)}
+.bmeta{font:400 12px system-ui;color:var(--soft);margin:-2px 6px 6px}
+.bmeta.me{align-self:flex-end}
+.dsep{align-self:center;font:600 12px system-ui;color:var(--soft);margin:12px 0 4px}
+.sysm{align-self:center;max-width:86%;text-align:center;padding:7px 12px;border-radius:14px;background:rgba(17,24,31,.05);font:400 13px/1.35 system-ui;color:var(--mute);margin:4px 0}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#A3ACB6;animation:tdot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chips{position:absolute;z-index:21;left:0;right:0;bottom:92px;display:flex;gap:8px;overflow-x:auto;padding:0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;height:38px;padding:0 14px;border-radius:19px;background:#fff;font:500 15px system-ui;color:var(--ink);box-shadow:0 0 0 1px rgba(17,24,31,.1)}
+.cmp{position:absolute;z-index:21;left:12px;right:12px;bottom:34px;height:48px;display:flex;align-items:center;gap:8px}
+.cmp .pl{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px rgba(17,24,31,.1);font:400 24px/1 system-ui;color:var(--mute)}
+.cmp input{flex:1;height:44px;border-radius:22px;border:0;outline:0;padding:0 16px;background:#fff;box-shadow:0 0 0 1px rgba(17,24,31,.1);font:400 16px system-ui;color:var(--ink)}
+.cmp .sd{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gr);color:#fff}
+.cmp .sd svg{width:18px;height:18px}
+/* payments */
+.rc{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font:400 16px system-ui}
+.rc.tot{border-top:.5px solid var(--line);margin-top:6px;padding-top:12px;font-weight:600}
+.big{display:flex;align-items:baseline;gap:8px}
+/* x-ray viewer */
+.xv{position:relative;margin:16px -16px 0;height:192px;background:url(assets/xray.webp) 0 0/390px 192px no-repeat;touch-action:none}
+.xv .mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;display:grid;place-items:center;font:700 10px system-ui;color:#fff;background:var(--red);box-shadow:0 0 0 3px rgba(217,58,82,.3)}
+.xv .mk.w{background:#fff;color:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.xv .rl{position:absolute;top:8px;font:700 12px system-ui;color:rgba(255,255,255,.5)}
+.lens{position:absolute;z-index:3;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;background-image:url(assets/xray.webp);background-repeat:no-repeat;background-size:1170px 576px;box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 0 6px rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.6);cursor:grab;touch-action:none}
+.lens::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.lensl{position:absolute;z-index:4;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;padding:5px 10px;border-radius:12px;background:rgba(255,255,255,.94);color:var(--ink);font:600 13px system-ui;box-shadow:0 6px 16px rgba(0,0,0,.35);pointer-events:none}
+.dl{border-radius:22px;padding:4px 16px;background:rgba(255,255,255,.07);margin-top:10px}
+.dl .it{border-bottom:.5px solid rgba(255,255,255,.1)}
+.dl .it:last-child{border-bottom:0}
+.dl .t17{color:#fff}
+.dl .chev{color:rgba(255,255,255,.4)}
+.dl .dot{flex:0 0 10px;height:10px;margin:0}
 </style>
 </head>
 <body>
@@ -319,6 +386,7 @@ const A='assets/';
 const IMG={tooth:A+'tooth.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
 const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC={
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
  walk:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="13.5" cy="4" r="2"/><path d="M10.6 7.6 8 9.2V13h2v-2.6l1-.6-1.2 6.2-2.6 3.4 1.6 1.2 2.9-3.8.6-2.6 2 2V22h2v-6.2l-2.2-2.2.6-3.1c.8 1.2 2.2 2.1 3.8 2.1v-2c-1.4 0-2.5-.8-3-1.9l-.9-1.9c-.4-.8-1.2-1.2-2.1-1.2-.4 0-.8.1-1.2.3z"/></svg>',
  house:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.3 3.3a1 1 0 0 1 1.4 0l8 7.4c.6.6.2 1.6-.7 1.6H19v7.2c0 .8-.7 1.5-1.5 1.5H14v-5.5h-4V21H6.5c-.8 0-1.5-.7-1.5-1.5v-7.2H4c-.9 0-1.3-1-.7-1.6z"/></svg>',
  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
@@ -343,7 +411,7 @@ const ROW=[38,37,36,35,34];
 const ROWIMG={38:IMG.molarB,37:IMG.molarA,35:IMG.preA,34:IMG.preB};
 const HERO={36:{l:24,t:176,w:230,h:324},46:{l:136,t:176,w:230,h:324}};
 const CH={l:50,t:176,w:290,s:290/728};
-const S0=()=>({tab:'home',stack:[],phase:'before',day:DAYS36[0],time:'10:30',teeth:'map',sel:36,ri:2,after:false,b46:null,bC:null,rem:true,sheet:null,ob:0,code:'',lock:false,late:0,lifted:false,wait:null,waitPlay:false,la:0});
+const S0=()=>({tab:'home',stack:[],phase:'before',day:DAYS36[0],time:'10:30',teeth:'map',sel:36,ri:2,after:false,b46:null,bC:null,rem:true,sheet:null,ob:0,code:'',lock:false,late:0,lifted:false,wait:null,waitPlay:false,la:0,chat:[],asked:[],typing:false,lensT:null});
 let S=S0(),anim='in',lastSheet=null,toastMsg=null;
 
 /* helpers */
@@ -379,7 +447,7 @@ function home(){
  if(P==='before')c=`<div class="t13">Next visit · Dr. Olena Koval</div><div class="t34 num" style="margin-top:6px">${visitStr()}</div>${steps(0)}<div class="t15" style="margin-top:12px">Tooth 36, filling · 40 min · ₴1,800</div><div class="btns"><button class="btn" data-a="confirm">Confirm</button><button class="btn sec" data-a="sheet" data-v="change">Change</button></div>`;
  if(P==='confirmed')c=`<div class="row"><div class="t13 sp">Confirmed · ${S.day.rel.toLowerCase()}</div><button class="t13" style="color:var(--ink);font-weight:600" data-a="sheet" data-v="change">Change</button></div><div class="t34 num" style="margin-top:6px">${visitStr()}</div>${steps(1)}<div class="t15" style="margin-top:12px">Tooth 36, filling · 40 min · ₴1,800</div><div class="btns"><button class="btn" data-a="toast" data-v="Route to Kostiantynivska 12 opened">Route</button><button class="btn sec" data-a="toast" data-v="Added to your calendar">Add to calendar</button></div>`;
  if(P==='day')c=`<div class="t13">Today · Dr. Olena Koval</div><div class="t34 num" style="margin-top:6px">Today, ${S.time}</div>${steps(2)}<div class="t15" style="margin-top:12px">${S.late?`Running ${S.late} min late · the clinic knows`:`Leave by ${leaveBy()} · 18 min walk`}</div><div class="btns"><button class="btn" data-a="checkin">I'm here</button><button class="btn sec" data-a="sheet" data-v="late">Running late</button></div>`;
- if(P==='checkedin')c=`<div class="t13"><i class="dot g"></i>You're checked in</div><div class="t22" style="margin-top:6px">Dr. Koval will call you in about 5 min</div>${steps(2)}<div class="t15" style="margin-top:12px">Room 3, floor 3. Water and coffee are in the lounge.</div><div class="btns"><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button></div>`;
+ if(P==='checkedin')c=`<div class="t13"><i class="dot g"></i>You're checked in</div><div class="t22" style="margin-top:6px">Dr. Koval will call you in about 5 min</div>${steps(2)}<div class="t15" style="margin-top:12px">Room 3, floor 3. Water and coffee are in the lounge.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
  h+=card(c);
  return {html:h+nav('home'),cls:'st'};
 }
@@ -406,9 +474,9 @@ function tooth36(){
  h+=cl(266,272,'Enamel','Outer layer',1)+cl(266,320,'Pulp','Healthy nerve',2)+cl(266,452,'Roots','No infection',3);
  if(!A&&!today())h+=`<button class="wpill lg" data-a="wait">${IC.clock}What if I wait?</button>`;
  let c;const P=S.phase;
- if(P==='before')c=`<div class="t13">Found on 12 Nov</div><div class="row" style="margin-top:6px"><div class="t22 sp">One filling, 40 min</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Numb, clean the spot, fill. ${visitStr()} with Dr. Olena Koval.</div><div class="btns"><button class="btn" data-a="confirm">Confirm visit</button><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button></div>`;
- else if(!A)c=`<div class="t13"><i class="dot g"></i>${P==='checkedin'?"You're checked in":'Visit confirmed'}</div><div class="row" style="margin-top:6px"><div class="t22 sp num">${today()?'Today, '+S.time:visitStr()}</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">One filling, 40 min. You pay after the visit.</div><div class="btns"><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button>${today()?'':'<button class="btn sec" data-a="sheet" data-v="change">Change</button>'}</div>`;
- else c=`<div class="t13">Filled on ${dayStr()}</div><div class="row" style="margin-top:6px"><div class="t22 sp">Done, paid</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Composite filling, matched to your enamel. We'll check it at your next cleaning.</div><div class="btns"><button class="btn sec" data-a="sheet" data-v="ask">Ask Dr. Koval</button></div>`;
+ if(P==='before')c=`<div class="t13">Found on 12 Nov</div><div class="row" style="margin-top:6px"><div class="t22 sp">One filling, 40 min</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Numb, clean the spot, fill. ${visitStr()} with Dr. Olena Koval.</div><div class="btns"><button class="btn" data-a="confirm">Confirm visit</button><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
+ else if(!A)c=`<div class="t13"><i class="dot g"></i>${P==='checkedin'?"You're checked in":'Visit confirmed'}</div><div class="row" style="margin-top:6px"><div class="t22 sp num">${today()?'Today, '+S.time:visitStr()}</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">One filling, 40 min. You pay after the visit.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button>${today()?'':'<button class="btn sec" data-a="sheet" data-v="change">Change</button>'}</div>`;
+ else c=`<div class="t13">Filled on ${dayStr()}</div><div class="row" style="margin-top:6px"><div class="t22 sp">Done, paid</div><div class="t22 num">₴1,800</div></div><div class="t15" style="margin-top:6px">Composite filling, matched to your enamel. We'll check it at your next cleaning.</div><div class="btns"><button class="btn sec" data-a="push" data-v="chat">Ask Dr. Koval</button></div>`;
  h+=card(c);
  return {html:h+nav(S.tab),cls:'st'};
 }
@@ -479,6 +547,110 @@ function initWait(){
  wr.addEventListener('pointerup',end);wr.addEventListener('pointercancel',end);
  if(S.waitPlay){S.waitPlay=false;setTimeout(()=>{if(document.getElementById('wr')&&wM===0)wTween(12,1500)},700)}
 }
+
+/* ---------- chat with Dr. Koval ---------- */
+const QA={
+ 'Will it hurt?':'No. I numb the area first, so you only feel light pressure.',
+ 'Can I eat before?':'Yes, eat as usual and brush your teeth before you come.',
+ 'How long does a filling last?':'Usually 7 to 10 years. We check it at every cleaning.',
+ 'It feels sharp with cold':"That's normal for a few days. If it lasts more than a week, write to me and we'll check the bite.",
+ 'When can I eat?':()=>`After ${eatAt()}, when the numbness is gone. Start with something soft.`,
+ 'Can I brush tonight?':'Yes, brush as usual. The filling is already fully hard.'};
+function chatMsgs(){
+ const P=S.phase;const m=[
+  {d:'Thu, 12 Nov'},
+  {t:'Marta, here is your X-ray from today. The spot on tooth 36 is small and only in the enamel: one filling, 40 minutes.',att:1},
+  {t:'Tooth 46 needs a root canal first, then a crown. I booked the root canal for Fri, 20 Nov.'},
+  {me:1,t:'Thank you! Will the crown look like my other teeth?'},
+  {t:'Yes. Dr. Melnyk matches the ceramic to your enamel. Nobody will see the difference.'},
+  {d:'Fri, 20 Nov'},
+  {t:'The root canal on 46 is done. It may ache a little for 2 or 3 days. Write to me if it gets worse.'},
+  {me:1,t:'All good, no pain at all.'},
+  {d:'Today'}];
+ if(P==='before')m.push({sys:`Filling, tooth 36 · ${visitStr()} · waiting for your confirmation`});
+ else if(P==='confirmed')m.push({sys:`Visit confirmed · ${visitStr()}`});
+ else if(P==='day'||P==='checkedin')m.push({t:`See you at ${S.time}, Marta. If you feel nervous, tell me at the start and we'll go slowly.`});
+ else m.push({t:`All done, tooth 36 is filled. Eat after ${eatAt()} and skip very hot drinks today.`});
+ return m.concat(S.chat||[]);
+}
+function chat(){
+ const ms=chatMsgs();
+ let th=ms.map(x=>{
+  if(x.d)return `<div class="dsep">${x.d}</div>`;
+  if(x.sys)return `<div class="sysm">${x.sys}</div>`;
+  let b=`<div class="bub ${x.me?'me':''}">${x.t}${x.att?`<button class="att" data-a="push" data-v="xray"><i></i><span>Panoramic X-ray <em>· 12 Nov</em></span></button>`:''}</div>`;
+  if(x.saved)b+=`<div class="bmeta">Saved answer from Dr. Koval</div>`;
+  if(x.sent)b+=`<div class="bmeta me">Delivered · Dr. Koval replies within a few hours</div>`;
+  return b}).join('');
+ if(S.typing)th+=`<div class="bub typing"><i></i><i></i><i></i></div>`;
+ const qs=(after()?['It feels sharp with cold','When can I eat?','Can I brush tonight?']:['Will it hurt?','Can I eat before?','How long does a filling last?']).filter(q=>!(S.asked||[]).includes(q));
+ let h=SB()+`<div class="chd"><button class="ibtn back lg" data-a="back" aria-label="Back">${IC.back}</button><div class="who"><span class="ini">OK</span><div><div class="t17">Dr. Olena Koval</div><div class="t13">Dentist · replies within a few hours</div></div></div></div>`;
+ h+=`<div class="thr" id="thr">${th}</div>`;
+ if(qs.length&&!S.typing)h+=`<div class="chips">${qs.map(q=>`<button data-a="ask" data-v="${q}">${q}</button>`).join('')}</div>`;
+ h+=`<div class="cmp"><button class="pl" data-a="toast" data-v="Camera opened" aria-label="Add a photo">+</button><input id="cin" placeholder="Message Dr. Koval" autocomplete="off" enterkeyhint="send"><button class="sd" data-a="csend" aria-label="Send">${IC.send}</button></div>`;
+ return {html:h};
+}
+function askQ(q){
+ S.asked=[...(S.asked||[]),q];S.chat=[...(S.chat||[]),{me:1,t:q}];S.typing=true;render();
+ setTimeout(()=>{S.typing=false;const a=QA[q];S.chat=[...S.chat,{t:typeof a==='function'?a():a,saved:1}];if(S.stack[S.stack.length-1]==='chat')render();else save()},1100);
+}
+function sendMsg(){const el=document.getElementById('cin');const t=(el&&el.value||'').trim();if(!t)return;S.chat=[...(S.chat||[]).map(x=>({...x,sent:0})),{me:1,t:t.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])),sent:1}];render()}
+/* ---------- payments and receipts ---------- */
+const RCPT={
+ c12:{n:'Check-up and X-ray',d:()=>'Thu, 12 Nov',by:'Card',it:[['Check-up and consultation',350],['Panoramic X-ray',250]]},
+ r20:{n:'Root canal, tooth 46',d:()=>'Fri, 20 Nov',by:'Card',it:[['Root canal treatment, 2 canals',2600],['Local anaesthesia',200],['Temporary crown',400]]},
+ f36:{n:'Filling, tooth 36',d:()=>dayStr(),by:'Card',it:[['Composite filling',1600],['Local anaesthesia',200]]}};
+const rsum=k=>RCPT[k].it.reduce((a,b)=>a+b[1],0);
+function pay(){
+ const A=after(),P=paid(),left=16300-P;
+ const ri=(t,s,r,a,v)=>`<button class="it" ${a?`data-a="${a}" data-v="${v}"`:''}><div class="tx"><span class="t17">${t}</span><span class="t15">${s}</span></div>${r}</button>`;
+ let f=`<div class="hd"><div class="t34">Payments</div><div class="t15" style="margin-top:6px">You pay at the clinic after each visit, by card or cash. Receipts arrive here.</div></div>`;
+ f+=`<section class="card"><div class="big"><span class="t34 num">${fmt(P)}</span><span class="t15">paid of ₴16,300</span></div><div class="bar"><i style="width:${P/16300*100}%"></i></div><div class="t15" style="margin-top:10px">${fmt(left)} left · ${A?3:4} visits</div></section>`;
+ if(!A)f+=`<section class="card"><div class="t13">Next payment</div><div class="row" style="margin-top:6px"><div class="t17 sp">Filling, tooth 36</div><div class="t17 num">₴1,800</div></div><div class="t15" style="margin-top:2px">After your visit, ${visitStr()}</div></section>`;
+ const ks=A?['f36','r20','c12']:['r20','c12'];
+ f+=`<div class="t13 sec">Receipts</div><div class="list" style="margin-top:8px">${ks.map(k=>ri(RCPT[k].n,RCPT[k].d()+' · '+RCPT[k].by,`<span class="t17 num">${fmt(rsum(k))}</span><span class="chev">›</span>`,'sheet','rc:'+k)).join('')}</div>`;
+ const fut=[];if(!A)fut.push(['Filling, tooth 36',visitStr(),1800]);
+ fut.push(['Impressions, tooth 46',S.b46?`${S.b46.d}, ${S.b46.n}`:'January, not booked',4000],['Ceramic crown, tooth 46','Two weeks after impressions',5500],['Cleaning',S.bC?`${S.bC.d}, ${S.bC.n}`:'February, any day',1200]);
+ f+=`<div class="t13 sec">Still in your plan</div><div class="list" style="margin-top:8px">${fut.map(x=>ri(x[0],x[1],`<span class="t17 num" style="font-weight:500;color:var(--mute)">${fmt(x[2])}</span>`)).join('')}</div>`;
+ return {html:SB()+`<div class="topfade"></div><button class="ibtn back lg" data-a="back" aria-label="Back" style="z-index:25">${IC.back}</button><div class="flow pushed">${f}</div>`};
+}
+function rcptSheet(k){const r=RCPT[k];
+ return `<div class="t22">Receipt</div><div class="t15" style="margin-top:4px">${CLINIC.name} · ${CLINIC.addr}, Kyiv</div><div class="t13" style="margin-top:14px">${r.n} · ${r.d()} · Dr. ${k==='c12'||k==='f36'?'Olena Koval':'Olena Koval'}</div><div style="margin-top:6px">${r.it.map(x=>`<div class="rc"><span>${x[0]}</span><span class="num">${fmt(x[1])}</span></div>`).join('')}<div class="rc tot"><span>Paid by ${r.by.toLowerCase()}</span><span class="num">${fmt(rsum(k))}</span></div></div><div class="btns"><button class="btn sec" data-a="toast2" data-v="Receipt saved as PDF">Save PDF</button><button class="btn" data-a="close">Done</button></div>`}
+/* ---------- x-rays and documents ---------- */
+const XS=390/1396;
+const XLOW=[[48,270],[47,355],[46,440],[45,505],[44,555],[43,600],[42,640],[41,675],[31,715],[32,750],[33,800],[34,841],[35,896],[36,950],[37,1046],[38,1126]];
+const XUP=[[18,315],[17,370],[16,425],[15,490],[14,535],[13,580],[12,625],[11,670],[21,725],[22,770],[23,815],[24,860],[25,905],[26,965],[27,1030],[28,1085]];
+const XNOTE={36:()=>after()?'36 · filled today':'36 · small decay',46:()=>'46 · canals filled, temporary crown',16:()=>'16 · old filling, looks good'};
+const XPT={36:[950,416],46:[443,419],16:[425,343]};
+function xNear(x,y){const nx=x/XS,ny=y/XS,arr=ny<384?XUP:XLOW;let b=arr[0];for(const t of arr)if(Math.abs(t[1]-nx)<Math.abs(b[1]-nx))b=t;return b[0]}
+function xray(){
+ const A=after();const mk=n=>{const p=XPT[n];return `<span class="mk ${n===36&&!A?'':'w'}" style="left:${p[0]*XS}px;top:${p[1]*XS}px">${n}</span>`};
+ let f=`<div class="hd"><div class="t34" style="color:#fff">X-rays</div><div class="t15" style="margin-top:6px">Panoramic X-ray · Thu, 12 Nov · Dr. Olena Koval</div></div>`;
+ f+=`<div class="xv" id="xv"><span class="rl" style="left:14px">R</span><span class="rl" style="right:14px">L</span>${mk(46)}${mk(36)}${mk(16)}<div class="lens" id="lens"></div><div class="lensl" id="lensl"></div></div>`;
+ f+=`<div class="t13" style="margin:10px 6px 0">Drag the lens. You're facing your own teeth, so your right side is on the left.</div>`;
+ const fi=(n,c,t,sub)=>`<button class="it" data-a="xgo" data-v="${n}"><i class="dot ${c}"></i><div class="tx sp"><span class="t17">${t}</span><span class="t15">${sub}</span></div><span class="chev">›</span></button>`;
+ f+=`<div class="t13 sec">What Dr. Koval found</div><div class="dl">${fi(36,A?'g':'',A?'Tooth 36 is filled':'Small decay on tooth 36',A?'Composite filling, '+dayStr():'Only in the enamel · filling on '+visitStr())}${fi(46,'g','Tooth 46, root canal done','Fri, 20 Nov · ceramic crown in January')}${fi(16,'n','Old filling on tooth 16','Looks good, nothing to do')}</div>`;
+ f+=`<div class="t13 sec">Documents</div><div class="dl"><button class="it" data-a="toast" data-v="Treatment plan opened"><div class="tx sp"><span class="t17">Treatment plan, PDF</span><span class="t15">₴16,300 · 6 visits</span></div><span class="chev">›</span></button><button class="it" data-a="toast" data-v="Consent form opened"><div class="tx sp"><span class="t17">Consent for treatment</span><span class="t15">Signed on 12 Nov</span></div><span class="chev">›</span></button><button class="it" data-a="push" data-v="pay"><div class="tx sp"><span class="t17">Receipts</span><span class="t15">${after()?3:2} receipts · ${fmt(paid())}</span></div><span class="chev">›</span></button></div>`;
+ return {html:SB()+`<div class="topfade"></div><button class="ibtn back lg" data-a="back" aria-label="Back" style="z-index:25">${IC.back}</button><div class="flow pushed">${f}</div>`,cls:'dk'};
+}
+let lensXY=null;
+function lensTo(x,y){const xv=document.getElementById('xv');if(!xv)return;const L=document.getElementById('lens'),T=document.getElementById('lensl');
+ x=Math.max(0,Math.min(390,x));y=Math.max(0,Math.min(192,y));lensXY=[x,y];const Z=3;
+ L.style.left=x+'px';L.style.top=y+'px';L.style.backgroundPosition=`${-(x*Z-62)}px ${-(y*Z-62)}px`;
+ const n=xNear(x,y);const note=XNOTE[n]?XNOTE[n]():`Tooth ${n} · healthy`;T.textContent=note}
+function lensGo(n){const p=XPT[n],from=lensXY||[195,96],to=[p[0]*XS,p[1]*XS];const t0=performance.now();
+ const st=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);lensTo(from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
+ const fl=document.querySelector('.flow');if(fl)fl.scrollTo({top:0,behavior:'smooth'})}
+function initXray(){const xv=document.getElementById('xv');if(!xv)return;
+ lensTo(...(lensXY||[XPT[36][0]*XS,XPT[36][1]*XS]));
+ const pos=e=>{const r=xv.getBoundingClientRect(),s=r.width/390;return [(e.clientX-r.left)/s,(e.clientY-r.top)/s]};
+ let drag=false;xv.addEventListener('pointerdown',e=>{drag=true;xv.setPointerCapture(e.pointerId);lensTo(...pos(e))});
+ xv.addEventListener('pointermove',e=>{if(drag)lensTo(...pos(e))});
+ const end=()=>{drag=false};xv.addEventListener('pointerup',end);xv.addEventListener('pointercancel',end)}
+/* ---------- remember progress between launches ---------- */
+const SKEY='insideDental.v1';
+function save(){try{const o={...S,sheet:null,typing:false,waitPlay:false};localStorage.setItem(SKEY,JSON.stringify(o))}catch(e){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'null');if(o&&typeof o==='object'){S={...S0(),...o,sheet:null,typing:false,waitPlay:false};return true}}catch(e){}return false}
 function tooth46(){
  const H=HERO[46];
  let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 46</div><div class="t15">Lower right first molar</div></div>`;
@@ -566,12 +738,12 @@ function plan(){
 const MAP=`<svg class="mapsvg" viewBox="0 0 342 170" role="img" aria-label="Map of Podil with the clinic on Kostiantynivska Street"><rect width="342" height="170" fill="#E6EAEE"/><g fill="#DCE1E6"><rect x="6" y="8" width="70" height="50" rx="6"/><rect x="96" y="70" width="60" height="44" rx="6"/><rect x="214" y="10" width="64" height="40" rx="6"/><rect x="250" y="112" width="80" height="50" rx="6"/></g><g stroke="#fff" stroke-linecap="round" fill="none"><path d="M-10 52 L352 128" stroke-width="12"/><path d="M-10 104 L352 180" stroke-width="10"/><path d="M70 -10 L36 180" stroke-width="7"/><path d="M190 -10 L156 180" stroke-width="7"/><path d="M300 -10 L266 180" stroke-width="7"/></g><g font-family="system-ui" font-size="9" fill="#5E6872"><text transform="translate(212 92) rotate(11.8)">Kostiantynivska St</text><text transform="translate(212 146) rotate(11.8)">Mezhyhirska St</text></g><circle cx="44" cy="34" r="9" fill="#1E252C"/><text x="44" y="38" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="700" fill="#fff">M</text><text x="58" y="30" font-family="system-ui" font-size="9" fill="#3E4853">Kontraktova Ploshcha</text><g transform="translate(176 66)"><path d="M0 -24c-7 0-12 5-12 12 0 9 12 20 12 20s12-11 12-20c0-7-5-12-12-12z" fill="#1E252C"/><circle cx="0" cy="-12" r="4.5" fill="#fff"/></g><rect x="194" y="40" width="84" height="22" rx="11" fill="#fff"/><text x="236" y="55" text-anchor="middle" font-family="system-ui" font-size="11" font-weight="600" fill="#11181F">Inside Dental</text></svg>`;
 function clinic(){
  const row=(t,s,r,a,v)=>`<button class="it" ${a?`data-a="${a}" data-v="${v||''}"`:''}><div class="tx"><span class="t17">${t}</span><span class="t15">${s}</span></div>${r||''}</button>`;
- const doc=(i,n,s)=>`<div class="it"><span class="ini">${i}</span><div class="tx"><span class="t17">${n}</span><span class="t15">${s}</span></div></div>`;
+ const doc=(i,n,s,a)=>a?`<button class="it" data-a="push" data-v="chat"><span class="ini">${i}</span><div class="tx sp"><span class="t17">${n}</span><span class="t15">${s}</span></div><span class="btn sm sec">Message</span></button>`:`<div class="it"><span class="ini">${i}</span><div class="tx"><span class="t17">${n}</span><span class="t15">${s}</span></div></div>`;
  let f=`<div class="hd row"><div class="sp"><div class="t34">${CLINIC.name}</div><div class="t15" style="margin-top:6px">Dental clinic in Podil, Kyiv</div></div><div class="appic" style="width:60px;height:60px;flex:0 0 60px"><i></i></div></div>`;
  f+=`<section class="card">${MAP}<div class="t17" style="margin-top:14px">Kostiantynivska 12, floor 3</div><div class="t15" style="margin-top:4px">Entrance from the courtyard, lift to floor 3. 6 min walk from Kontraktova Ploshcha metro.</div><div class="btns"><button class="btn" data-a="toast" data-v="Route opened in Maps">Route</button><button class="btn sec" data-a="sheet" data-v="call">Call</button></div></section>`;
  f+=`<div class="list">${row('Reception',CLINIC.tel,`<span class="btn sm sec">${IC.phone.replace('<svg','<svg width="18" height="18"')}</span>`,'toast','Calling '+CLINIC.tel)}${row('Viber and Telegram',CLINIC.msg,'<span class="chev">›</span>','toast','Opening a chat with the clinic')}${row('Opening hours','Mon to Fri 8:00–21:00 · Sat 9:00–18:00 · Sun closed')}</div>`;
- f+=`<div class="t13" style="margin:22px 6px 0">Your care team</div><div class="list" style="margin-top:8px">${doc('OK','Dr. Olena Koval','Dentist · fillings, root canals')}${doc('AM','Dr. Andrii Melnyk','Prosthodontist · crowns, implants')}${doc('SL','Sofiia Lysenko','Hygienist · cleaning')}</div>`;
- f+=`<div class="t13" style="margin:22px 6px 0">Your account · Marta Ivanenko</div><div class="list" style="margin-top:8px">${row('Visit reminders','A day before and 2 hours before',`<i class="sw ${S.rem?'on':''}"></i>`,'rem')}${row('X-rays and documents','2 files from 12 Nov','<span class="chev">›</span>','sheet','docs')}${row('Payment','At the clinic after each visit, card or cash')}</div>`;
+ f+=`<div class="t13" style="margin:22px 6px 0">Your care team</div><div class="list" style="margin-top:8px">${doc('OK','Dr. Olena Koval','Dentist · fillings, root canals',1)}${doc('AM','Dr. Andrii Melnyk','Prosthodontist · crowns, implants')}${doc('SL','Sofiia Lysenko','Hygienist · cleaning')}</div>`;
+ f+=`<div class="t13" style="margin:22px 6px 0">Your account · Marta Ivanenko</div><div class="list" style="margin-top:8px">${row('Visit reminders','A day before and 2 hours before',`<i class="sw ${S.rem?'on':''}"></i>`,'rem')}${row('X-rays and documents','Panoramic X-ray, plan, consent','<span class="chev">›</span>','push','xray')}${row('Payments and receipts',`${fmt(paid())} paid · card or cash at the clinic`,'<span class="chev">›</span>','push','pay')}</div>`;
  return {html:SB()+`<div class="topfade"></div><div class="flow">${f}</div>`+nav('clinic')};
 }
 /* first launch */
@@ -650,6 +822,7 @@ function sheet(){
  if(s.t==='cleaning')h+=slotSheet('Cleaning','50 min with Sofiia Lysenko, ₴1,200',DAYSC,'applyC');
  if(s.t==='late')h+=`<div class="t22">How late will you be?</div><div class="t15" style="margin-top:4px">We'll tell Dr. Koval.</div><div class="times">${['5','10','20'].map(m=>`<button class="${s.m===m?'on':''}" data-a="lateM" data-v="${m}">${m} min</button>`).join('')}</div><div class="btns"><button class="btn" data-a="applyLate">Send</button></div>`;
  if(s.t==='call')h+=`<div class="t22">Call Inside Dental</div><div class="t15" style="margin-top:4px">${CLINIC.addr} · open today until 21:00</div><button class="opt" data-a="toast2" data-v="Calling ${CLINIC.tel}"><div class="tx sp"><span class="t17" style="display:block">Reception</span><span class="t15">${CLINIC.tel}</span></div><span class="btn sm">Call</span></button><button class="opt" data-a="toast2" data-v="Opening Viber"><div class="tx sp"><span class="t17" style="display:block">Viber or Telegram</span><span class="t15">${CLINIC.msg}</span></div><span class="btn sm sec">Write</span></button>`;
+ if(s.t&&s.t.startsWith('rc:'))h+=rcptSheet(s.t.slice(3));
  if(s.t==='docs')h+=`<div class="t22">X-rays and documents</div><button class="opt" data-a="toast2" data-v="Panoramic X-ray opened"><div class="tx sp"><span class="t17" style="display:block">Panoramic X-ray</span><span class="t15">Thu, 12 Nov · Dr. Olena Koval</span></div><span class="chev">›</span></button><button class="opt" data-a="toast2" data-v="Treatment plan opened"><div class="tx sp"><span class="t17" style="display:block">Treatment plan, PDF</span><span class="t15">₴12,500 · 3 treatments</span></div><span class="chev">›</span></button>`;
  if(s.t==='ask'){const q=[['Will it hurt?','No. Dr. Koval numbs the area first, so you only feel light pressure.'],['Can I eat before the visit?','Yes, eat as usual. After the filling, wait until the numbness wears off.'],['How long does a filling last?','Usually 7 to 10 years. We check it at every cleaning.']];
   h+=`<div class="t22">Ask Dr. Koval</div><div class="t15" style="margin-top:4px">${today()?'Or ask her in the room, she has time for questions':'She replies within a day'}</div><div style="margin-top:6px">${q.map((x,i)=>`<div class="qa ${s.open===i?'open':''}"><button data-a="qa" data-v="${i}">${x[0]}<em>›</em></button><p>${x[1]}</p></div>`).join('')}</div><div class="btns"><button class="btn" data-a="toast2" data-v="Message sent to Dr. Koval">Write to Dr. Koval</button></div>`}
@@ -660,6 +833,7 @@ const phone=document.getElementById('phone');
 function view(){const top=S.stack[S.stack.length-1];
  if(S.ob!=null)return onboarding();if(S.lock)return lockScreen();
  if(top==='tooth36')return tooth36();if(top==='tooth46')return tooth46();
+ if(top==='chat')return chat();if(top==='pay')return pay();if(top==='xray')return xray();
  return ({home,teeth,plan,clinic})[S.tab]();}
 function island(){
  if(S.lock||S.ob!=null)return '<div class="island"></div>';
@@ -675,7 +849,10 @@ function render(){
  const scr=document.getElementById('scr');const st=[...scr.querySelectorAll(':scope > [data-bot], :scope > [data-stack]')];let y=740;
  for(let k=st.length-1;k>=0;k--){const e=st[k];e.style.top=(y-e.offsetHeight)+'px';y-=e.offsetHeight+12}
  if(v.swipe)bindSwipe(scr);
- initWait();
+ initWait();initXray();
+ const thr=document.getElementById('thr');if(thr)thr.scrollTop=thr.scrollHeight;
+ const cin=document.getElementById('cin');if(cin)cin.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendMsg()}});
+ save();
  const key=S.wait!=null?'wait':S.ob!=null?'ob':S.lock?'lock':S.phase==='checkedin'?'day':S.phase;
  document.querySelectorAll('#scn button').forEach(b=>b.classList.toggle('on',b.dataset.v===key));
 }
@@ -714,6 +891,9 @@ phone.addEventListener('click',e=>{
   case 'tab':S.sheet=null;go(v);break;
   case 'push':S.sheet=null;push(v);break;
   case 'back':pop();break;
+  case 'ask':askQ(v);break;
+  case 'csend':sendMsg();break;
+  case 'xgo':lensGo(+v);break;
   case 'wait':S.wait=0;S.waitPlay=true;anim='in';render();break;
   case 'waitOff':wCancel();S.wait=null;anim='in';render();break;
   case 'wstop':wTween(+v);break;
@@ -749,7 +929,7 @@ phone.addEventListener('click',e=>{
 const SCN=[['ob','Перший запуск','вхід за номером, план від лікаря'],['before','До візиту','Confirm або Change'],['confirmed','Підтверджено','за 2 дні до візиту'],['lock','Live Activity','день візиту на екрані блокування'],['day','День візиту','«I\'m here», «Running late»'],['after','Після візиту','пломба, поради, оплата'],['wait','Що, як почекати','шкала часу, зуб 36']];
 document.getElementById('scn').innerHTML=SCN.map((s,i)=>`<button data-v="${s[0]}"><b>${i}</b><span>${s[1]}<small>${s[2]}</small></span></button>`).join('');
 document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.a==='reset'){S=S0();anim='in';render();return}
+ if(b.dataset.a==='reset'){try{localStorage.removeItem(SKEY)}catch(e){};lensXY=null;S=S0();anim='in';render();return}
  const v=b.dataset.v;if(!v)return;const keep={day:S.day,time:S.time,b46:S.b46,bC:S.bC,rem:S.rem};
  if(v==='wait'){wCancel();Object.assign(S,{ob:null,lock:false,sheet:null,tab:'home',stack:['tooth36'],late:0,lifted:false,phase:S.phase==='confirmed'?'confirmed':'before'});Object.assign(S,keep);S.wait=0;S.waitPlay=true}else if(v==='ob'){S=S0()}else{S.wait=null;S.ob=null;S.lock=false;S.sheet=null;S.stack=[];S.tab='home';S.late=0;if(v==='lock'){S.lock=true;S.phase='confirmed';S.la=0}else S.phase=v;Object.assign(S,keep)}
  anim='in';if(innerWidth<=820)document.getElementById('side').classList.remove('open');render()});
@@ -758,7 +938,7 @@ document.getElementById('sideTg').onclick=()=>document.getElementById('side').cl
 function fit(){const wrap=document.getElementById('wrap'),small=innerWidth<=820,tiny=innerWidth<=520;
  const s=tiny?Math.min(innerWidth/390,innerHeight/844):small?Math.min((innerWidth-40)/412,(innerHeight-40)/866):Math.min(1,(innerHeight-48)/866);
  phone.style.transform=`scale(${s})`;phone.style.transformOrigin='top left';wrap.style.width=390*s+'px';wrap.style.height=844*s+'px';phone.style.left='0';phone.style.top='0'}
-addEventListener('resize',fit);fit();render();
+addEventListener('resize',fit);fit();restore();render();
 Object.values(IMG).forEach(u=>{const i=new Image();i.src=u});
 }
 </script>

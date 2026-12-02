@@ -1,0 +1,16 @@
+{
+  "name": "Inside Dental",
+  "short_name": "Inside Dental",
+  "description": "Your teeth, your plan and your visits at Inside Dental, Podil, Kyiv.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F6F8",
+  "theme_color": "#F4F6F8",
+  "icons": [
+    {"src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
