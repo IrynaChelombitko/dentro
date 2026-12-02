@@ -148,6 +148,40 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .sw{flex:0 0 51px;height:31px;border-radius:16px;background:#C9D0D7;position:relative;transition:background .2s}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
 .sw.on{background:#2E9E62}.sw.on::after{transform:translateX(20px)}
+/* onboarding */
+.obt{position:absolute;z-index:6;left:28px;right:28px;text-align:center}
+.obt h2{margin:0;font:700 34px/1.08 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em}
+.obt p{margin:10px 0 0;font-size:17px;line-height:1.4;color:var(--mute)}
+.fine{position:absolute;z-index:6;left:30px;right:30px;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.4}
+.fld{left:16px;right:16px;z-index:8;border-radius:22px;padding:14px 18px}
+.fld .lbl{font-size:13px}
+.fld .v{font:600 23px/1.2 system-ui;margin-top:4px;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.fld .v i{font-style:normal;font:600 15px system-ui;color:var(--mute);padding:3px 8px;border-radius:8px;background:rgba(17,24,31,.06)}
+.cur{display:inline-block;width:2px;height:26px;background:var(--steel);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.codes{position:absolute;z-index:8;left:44px;right:44px;display:flex;gap:14px}
+.codes i{flex:1;height:70px;border-radius:20px;display:grid;place-items:center;font:600 30px system-ui;font-style:normal;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px rgba(190,198,206,.9),0 6px 14px rgba(17,24,31,.06)}
+.codes i.f{box-shadow:inset 0 0 0 2px #1E252C,0 6px 14px rgba(17,24,31,.08)}
+.chip{position:absolute;z-index:8;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:20px;background:#fff;font:600 15px system-ui;box-shadow:0 0 0 1px rgba(120,132,145,.22),0 6px 16px rgba(17,24,31,.08);white-space:nowrap}
+.chip span{color:var(--mute);font-weight:500;margin-right:6px}
+.btnb{position:absolute;z-index:8;left:16px;right:16px;display:flex;flex-direction:column;gap:10px}
+.btnb .btn{flex:0 0 52px}
+/* lock screen */
+.scr.lk{background:radial-gradient(90% 50% at 50% 0%,#4B5866 0%,rgba(75,88,102,0) 70%),linear-gradient(180deg,#323D48 0%,#1A2129 62%,#0E1318 100%)}
+.scr.lk::before{content:"";position:absolute;inset:0;background:url(assets/bg-caustic.webp) center/cover;opacity:.10;mix-blend-mode:screen}
+.lk .sb{color:#fff}
+.ldate{position:absolute;z-index:5;top:96px;left:0;right:0;text-align:center;color:rgba(255,255,255,.85);font:600 19px system-ui}
+.ltime{position:absolute;z-index:5;top:118px;left:0;right:0;text-align:center;color:rgba(255,255,255,.92);font:700 96px/1 -apple-system,"SF Pro Rounded","SF Pro Display",system-ui,sans-serif;letter-spacing:-2px}
+.ntf{position:absolute;z-index:6;left:10px;right:10px;border-radius:24px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;text-align:left;width:auto;background:rgba(240,243,246,.80);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.ntf .ai{flex:0 0 40px;height:40px;border-radius:10px;background:#fff center/30px no-repeat;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.ntf .nt{flex:1;min-width:0}
+.ntf .nt b{display:flex;justify-content:space-between;font:600 15.5px system-ui}
+.ntf .nt b em{font-style:normal;font-weight:400;color:#6B7480;font-size:13.5px}
+.ntf .nt span{display:block;font-size:15px;line-height:1.3;margin-top:2px;color:#1B232B}
+.ntf.bk{transform:scale(.94);opacity:.55;z-index:5}
+.lbtn{position:absolute;z-index:6;bottom:46px;width:50px;height:50px;border-radius:25px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;color:#fff}
+.lbtn svg{width:22px;height:22px}
+.hbar{position:absolute;z-index:6;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.85)}
 /* sheet */
 .dim{position:absolute;inset:0;z-index:70;background:rgba(17,24,31,.28);animation:fadeIn .2s}
 .sheet{position:absolute;z-index:71;left:8px;right:8px;bottom:8px;border-radius:38px;padding:10px 20px 22px;background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(246,248,250,.97));box-shadow:0 -10px 40px rgba(17,24,31,.18);animation:sheetIn .3s cubic-bezier(.2,.8,.2,1)}
@@ -182,7 +216,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <div class="stage">
  <aside class="side" id="side">
   <h1>Inside Dental</h1>
-  <p>Клікабельний прототип застосунку клініки. Пацієнтка Марта, у неї ранній карієс на зубі 36 і коронка на 46.</p>
+  <p>Клікабельний прототип застосунку клініки. Пацієнтка Марта: після огляду в неї ранній карієс на зубі 36, а на 46 уже вилікувані канали і буде коронка.</p>
   <h4>Сценарій візиту</h4>
   <div class="scn" id="scn"></div>
   <button class="reset" data-a="reset">Почати спочатку</button>
@@ -225,7 +259,7 @@ const tname=n=>QN[Math.floor(n/10)]+' '+TN[n%10];
 const ROW=[38,37,36,35,34];
 const ROWIMG={38:IMG.molarB,37:IMG.molarA,36:IMG.molarA,35:IMG.preA,34:IMG.preB};
 
-const S0=()=>({tab:'home',stack:[],phase:'before',slot:SLOTS[0],teeth:'map',sel:36,ri:2,smileAfter:false,b46:null,bC:null,rem:true,sheet:null});
+const S0=()=>({tab:'home',stack:[],phase:'before',slot:SLOTS[0],teeth:'map',sel:36,ri:2,smileAfter:false,b46:null,bC:null,rem:true,sheet:null,ob:0,code:'',lock:false});
 let S=S0(), anim='in';
 
 /* ---------- helpers ---------- */
@@ -236,7 +270,7 @@ const leaveBy=()=>{const [h,m]=S.slot.time.split(':').map(Number);let t=h*60+m-2
 const paid=()=>3800+(after()?1800:0);
 const togo=()=>12500-(after()?1800:0);
 const fmt=n=>'₴'+n.toLocaleString('en-US');
-const SB='<div class="sb"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#11181F"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#11181F"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#11181F"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#11181F"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="#11181F" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#11181F"/><rect x="23.5" y="4.5" width="2" height="4" rx="1" fill="#11181F" opacity=".4"/></svg></i></div>';
+const SB='<div class="sb"><span>9:41</span><i><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="13" viewBox="0 0 26 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2" fill="currentColor"/><rect x="23.5" y="4.5" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></i></div>';
 function nav(on){return '<nav class="tb lg">'+TABS.map(t=>'<a class="'+(t[0]===on?'on':'')+'" data-a="tab" data-v="'+t[0]+'">'+ICONS[t[0]]+t[1]+'</a>').join('')+'</nav>'}
 function back(label){return '<button class="back lg" data-a="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+label+'</button>'}
 function img(src,l,t,w,h,extra){return '<i class="x" style="background-image:url('+src+');left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px;'+(extra||'')+'"></i>'}
@@ -396,6 +430,62 @@ function me(){
  return {html:h+nav('me')};
 }
 
+/* ---------- first launch ---------- */
+const PHONE='+380 67 214 55 08';
+const BK='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function onboarding(){
+ const o=S.ob;let h=SB;
+ if(o===0){
+  h+=img(IMG.tooth,86,108,256,360);
+  h+='<div class="table" style="top:452px"></div>';
+  h+='<div class="obt" style="top:492px"><h2>Inside Dental</h2><p>Your teeth, your treatment plan and every visit, in one place.</p></div>';
+  h+='<div class="btnb" style="top:680px"><button class="btn" data-a="ob" data-v="1">Continue with phone number</button></div>';
+  h+='<div class="fine" style="top:748px">The clinic sent you this link by SMS<br>after your check-up on 12 November.</div>';
+ }
+ if(o===1){
+  h+='<button class="back lg" data-a="ob" data-v="0">'+BK+'Back</button>';
+  h+='<div class="ttl" style="top:124px"><h2>Your phone number</h2><p>The one you gave at the clinic. We\'ll send you a code.</p></div>';
+  h+='<div class="fld lg" style="top:238px"><div class="lbl">Phone</div><div class="v"><i>UA</i>'+PHONE+'<span class="cur"></span></div></div>';
+  h+='<div class="btnb" style="top:340px"><button class="btn" data-a="ob" data-v="2">Send code</button></div>';
+  h+='<div class="fine" style="top:420px">No password. You sign in with this number only.</div>';
+ }
+ if(o===2){
+  const c=S.code;
+  h+='<button class="back lg" data-a="ob" data-v="1">'+BK+'Back</button>';
+  h+='<div class="ttl" style="top:124px"><h2>Enter the code</h2><p>Sent to '+PHONE+'</p></div>';
+  h+='<div class="codes" style="top:236px">'+[0,1,2,3].map(i=>'<i class="'+(c[i]?'f':'')+'">'+(c[i]||'')+'</i>').join('')+'</div>';
+  h+=c?'':'<button class="chip" data-a="code" style="top:338px"><span>From Messages</span>2947</button>';
+  h+='<div class="fine" style="top:400px">'+(c?'Checking the code':'Send again in 0:42')+'</div>';
+ }
+ if(o===3){
+  h+='<div class="ttl" style="top:58px;right:112px"><h2>Welcome, Marta</h2><p>We found your record at Inside Dental</p></div>';
+  h+=img(IMG.icClip,282,48,92,92,'z-index:4');
+  h+='<div class="list lg" style="top:160px"><div class="lbl" style="padding-top:12px">Already done</div>'+
+   '<div class="it"><i class="st dn">'+CK+'</i><div class="tx"><b>Check-up and X-ray</b><span>Thu, 12 Nov, Dr. Olena Koval</span></div></div>'+
+   '<div class="it"><i class="st dn">'+CK+'</i><div class="tx"><b>Tooth 46, root canal</b><span>Fri, 20 Nov</span></div></div></div>';
+  h+='<div class="list lg" style="top:372px"><div class="lbl" style="padding-top:12px">Your plan from Dr. Koval</div>'+
+   '<div class="it"><i class="st nw"></i><div class="tx"><b>Tooth 36, filling</b><span>Next visit, '+visitStr()+'</span></div><span class="pr">₴1,800</span></div>'+
+   '<div class="it"><i class="st"></i><div class="tx"><b>Tooth 46, crown</b><span>January, 2 visits</span></div><span class="pr">₴9,500</span></div>'+
+   '<div class="it"><i class="st"></i><div class="tx"><b>Cleaning</b><span>Any day</span></div><span class="pr">₴1,200</span></div></div>';
+  h+='<div class="btnb" style="top:704px"><button class="btn" data-a="ob" data-v="4">Show my teeth</button></div>';
+ }
+ if(o===4){
+  h+=img(IMG.icCal,95,130,200,200);
+  h+='<div class="obt" style="top:340px"><h2>Remind you before visits?</h2><p>A day before and 2 hours before, with the time to leave home. You can change this in Me.</p></div>';
+  h+='<div class="btnb" style="top:640px"><button class="btn" data-a="obDone" data-v="1">Allow reminders</button><button class="btn alt" data-a="obDone" data-v="0">Not now</button></div>';
+ }
+ return {html:h};
+}
+const DAYS={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday'};
+function lockScreen(){
+ const [d,dm]=S.slot.day.split(', ');const dd=dm.split(' ')[0];
+ let h=SB+'<div class="ldate">'+DAYS[d]+', '+dd+' December</div><div class="ltime">8:05</div>';
+ h+='<i class="ntf bk" style="top:346px;height:74px"></i>';
+ h+='<button class="ntf" data-a="unlock" style="top:318px"><i class="ai" style="background-image:url('+IMG.icTooth+')"></i><div class="nt"><b>Inside Dental<em>now</em></b><span><strong>Today at '+S.slot.time+'</strong></span><span>Filling, tooth 36. Leave by '+leaveBy()+', it\'s an 18 min walk.</span></div></button>';
+ h+='<button class="lbtn" style="left:46px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8v4l-2 4v11a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V10L8 6z"/></svg></button><button class="lbtn" style="right:46px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h3l2-2.5h6L17 7h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg></button><i class="hbar"></i>';
+ return {html:h,lk:true};
+}
+
 /* ---------- sheets ---------- */
 function sheet(){
  const s=S.sheet;if(!s)return '';
@@ -414,8 +504,8 @@ function sheet(){
 const phone=document.getElementById('phone');
 function render(){
  const top=S.stack[S.stack.length-1];
- const v=top==='tooth36'?tooth36():top==='tooth46'?tooth46():top==='smile'?smile():({home,teeth,plan,visits,me})[S.tab]();
- phone.innerHTML='<div class="scr '+(v.dk?'dk ':'')+anim+'" id="scr">'+v.html+'</div>'+sheet()+'<div class="island"></div>'+(S.toast?'<div class="toast">'+S.toast+'</div>':'');
+ const v=S.ob!=null?onboarding():S.lock?lockScreen():top==='tooth36'?tooth36():top==='tooth46'?tooth46():top==='smile'?smile():({home,teeth,plan,visits,me})[S.tab]();
+ phone.innerHTML='<div class="scr '+(v.dk?'dk ':'')+(v.lk?'lk ':'')+anim+'" id="scr">'+v.html+'</div>'+sheet()+'<div class="island"></div>'+(S.toast?'<div class="toast">'+S.toast+'</div>':'');
  anim='';
  // bottom stacking of cards
  const scr=document.getElementById('scr');const st=[...scr.querySelectorAll('[data-bot],[data-stack]')];let y=740;
@@ -424,7 +514,7 @@ function render(){
  document.querySelectorAll('#scn button').forEach(b=>b.classList.toggle('on',b.dataset.v===phaseKey()));
  S.toast=null;
 }
-function phaseKey(){return S.phase==='checkedin'?'day':S.phase}
+function phaseKey(){return S.ob!=null?'ob':S.lock?'lock':S.phase==='checkedin'?'day':S.phase}
 let toastT;
 function toast(t){S.toast=t;render()}
 function go(tab){S.tab=tab;S.stack=[];anim='in';render()}
@@ -436,6 +526,10 @@ function setRi(i){if(i<0||i>=ROW.length)return;S.ri=i;S.sel=ROW[i];render()}
 phone.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  switch(a){
+  case 'ob':{const n=+v;anim=n>S.ob?'push':'pop';S.ob=n;if(n<2)S.code='';render();break}
+  case 'code':S.code='2947';render();setTimeout(()=>{if(S.ob===2){S.ob=3;anim='push';render()}},800);break;
+  case 'obDone':S.rem=v==='1';S.ob=null;S.tab='home';S.stack=[];anim='in';toast(v==='1'?'Reminders are on':'You can turn reminders on in Me');break;
+  case 'unlock':S.lock=false;S.phase='day';S.tab='home';S.stack=[];anim='in';render();break;
   case 'tab':S.sheet=null;go(v);break;
   case 'push':S.sheet=null;push(v);break;
   case 'back':pop();break;
@@ -467,11 +561,11 @@ phone.addEventListener('click',e=>{
 });
 
 /* ---------- scenario panel ---------- */
-const SCN=[['before','До візиту','Confirm або Change'],['confirmed','Візит підтверджено','за 2 дні до візиту'],['day','День візиту','«I\'m here» або «Running late»'],['after','Після візиту','пломба, поради, оплата']];
-document.getElementById('scn').innerHTML=SCN.map((s,i)=>'<button data-v="'+s[0]+'"><b>'+(i+1)+'</b><span>'+s[1]+'<br><small style="color:var(--soft)">'+s[2]+'</small></span></button>').join('');
+const SCN=[['ob','Перший запуск','вхід за номером, план від лікаря'],['before','До візиту','Confirm або Change'],['confirmed','Візит підтверджено','за 2 дні до візиту'],['lock','Нагадування','ранок дня візиту, заблокований екран'],['day','День візиту','«I\'m here» або «Running late»'],['after','Після візиту','пломба, поради, оплата']];
+document.getElementById('scn').innerHTML=SCN.map((s,i)=>'<button data-v="'+s[0]+'"><b>'+i+'</b><span>'+s[1]+'<br><small style="color:var(--soft)">'+s[2]+'</small></span></button>').join('');
 document.getElementById('side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.a==='reset'){S=S0();anim='in';render();return}
- if(b.dataset.v){S.phase=b.dataset.v;S.tab='home';S.stack=[];S.sheet=null;anim='in';if(innerWidth<=820)document.getElementById('side').classList.remove('open');render()}});
+ if(b.dataset.v){const v=b.dataset.v;S.sheet=null;S.stack=[];S.tab='home';anim='in';S.ob=null;S.lock=false;S.code='';if(v==='ob'){S=S0()}else if(v==='lock'){S.lock=true;S.phase='confirmed'}else S.phase=v;if(innerWidth<=820)document.getElementById('side').classList.remove('open');render()}});
 document.getElementById('sideTg').onclick=()=>document.getElementById('side').classList.toggle('open');
 
 /* ---------- fit ---------- */
