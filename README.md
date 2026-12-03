@@ -22,10 +22,11 @@ What you can do in it:
 - **Clinic:** map of DUMBO, phone and text line, opening hours and the care team.
 - **Chat with Dr. Koval:** saved answers to common questions and messages to the dentist.
 - **X-rays:** the panoramic X-ray with a lens you drag over the teeth and what the dentist found.
-- **Payments:** receipts after each visit, what is left in the plan and a place for dental insurance.
+- **Dental insurance:** scan the card and every price turns into what you pay: a typical PPO covers cleanings 100%, fillings 80%, crowns 50% up to $1,500 a year. The app shows the refund for visits paid before the card was added and that the crown in January costs $216 less, because benefits reset on January 1.
+- **Payments:** receipts after each visit and what is left in the plan.
 - **Visit day:** a Live Activity on the lock screen from "Leave in 15 min" to "Eat after 11:40 AM", and the Dynamic Island in the app.
 
-On a computer, the panel next to the phone switches between moments: first launch, before the visit, confirmed, Live Activity, visit day, after the visit and the What if I wait timeline. On a phone, the same panel opens from the button in the corner.
+On a computer, the Moments panel next to the phone switches between moments: first launch, before the visit, confirmed, Live Activity, visit day, after the visit and the What if I wait timeline. On a phone, the same panel opens from the button in the corner.
 
 ## Files
 
