@@ -67,12 +67,12 @@ function inbox(){
  const sel=all.find(x=>x.id===C.sel);
  const cnt=k=>all.filter(x=>k==='open'?!x.isDone&&!x.snoozed:k==='snz'?x.snoozed:x.isDone).length;
  let h=`<div class="ib"><div class="ibl"><div class="ibf">${seg('f',C.f,[['open','Open',cnt('open')],['snz','Snoozed',cnt('snz')],['done','Done']])}<button class="chip ${C.mine?'on':''}" data-a="mine">${I.at}Mine</button></div><div class="ibf" style="padding-top:0">${[['all','All'],['app','App'],['text','Texts'],['other','Calls, web, lab, insurance']].map(c=>`<button class="chip ${C.ch===c[0]?'on':''}" data-a="ch" data-v="${c[0]}">${c[1]}</button>`).join('')}</div><div class="ibs">`;
- h+=L.map(x=>{const p=pat(x.pid);return `<button class="ii ${x.id===C.sel?'on':''} ${x.isDone?'done':''}" data-a="sel" data-v="${x.id}">${!x.isDone&&x.ch==='app'?'<i class="un"></i>':''}${av(p)}<div class="grow"><div class="row" style="gap:8px"><span class="n">${p.name}</span><span class="tm">${x.time}</span></div><div class="row" style="gap:6px;margin-top:3px">${tag(x.kind,x.tag)}<span class="soft" style="font-size:12px">${chName(x.ch)}</span>${x.to!=='emma'?`<span class="who">${STAFF[x.to].ini}</span>`:''}</div><div class="pv">${esc(x.title)}</div></div></button>`}).join('')||`<div class="pad">${empty(C.f==='open'?'Inbox zero':'Nothing here',C.f==='open'?'Every request is handled.':'')}</div>`;
+ h+=L.map(x=>{const p=pat(x.pid);return `<button class="ii ${x.id===C.sel?'on':''} ${x.isDone?'done':''}" data-a="sel" data-v="${x.id}">${!x.isDone&&x.ch==='app'?'<i class="un"></i>':''}${av(p,'',bdg(chIcon(x.ch),x.ch==='app'?'b':''))}<div class="grow"><div class="row" style="gap:8px"><span class="n">${p.name}</span><span class="tm">${x.time}</span></div><div class="row" style="gap:6px;margin-top:3px">${tag(x.kind,x.tag)}<span class="soft" style="font-size:12px">${chName(x.ch)}</span>${x.to!=='emma'?sav(x.to,'xs'):''}</div><div class="pv">${esc(x.title)}</div></div></button>`}).join('')||`<div class="pad">${empty(C.f==='open'?'Inbox zero':'Nothing here',C.f==='open'?'Every request is handled.':'')}</div>`;
  h+=`</div></div>`;
  if(!sel)return h+`<div class="ibt"><div class="empty">Pick a request on the left.</div></div><div class="ibd"></div></div>`;
  const p=pat(sel.pid);
  h+=`<div class="ibt"><div class="ibh">${av(p)}<div class="grow"><h2>${p.name}</h2><div class="mute" style="font-size:12.5px">${chName(sel.ch)} · ${p.phone}${p.lead?' · not a patient yet':''}</div></div>
-  <button class="btn sm sec" data-a="assignmenu" data-v="${sel.id}" id="asgBtn">${STAFF[sel.to].ini}<span class="mute" style="font-weight:500">${STAFF[sel.to].name.replace('Dr. Olivia ','Dr. ')}</span></button>
+  <button class="btn sm sec" data-a="assignmenu" data-v="${sel.id}" id="asgBtn">${sav(sel.to,'xs')}<span class="mute" style="font-weight:500">${STAFF[sel.to].name.replace('Dr. Olivia ','Dr. ')}</span></button>
   ${sel.isDone?`<button class="btn sm sec" data-a="reopen" data-v="${sel.id}">Reopen</button>`:`<button class="btn sm sec" data-a="snooze" data-v="${sel.id}" title="Snooze for later">${I.snooze}</button><button class="btn sm sec" data-a="done" data-v="${sel.id}">${I.check}Done</button>`}
   ${p.lead?'':`<button class="btn sm sec" data-a="pat" data-v="${p.id}">Patient</button>`}</div>`;
  h+=`<div class="ibm" id="thr">${sel.pid==='marta'?martaThread():thread(sel.pid,sel)}`;
@@ -91,11 +91,15 @@ function composer(sel){
  const asD=C.role==='doc'?'Dr. Olivia Koval':'Emma · front desk';
  return `<div class="cmp"><div class="tpl">${T.map(t=>`<button data-a="tpl" data-v="${esc(t)}">${esc(t.length>38?t.slice(0,36)+'…':t)}</button>`).join('')}<button data-a="notemode" class="${C.note?'on':''}">${I.lock}Internal note</button></div><div class="cmpr ${C.note?'nt':''}"><textarea id="rep" placeholder="${C.note?'Note for the team, the patient does not see it':`Reply to ${first(p.name)} ${ch==='app'?'in the app':'by text'}`}"></textarea>${m&&!C.note?`<select id="as"><option value="Dr. Olivia Koval" ${asD.startsWith('Dr')?'selected':''}>as Dr. Koval</option><option value="Emma · front desk" ${asD.startsWith('Emma')?'selected':''}>as front desk</option></select>`:''}<button class="btn" data-a="send" data-v="${sel.id}">${C.note?'Add note':'Send'}</button></div></div>`;
 }
+const byKey=n=>{n=String(n||'');return /Koval/.test(n)?'koval':/Nora/.test(n)?'nora':/Miller/.test(n)?'miller':/Sofia/.test(n)?'sofia':/Emma|front desk/.test(n)?'emma':null};
+const bIn=(p,t,meta)=>`<div class="mrow">${av(p,'xs')}<div class="msg in">${t}</div></div><div class="mmeta">${meta}</div>`;
+const bOut=(t,meta,k)=>`<div class="mrow out">${k?sav(k,'xs'):`<span class="av xs"><img src="${img('appicon.webp')}" alt=""></span>`}<div class="msg out">${t}</div></div><div class="mmeta out">${meta}</div>`;
 function martaThread(){
  const chat=P.chat||[];
  let h=`<div class="msg sys">Conversation in the Inside Dental app with Dr. Olivia Koval</div>`;
- h+=`<div class="msg out">The root canal on tooth 30 is done. It may ache a little for 2 or 3 days. Write to me if it gets worse.</div><div class="mmeta out">Dr. Koval · Fri, Nov 20</div><div class="msg">All good, no pain at all.</div><div class="mmeta">Marta · Fri, Nov 20</div>`;
- h+=chat.map(m=>m.me?`<div class="msg in">${m.t}</div><div class="mmeta">Marta · in the app</div>`:`<div class="msg out">${m.t}</div><div class="mmeta out">${m.by||'Dr. Koval'}${m.saved?' · saved answer':''}</div>`).join('');
+ const M_=MARTA;
+ h+=bOut('The root canal on tooth 30 is done. It may ache a little for 2 or 3 days. Write to me if it gets worse.','Dr. Koval · Fri, Nov 20','koval')+bIn(M_,'All good, no pain at all.','Marta · Fri, Nov 20');
+ h+=chat.map(m=>m.me?bIn(M_,m.t,'Marta · in the app'):bOut(m.t,`${m.by||'Dr. Koval'}${m.saved?' · saved answer':''}`,byKey(m.by||'Dr. Koval'))).join('');
  return h;
 }
 function thread(pid,sel){
@@ -104,7 +108,7 @@ function thread(pid,sel){
  if(sel&&sel.ch==='call')h+=`<div class="msg sys">${I.phone} Missed call at 7:58 AM · no voicemail</div>`;
  if(sel&&sel.ch==='web')h+=`<div class="msg in"><b>Website request</b><div style="margin-top:4px">${esc(LEADS.abello.reason)}</div><div class="mute" style="font-size:12.5px;margin-top:6px">${p.phone} · ${p.email}</div></div><div class="mmeta">Aisha · insidedental.com</div>`;
  if(sel&&['system','ins','lab'].includes(sel.ch))h+=`<div class="msg sys"><b>${esc(sel.title)}</b><br>${esc(sel.text)}</div>`;
- h+=M_.map(m=>m.from==='note'?`<div class="msg nt"><b>${m.by}</b> · internal note<div>${esc(m.t)}</div></div>`:m.from==='us'?`<div class="msg out">${esc(m.t)}</div><div class="mmeta out">${m.by||'Inside Dental'} · ${m.ch==='app'?'in the app':m.auto?'auto text':'text'} · ${m.at}</div>`:`<div class="msg in">${m.ch==='review'?'':''}${esc(m.t)}</div><div class="mmeta">${first(p.name)} · ${chName(m.ch)} · ${m.at}</div>`).join('');
+ h+=M_.map(m=>m.from==='note'?`<div class="msg nt"><b>${m.by}</b> · internal note<div>${esc(m.t)}</div></div>`:m.from==='us'?bOut(esc(m.t),`${m.by||'Inside Dental'} · ${m.ch==='app'?'in the app':m.auto?'auto text':'text'} · ${m.at}`,byKey(m.by)):bIn(p,esc(m.t),`${first(p.name)} · ${chName(m.ch)} · ${m.at}`)).join('');
  if(!M_.length&&sel&&!['system','ins','lab','web','call'].includes(sel.ch))h+=`<div class="msg in">${esc(sel.title)}</div>`;
  return h;
 }

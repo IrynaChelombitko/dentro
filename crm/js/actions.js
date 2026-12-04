@@ -37,7 +37,7 @@ const ACT={
  bell:(v,el)=>{const L=C.notif.slice(0,12);pop(el,`<div class="pm wide"><div class="sh">Notifications</div>${L.map(n=>`<button data-a="notif" data-v="${n.id}" class="${n.read?'':'unread'}"><div class="grow"><b>${esc(n.t)}</b><span>${esc(n.s||'')} · ${n.at}</span></div></button>`).join('')||'<div class="pad mute">Nothing new.</div>'}${L.length?'<button data-a="notif-read">Mark all read</button>':''}</div>`)},
  notif:v=>{const n=C.notif.find(x=>x.id===v);if(!n)return;n.read=true;pop($('pop'),'');if(n.go)ACT.goto(n.go);else render()},
  'notif-read':()=>{C.notif.forEach(n=>n.read=true);pop($('pop'),'');render()},
- rolemenu:(v,el)=>pop(el,`<div class="pm"><div class="sh">Switch role</div>${Object.entries(ROLE_USER).map(([r,k])=>`<button data-a="setrole" data-v="${r}" class="${C.role===r?'on':''}"><span class="av s">${STAFF[k].ini}</span><div class="grow"><b>${STAFF[k].name}</b><span>${STAFF[k].role}</span></div></button>`).join('')}</div>`),
+ rolemenu:(v,el)=>pop(el,`<div class="pm"><div class="sh">Switch role</div>${Object.entries(ROLE_USER).map(([r,k])=>`<button data-a="setrole" data-v="${r}" class="${C.role===r?'on':''}">${sav(k,'s')}<div class="grow"><b>${STAFF[k].name}</b><span>${STAFF[k].role}</span></div></button>`).join('')}</div>`),
  setrole:v=>{C.role=v;pop($('pop'),'');C.mine=false;go('today');toast(`Signed in as ${me().name}`)},
  newappt:()=>newAppt({}),
  'newappt-p':v=>{if(!isPat(v)&&LEADS[v]){toast('Create the patient first');return ACT['np-create'](v)}const t=C.tp.find(t=>t.pid===v&&['acc','pres','view'].includes(t.stage));const w=C.wait.find(w=>w.pid===v&&w.st!=='booked');const l=C.lab.find(l=>l.pid===v&&l.st==='recv'&&!l.seat);
@@ -50,7 +50,7 @@ const ACT={
  done:v=>{const id=v||C.sel;ibs(id).done=true;toast('Done');render()},
  reopen:v=>{ibs(v).done=false;render()},
  snooze:v=>{const u=nowMin()<14*60?14*60:nowMin()+120;ibs(v).snooze=u;C.sel=null;toast('Snoozed until '+tm(u)+'. It comes back on its own.');render()},
- assignmenu:(v,el)=>pop(el,`<div class="pm"><div class="sh">Assign to</div>${['emma','koval','nora','sofia','miller'].map(k=>`<button data-a="assign" data-v="${k}" data-i="${v}"><span class="av s">${STAFF[k].ini}</span><div class="grow"><b>${STAFF[k].name}</b><span>${STAFF[k].role}</span></div></button>`).join('')}</div>`),
+ assignmenu:(v,el)=>pop(el,`<div class="pm"><div class="sh">Assign to</div>${['emma','koval','nora','sofia','miller'].map(k=>`<button data-a="assign" data-v="${k}" data-i="${v}">${sav(k,'s')}<div class="grow"><b>${STAFF[k].name}</b><span>${STAFF[k].role}</span></div></button>`).join('')}</div>`),
  assign:(v,el)=>{const id=el.dataset.i||C.sel;ibs(id).to=v;pop($('pop'),'');const x=inboxItems().find(x=>x.id===id);log(x&&x.pid,`Assigned "${x?x.title:''}" to ${staffName(v)}`);toast('Assigned to '+staffName(v));if(v!==ROLE_USER[C.role]&&C.mine)C.sel=null;render()},
  notemode:()=>{C.note=!C.note;render();$('rep')&&$('rep').focus()},
  tpl:v=>{const t=$('rep');if(t){t.value=v;t.focus()}},

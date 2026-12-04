@@ -7,8 +7,9 @@ function nav(){
  const badge={inbox:n?`<em>${n}</em>`:'',billing:C.role==='bill'?(billCount()?`<em>${billCount()}</em>`:''):'',lab:labRisk().length?`<em>${labRisk().length}</em>`:'',recall:''};
  let h=`<div class="brand"><i></i><div><b>Inside Dental</b><span>DUMBO, Brooklyn</span></div></div>`;
  h+=ROLE_NAV[C.role].map(v=>{const x=NAV.find(n=>n[0]===v);return it(x[0],x[1],x[2],badge[v])}).join('');
+ h+=`<div class="sbh">Today in the clinic</div><div class="team">${ROOMS.map(r=>{const busy=apptsOn(TODAY).some(a=>a.col===r.id&&apSt(a)==='chair');return `<div class="tm1">${sav(r.sk,'xs')}<span>${r.short}</span><span class="dt0 ${busy?'wk':''}" title="${busy?'With a patient':'Free'}"></span></div>`}).join('')}</div>`;
  h+=`<div class="sbh">Demo</div>`+it('flows','flow','Scenarios',`<em class="g">${flowsDone()}/${FLOWS.length}</em>`);
- h+=`<button class="me" data-a="rolemenu" id="meBtn"><span class="av">${u.ini}</span><div><b>${u.name}</b><span>${u.role}</span></div><span class="chev">${I.chev}</span></button>`;
+ h+=`<button class="me" data-a="rolemenu" id="meBtn">${sav(ROLE_USER[C.role])}<div><b>${u.name}</b><span>${u.role}</span></div><span class="chev">${I.chev}</span></button>`;
  return h;
 }
 function topbar(){
@@ -61,7 +62,9 @@ function popLive(who,t,go,ic){const L=$('live');const d=document.createElement('
 /* ---------- little building blocks ---------- */
 const tag=(t,c,ic)=>`<span class="tag ${c||''}">${ic?I[ic]:''}${t}</span>`;
 const stTag=s=>`<i class="st ${s}">${ST[s]}</i>`;
-const av=(p,c)=>`<span class="av ${c||''}">${p.ini}</span>`;
+const av=(p,c,bd)=>{const u=p&&photo(p.id);return `<span class="av ${c||''}">${u?`<img src="${u}" alt="" loading="lazy">`:p.ini}${bd||''}</span>`};
+const sav=(k,c,bd)=>av({id:k,ini:STAFF[k].ini},c,bd);
+const bdg=(ic,c)=>`<i class="bd ${c||''}">${I[ic]}</i>`;
 const kv=(k,v)=>`<div class="kv"><span>${k}</span><span>${v}</span></div>`;
 const btn=(a,l,o={})=>`<button class="btn ${o.c||''}" data-a="${a}"${o.v!=null?` data-v="${esc(o.v)}"`:''}${o.i!=null?` data-i="${esc(o.i)}"`:''}${o.dis?' disabled':''}${o.id?` id="${o.id}"`:''}>${o.ic?I[o.ic]:''}${l}</button>`;
 const empty=(t,s)=>`<div class="emp">${I.check}<b>${t}</b>${s?`<span>${s}</span>`:''}</div>`;

@@ -148,7 +148,7 @@ function pIns(p){
 }
 function ledgerCard(p){
  const L=ledger(p.id);let bal=0;const pend=pendingIns(p.id);
- const rows=L.map(r=>{bal+=r.amt;return `<div class="kv"><span>${r.d} · ${esc(r.t)}</span><span class="num" ${r.amt<0?'style="color:var(--green)"':''}>${r.amt<0?'−'+fmt(-r.amt):fmt(r.amt)}</span></div>`}).join('');
+ const rows=L.map(r=>{bal+=r.amt;return `<div class="kv"><span>${r.d} · ${esc(r.t)}</span><span class="num" style="white-space:nowrap;${r.amt<0?'color:var(--green)':''}">${r.amt<0?'−'+fmt(-r.amt):fmt(r.amt)}</span></div>`}).join('');
  let refund=0;if(p.id==='marta'&&P.ins&&!C.refund)refund=refundDue()||0;
  const credit=bal<0;
  return `<div class="card pad"><h2>Account</h2><div style="margin-top:8px">${rows||'<div class="mute">No charges yet.</div>'}</div><div class="row" style="margin-top:12px"><b class="grow">${credit?'Credit':'Balance'}</b><b class="num" style="color:${credit?'var(--green)':'inherit'}">${fmt(Math.abs(bal))}</b></div>${pend?`<div class="mute" style="font-size:12.5px;margin-top:4px">Insurance still expected: ${fmt(pend)}${p.id==='marta'?'. Goes back to her card as a refund once paid.':''}</div>`:''}

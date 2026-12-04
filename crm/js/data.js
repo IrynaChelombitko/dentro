@@ -4,6 +4,9 @@
 const SKEY='insideDental.v1',CKEY='insideDental.crm.v2',A='assets/';
 const TODAY='d4',YEAR=2026;
 const img=n=>A+n;
+/* photos of people: assets/ph/<id>.jpg (generated portraits, fictional people) */
+const PHOTOS=new Set(['abello','aromano','asilva','brusso','bwalsh','cfoster','crivera','cwood','dgarcia','dkim','dvolkova','ebrooks','egrant','ehughes','emma','faziz','fkhan','gokafor','gshaw','hcosta','hschultz','icohen','ipetrenko','jlee','jmurphy','jortiz','kbrown','kmensah','kobrien','koval','lgray','lhassan','lmoreno','lnovak','marta','mchen','miller','mjohnson','mreed','nali','nora','npetrova','ofischer','ohaddad','pmorgan','pnair','pricci','radeyemi','rdelgado','rpatel','sgold','sofia','sweiss','swright','tnguyen','trossi','tsingh','vdiaz','ytanaka','zmartin']);
+const photo=id=>PHOTOS.has(id)?img('ph/'+id+'.jpg'):null;
 const $=id=>document.getElementById(id);
 const fmt=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
 const t12=s=>{const[h,m]=String(s).split(':').map(Number);return `${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
@@ -69,9 +72,9 @@ const I={
 /* ---------- the clinic ---------- */
 const CLINIC={name:'Inside Dental',addr:'145 Front Street, Brooklyn, NY 11201',phone:'(718) 555-0142',text:'(718) 555-0186',npi:'1942038817',tax:'87-3320419'};
 const ROOMS=[
- {id:'h',room:'Room 1',who:'Sofia Reyes, RDH',short:'Sofia Reyes',role:'Hygienist',ini:'SR'},
- {id:'m',room:'Room 2',who:'Dr. Andrew Miller',short:'Dr. Miller',role:'Prosthodontist',ini:'AM'},
- {id:'k',room:'Room 3',who:'Dr. Olivia Koval',short:'Dr. Koval',role:'General dentist',ini:'OK'}];
+ {id:'h',room:'Room 1',who:'Sofia Reyes, RDH',short:'Sofia Reyes',role:'Hygienist',ini:'SR',sk:'sofia'},
+ {id:'m',room:'Room 2',who:'Dr. Andrew Miller',short:'Dr. Miller',role:'Prosthodontist',ini:'AM',sk:'miller'},
+ {id:'k',room:'Room 3',who:'Dr. Olivia Koval',short:'Dr. Koval',role:'General dentist',ini:'OK',sk:'koval'}];
 const room=id=>ROOMS.find(r=>r.id===id)||ROOMS[2];
 const STAFF={
  emma:{name:'Emma Clarke',ini:'EC',role:'Front desk coordinator',view:'desk'},
