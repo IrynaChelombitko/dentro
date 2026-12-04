@@ -241,6 +241,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 /* what if I wait */
 .wpill{position:absolute;z-index:9;right:16px;top:122px;height:36px;padding:0 14px 0 10px;border-radius:18px;display:flex;align-items:center;gap:6px;font:600 15px system-ui;color:var(--ink)}
 .wpill svg{width:18px;height:18px}
+.cr46{opacity:0;transition:opacity .6s ease}.cr46.on{opacity:1}
 .dsv{position:absolute;z-index:4;pointer-events:none;overflow:visible}
 .dsv .dk{mix-blend-mode:multiply}
 .throb{animation:throb 1.1s ease-in-out infinite}
@@ -426,7 +427,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 {
 const A='assets/';
-const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',pOK:A+'ph-koval.jpg',pAM:A+'ph-miller.jpg',pSR:A+'ph-sofia.jpg',pEC:A+'ph-emma.jpg',pNP:A+'ph-nora.jpg',wA:A+'wait-a.webp',wB:A+'wait-b.webp',wC:A+'wait-c.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
+const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',pOK:A+'ph-koval.jpg',pAM:A+'ph-miller.jpg',pSR:A+'ph-sofia.jpg',pEC:A+'ph-emma.jpg',pNP:A+'ph-nora.jpg',wA:A+'wait-a.webp',wB:A+'wait-b.webp',wC:A+'wait-c.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',t46c:A+'tooth46-crown.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
 const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC={
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
@@ -742,7 +743,8 @@ function tooth46(){
  const H=HERO[46];
  let h=SB()+backBtn()+`<div class="ttl" style="top:110px"><div class="t34">Tooth 30</div><div class="t15">Lower right first molar</div></div>`;
  h+=`<i class="shadow" style="left:150px;top:470px;width:230px;height:50px"></i>`;
- h+=img(IMG.t46,H.l,H.t,H.w,H.h);
+ h+=img(IMG.t46,H.l,H.t,H.w,H.h)+`<i class="x cr46 ${S.c46?'on':''}" id="cr46" style="background-image:url(${IMG.t46c});left:${H.l}px;top:${H.t}px;width:${H.w}px;height:${H.h}px"></i>`;
+ h+=`<button class="wpill lg" data-a="crown46" id="cr46b">${IC.tooth||''}${S.c46?'As it is now':'See it with the crown'}</button>`;
  h+=ldr([[183,227,138,222,134],[259,405,138,380,134],[208,440,138,436,134]]);
  h+=cl(24,212,'Crown','Ceramic in January',0,1)+cl(24,370,'<i class="dot g"></i>Canals','Filled on Nov 20',1,1)+cl(24,426,'Roots','Healthy',2,1);
  const imp=S.b46?`<div class="tx"><span class="t17">Impressions</span><span class="t15">${S.b46.d}, ${S.b46.n}, ${t12(S.b46.t)} · booked</span></div><span class="pr">${pc('imp')}</span>`:`<div class="tx"><span class="t17">Impressions</span><span class="t15">30 min · not booked yet</span></div><span class="btn sm">Book</span>`;
@@ -808,7 +810,7 @@ function plan(){
  let l=T('dn',IMG.checkup,'Check-up and X-ray','Thu, Nov 12',pc('c12'),'push','xray')+T('dn',IMG.t46,'Root canal, 30','Fri, Nov 20',pc('r20'),'push','tooth46');
  l+=T(A?'dn':'nw',A?IMG.t36f:IMG.tooth,'Filling, 19',A?dayStr():(today()?'Today, '+t12(S.time):visitStr()),pc('f36'),'push','tooth36');
  l+=T(A?'nw':'',IMG.t46,'Impressions, 30',S.b46?`${S.b46.d}, ${S.b46.n}, ${t12(S.b46.t)}`:'January, not booked',pc('imp'),S.b46?'push':'sheet',S.b46?'tooth46':'book46');
- l+=T('',IMG.t46,'Ceramic crown, 30',S.b46?'Two weeks after impressions':'January',pc('crown'),'push','tooth46');
+ l+=T('',IMG.t46c,'Ceramic crown, 30',S.b46?'Two weeks after impressions':'January',pc('crown'),'push','tooth46');
  l+=T('',IMG.molarA,'Cleaning',S.bC?`${S.bC.d}, ${S.bC.n}, ${t12(S.bC.t)}`:'February, any day',pc('clean'),'sheet','cleaning');
  let f=`<div class="hd"><div class="t34">Your plan</div><div class="t15" style="margin-top:6px">6 visits, November to February</div></div>`;
  if(S.ins){const yt=youTotal();f+=`<button class="card plsum" data-a="push" data-v="pay"><div class="row" style="align-items:baseline;gap:8px"><span class="t34 num">${fmt(yt)}</span><span class="t15 sp">your share of ${fmt(TOTAL)}</span><span class="chev">›</span></div><div class="bar2"><i style="width:${yt/TOTAL*100}%"></i></div><div class="t13" style="margin-top:10px">${INS.name} covers ${fmt(TOTAL-yt)}. You pay after each visit, never upfront.</div></button>`}
@@ -987,6 +989,7 @@ phone.addEventListener('click',e=>{
   case 'insAdd':S.ins=true;S.insStep=0;S.sheet=null;toast('Insurance added · benefits checked');break;
   case 'csend':sendMsg();break;
   case 'xgo':lensGo(+v);break;
+  case 'crown46':{S.c46=!S.c46;const e=document.getElementById('cr46'),b=document.getElementById('cr46b');if(e){e.classList.toggle('on',S.c46);b.lastChild.textContent=S.c46?'As it is now':'See it with the crown'}break}
   case 'wait':S.wait=0;S.waitPlay=true;anim='in';render();break;
   case 'waitOff':wCancel();S.wait=null;anim='in';render();break;
   case 'wstop':wTween(+v);break;
