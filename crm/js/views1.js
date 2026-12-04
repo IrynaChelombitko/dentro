@@ -38,6 +38,20 @@ function dayRibbon(only){
  if(n>=S0&&n<=E0)h+=`<div class="ribnow" style="--x:${pc(n)}"><i>${nowTxt()}</i></div>`;
  return h+`</div></div>`;
 }
+/* a small game for the whole team: five habits make a "clean day", the glass tooth shines as they fill up */
+function dayGoals(){
+ const ap=apptsOn(TODAY),live=ap.filter(a=>apSt(a)!=='ns'),ins=ap.filter(a=>eligSt(a.pid)!=='self'),all=inboxItems(),k=ap.filter(a=>a.col==='k');
+ return [['Everyone confirmed',ap.filter(a=>!['unc','late'].includes(apSt(a))).length,ap.length,'check'],
+  ['Insurance checked',ins.filter(a=>eligSt(a.pid)!=='todo').length,ins.length,'shield'],
+  ['Requests answered',all.filter(x=>x.isDone).length,all.length,'inbox'],
+  ['Visits checked out',live.filter(a=>apSt(a)==='done').length,live.length,'card'],
+  ['Notes signed',k.filter(a=>C.notes[a.id]&&C.notes[a.id].signed).length,k.length,'sign']];
+}
+function cleanDay(){
+ const G=dayGoals(),pct=Math.round(G.reduce((s,g)=>s+(g[2]?g[1]/g[2]:0),0)/G.length*100),n=G.filter(g=>g[2]&&g[1]>=g[2]).length,full=n===G.length;
+ if(C.gd!=null&&n>C.gd){const g=G.filter(x=>x[2]&&x[1]>=x[2]).pop();setTimeout(()=>popLive('Clean day',`${g[0]} · ${n} of 5 habits done`,null,'star'),300)}C.gd=n;
+ return `<div class="card cday ${full?'full':''}"><div class="tooth" style="--p:${pct}"><img src="${img('tooth36-filled.webp')}" alt="" style="filter:saturate(${(.25+pct/100*.9).toFixed(2)}) brightness(${(.96+pct/100*.08).toFixed(2)})">${full?'<i class="spk s1"></i><i class="spk s2"></i><i class="spk s3"></i>':''}</div><div class="grow"><div class="row" style="gap:8px"><h2 class="grow">${full?'Clean day!':'Clean day'}</h2><span class="strk" title="Days in a row with all five habits done">${I.star}${full?5:4} days in a row</span></div><div class="mute" style="font-size:12.5px;margin-top:2px">${full?'All five habits done. The tooth shines for the whole team.':`${pct}% polished · ${n} of 5 habits done today`}</div><div class="hab">${G.map(g=>{const ok=g[2]&&g[1]>=g[2];return `<span class="${ok?'ok':''}" title="${g[0]}: ${g[1]} of ${g[2]}"><i style="--q:${g[2]?Math.round(g[1]/g[2]*100):0}">${ok?I.check:I[g[3]]}</i>${g[0].split(' ').slice(-1)[0]==='confirmed'?'Confirmed':g[0].split(' ')[0]}<em>${g[1]}/${g[2]}</em></span>`}).join('')}</div></div></div>`;
+}
 function todayDesk(){
  const ap=apptsOn(TODAY),act=ap.filter(a=>!['ns'].includes(apSt(a))),prod=act.reduce((s,a)=>s+apFee(a),0),goal=9800;
  const unc=ap.filter(a=>apSt(a)==='unc'),late=ap.filter(a=>apSt(a)==='late'),arr=ap.filter(a=>apSt(a)==='arr'),ready=ap.filter(a=>apSt(a)==='chair'&&a.start+a.dur-nowMin()<=15);
@@ -59,7 +73,7 @@ function todayDesk(){
  items.slice(0,6).forEach(x=>{const p=pat(x.pid);G[2].push(`<button class="it" data-a="openmsg" data-v="${x.id}">${av(p,'',bdg(chIcon(x.ch),x.tag==='r'?'r':x.ch==='app'?'b':''))}<div class="grow"><div class="t">${p.name} · ${x.kind}</div><div class="s">${esc(x.title)}</div></div><span class="soft">${x.time}</span></button>`)});
  const tot=G[0].length+G[1].length+G[2].length,grp=(t,L)=>L.length?`<div class="grp">${t}<i>${L.length}</i></div>${L.join('')}`:'';
  h+=`<div class="grid2"><div class="card list"><div class="secH"><h2>Needs attention</h2>${tag(tot)}</div>${grp('In the clinic now',G[0])+grp('Before they arrive',G[1])+grp('Requests',G[2])||`<div class="pad">${empty('All clear','Nothing waits for you right now.')}</div>`}</div>`;
- h+=`<div>${nextArrivals()}<div class="card list" style="margin-top:16px"><div class="secH"><h2>Signals from the app</h2></div>
+ h+=`<div>${cleanDay()}<div style="height:16px"></div>${nextArrivals()}<div class="card list" style="margin-top:16px"><div class="secH"><h2>Signals from the app</h2></div>
   <button class="it" data-a="pat" data-v="marta">${av(MARTA,'',bdg('app','b'))}<div class="grow"><div class="t">Marta Ellis watched "What if I wait" to 2 years</div><div class="s">${mPhase()==='before'?'Then opened her visit but did not confirm. A short call usually closes it.':'Then confirmed the filling. Good moment to talk about the crown in January.'}</div></div></button>
   <button class="it" data-a="pat" data-v="dgarcia">${av(pat('dgarcia'),'',bdg('eye','b'))}<div class="grow"><div class="t">Diego Garcia viewed the crown price 3 times</div><div class="s">Plan presented 6 days ago, not accepted yet</div></div></button>
   <div class="it"><span class="ico g">${I.check}</span><div class="grow"><div class="t">71% of today's patients confirmed in the app</div><div class="s">the rest by text reminder</div></div></div></div>
