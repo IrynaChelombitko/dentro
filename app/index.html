@@ -427,7 +427,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 {
 const A='assets/';
-const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',pOK:A+'ph-koval.jpg',pAM:A+'ph-miller.jpg',pSR:A+'ph-sofia.jpg',pEC:A+'ph-emma.jpg',pNP:A+'ph-nora.jpg',wA:A+'wait-a.webp',wB:A+'wait-b.webp',wC:A+'wait-c.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',t46c:A+'tooth46-crown.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
+const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',pOK:A+'ph-koval.jpg',pAM:A+'ph-miller.jpg',pSR:A+'ph-sofia.jpg',pEC:A+'ph-emma.jpg',pNP:A+'ph-nora.jpg',wA:A+'wait-a.webp',wB:A+'wait-b.webp',wC:A+'wait-c.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46-temp.webp',t46c:A+'tooth46-crown.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
 const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC={
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
@@ -746,7 +746,7 @@ function tooth46(){
  h+=img(IMG.t46,H.l,H.t,H.w,H.h)+`<i class="x cr46 ${S.c46?'on':''}" id="cr46" style="background-image:url(${IMG.t46c});left:${H.l}px;top:${H.t}px;width:${H.w}px;height:${H.h}px"></i>`;
  h+=`<button class="wpill lg" data-a="crown46" id="cr46b">${IC.tooth||''}${S.c46?'As it is now':'See it with the crown'}</button>`;
  h+=ldr([[183,227,138,222,134],[259,405,138,380,134],[208,440,138,436,134]]);
- h+=cl(24,212,'Crown','Ceramic in January',0,1)+cl(24,370,'<i class="dot g"></i>Canals','Filled on Nov 20',1,1)+cl(24,426,'Roots','Healthy',2,1);
+ h+=cl(24,212,'Crown','Temporary, ceramic in January',0,1)+cl(24,370,'<i class="dot g"></i>Canals','Filled on Nov 20',1,1)+cl(24,426,'Roots','Healthy',2,1);
  const imp=S.b46?`<div class="tx"><span class="t17">Impressions</span><span class="t15">${S.b46.d}, ${S.b46.n}, ${t12(S.b46.t)} · booked</span></div><span class="pr">${pc('imp')}</span>`:`<div class="tx"><span class="t17">Impressions</span><span class="t15">30 min · not booked yet</span></div><span class="btn sm">Book</span>`;
  h+=`<div class="list" data-bot="740"><div class="t13" style="padding-top:12px">With Dr. Andrew Miller · ${S.ins?fmt(you('imp')+you('crown'))+' for you, '+fmt(1500)+' in total':'$1,500 in total'}</div><div class="it"><div class="tx"><span class="t17">Root canal</span><span class="t15">Fri, Nov 20</span></div><span class="pr m">Paid</span></div><button class="it" data-a="sheet" data-v="book46">${imp}</button><div class="it"><div class="tx"><span class="t17">Ceramic crown fitted</span><span class="t15">Two weeks after impressions, 50 min</span></div><span class="pr">${pc('crown')}</span></div></div>`;
  return {html:h+nav(S.tab),cls:'st'};
