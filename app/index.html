@@ -409,6 +409,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   <h4>Moments</h4>
   <div class="scn" id="scn"></div>
   <button class="reset" data-a="reset">Start over</button>
+  <a class="reset" href="../demo/" style="display:block;text-align:center;text-decoration:none;margin-top:8px">See the clinic side, live</a><!--pwa-->
   <h4 class="h2">Things to try</h4>
   <ul class="hint">
    <li>Teeth, Map: tap 19 or 30, then See inside</li>
@@ -625,6 +626,7 @@ function chat(){
   if(x.sys)return `<div class="sysm">${x.sys}</div>`;
   let b=`<div class="bub ${x.me?'me':''}">${x.t}${x.att?`<button class="att" data-a="push" data-v="xray"><i></i><span>Panoramic X-ray <em>· Nov 12</em></span></button>`:''}</div>`;
   if(x.saved)b+=`<div class="bmeta">Saved answer from Dr. Koval</div>`;
+  if(x.by)b+=`<div class="bmeta">${x.by}</div>`;
   if(x.sent)b+=`<div class="bmeta me">Delivered · Dr. Koval replies within a few hours</div>`;
   return b}).join('');
  if(S.typing)th+=`<div class="bub typing"><i></i><i></i><i></i></div>`;
@@ -1024,6 +1026,15 @@ function fit(){const wrap=document.getElementById('wrap'),small=innerWidth<=820,
  const s=tiny?Math.min(innerWidth/390,innerHeight/844):small?Math.min((innerWidth-40)/412,(innerHeight-40)/866):Math.min(1,(innerHeight-48)/866);
  phone.style.transform=`scale(${s})`;phone.style.transformOrigin='top left';wrap.style.width=390*s+'px';wrap.style.height=844*s+'px';phone.style.left='0';phone.style.top='0'}
 addEventListener('resize',fit);fit();restore();render();
+/* the clinic workspace (crm/) shares this storage: take its changes without losing where the patient is in the app */
+addEventListener('storage',e=>{if(e.key!==SKEY||!e.newValue)return;let o;try{o=JSON.parse(e.newValue)}catch(err){return}
+ const keep={tab:S.tab,stack:S.stack,sheet:S.sheet,ob:S.ob,lock:S.lock,la:S.la,wait:S.wait,teeth:S.teeth,sel:S.sel,ri:S.ri,insStep:S.insStep};
+ const before=(S.chat||[]).length,ph=S.phase;S={...S0(),...o,...keep,typing:false,waitPlay:false};render();
+ const n=(S.chat||[]).length,l=(S.chat||[])[n-1];
+ if(n>before&&l&&!l.me&&S.stack[S.stack.length-1]!=='chat')toast('New message from Inside Dental');
+ else if(S.phase!==ph&&S.phase==='checkedin')toast('Checked in at the front desk');
+ else if(S.phase!==ph&&S.phase==='after')toast('Visit complete · aftercare is here');
+ else if(S.phase!==ph&&S.phase==='confirmed')toast('Your visit is confirmed');});
 Object.values(IMG).forEach(u=>{const i=new Image();i.src=u});
 }
 </script>

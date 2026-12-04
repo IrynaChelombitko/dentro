@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Dental · Clinic</title>
+<meta name="description" content="Inside Dental clinic workspace: requests from the patient app, schedule, patients, treatment plans, insurance and claims. A Behance case by Iryna Chelombitko.">
+<link rel="icon" type="image/png" href="../app/pwa/icon-192.png"><!--pwa-->
+<style>
+:root{--bg:#F4F6F8;--card:#fff;--ink:#11181F;--mute:#5E6872;--soft:#8A949F;--line:rgba(17,24,31,.08);--line2:rgba(17,24,31,.14);--gr:#1E252C;
+ --red:#D93A52;--redbg:#FCECEF;--green:#1F9D55;--greenbg:#E7F5EC;--amber:#B7791F;--amberbg:#FBF1DF;--blue:#2F6FB3;--bluebg:#E8F1FA;--side:236px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+input,textarea,select{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.shell{display:flex;height:100vh}
+/* sidebar */
+.sb{flex:0 0 var(--side);display:flex;flex-direction:column;padding:18px 12px 14px;border-right:1px solid var(--line);background:#EEF1F4}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.brand i{flex:0 0 34px;height:34px;border-radius:9px;background:url(../app/assets/appicon.webp) center/cover;box-shadow:0 1px 3px rgba(17,24,31,.15)}
+.brand b{display:block;font:650 15px/1.2 system-ui}
+.brand span{display:block;font-size:12px;color:var(--mute)}
+.nv{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 10px;border-radius:10px;color:#3E4853;font-weight:500}
+.nv svg{flex:0 0 18px;width:18px;height:18px}
+.nv:hover{background:rgba(17,24,31,.05)}
+.nv.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(17,24,31,.08),0 0 0 .5px rgba(17,24,31,.06)}
+.nv em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:grid;place-items:center;background:var(--red);color:#fff}
+.nv em.g{background:rgba(17,24,31,.08);color:var(--mute)}
+.sbh{font:600 11px system-ui;color:var(--soft);padding:16px 10px 6px;letter-spacing:.02em}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px}
+.av{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 12px system-ui;background:#fff;color:#3E4853;box-shadow:0 0 0 1px var(--line2)}
+.av.l{flex-basis:56px;width:56px;height:56px;font-size:19px}
+.av.s{flex-basis:26px;width:26px;height:26px;font-size:10.5px}
+.me b{display:block;font-size:13px}.me span{display:block;font-size:12px;color:var(--mute)}
+/* main */
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{flex:0 0 60px;display:flex;align-items:center;gap:12px;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(244,246,248,.9)}
+.srch{flex:0 1 420px;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px var(--line2);color:var(--soft)}
+.srch svg{width:16px;height:16px}
+.srch input{flex:1;border:0;outline:0;background:none;color:var(--ink)}
+.top .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line2);font-size:13px;font-weight:500;color:#3E4853}
+.pill .dt{width:7px;height:7px;border-radius:50%;background:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;font-weight:600;font-size:13.5px;background:var(--gr);color:#fff;white-space:nowrap}
+.btn:hover{background:#2C353E}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+.btn.sec:hover{background:#F7F9FA}
+.btn.sm{height:30px;padding:0 11px;font-size:12.5px;border-radius:8px}
+.btn.ok{background:var(--green)}
+.btn svg{width:16px;height:16px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.view{flex:1;min-height:0;overflow:auto;padding:24px}
+.view.np{padding:0;overflow:hidden}
+h1{font:650 26px/1.2 system-ui;letter-spacing:-.01em}
+h2{font:650 17px/1.3 system-ui}
+h3{font:600 14px/1.3 system-ui}
+.sub{color:var(--mute);margin-top:4px}
+.mute{color:var(--mute)}.soft{color:var(--soft)}
+.card{background:var(--card);border-radius:16px;box-shadow:0 0 0 .5px rgba(17,24,31,.07),0 1px 2px rgba(17,24,31,.04)}
+.pad{padding:18px 20px}
+.row{display:flex;align-items:center;gap:12px}
+.row.top0{align-items:flex-start}
+.grow{flex:1;min-width:0}
+.hd{display:flex;align-items:flex-end;gap:16px;margin-bottom:20px}
+.tag{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:11px;font:600 11.5px system-ui;white-space:nowrap;background:rgba(17,24,31,.06);color:#3E4853}
+.tag.r{background:var(--redbg);color:#B42339}.tag.g{background:var(--greenbg);color:#177A42}.tag.a{background:var(--amberbg);color:#8A5A10}.tag.b{background:var(--bluebg);color:#245C97}.tag.k{background:var(--gr);color:#fff}
+.tag svg{width:12px;height:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--soft)}
+.dot.r{background:var(--red)}.dot.g{background:var(--green)}.dot.a{background:#E0A43A}.dot.b{background:var(--blue)}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{padding:16px 18px}
+.kpi .l{font-size:12.5px;color:var(--mute)}
+.kpi .v{font:650 26px/1.15 system-ui;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .v small{font:500 14px system-ui;color:var(--soft);margin-left:4px}
+.kpi .d{font-size:12.5px;margin-top:6px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:rgba(17,24,31,.08);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--gr)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.list .it{display:flex;align-items:center;gap:12px;padding:13px 20px;border-top:1px solid var(--line);width:100%}
+.list .it:first-of-type{border-top:0}
+.list button.it:hover{background:#FAFBFC}
+.it .t{font-weight:600}
+.it .s{font-size:12.5px;color:var(--mute);margin-top:1px}
+.secH{display:flex;align-items:center;gap:10px;padding:16px 20px 10px}
+.secH h2{flex:1}
+.ico{flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(17,24,31,.05);color:#3E4853}
+.ico svg{width:17px;height:17px}
+.ico.r{background:var(--redbg);color:var(--red)}.ico.g{background:var(--greenbg);color:var(--green)}.ico.a{background:var(--amberbg);color:var(--amber)}.ico.b{background:var(--bluebg);color:var(--blue)}
+/* inbox */
+.ib{display:grid;grid-template-columns:330px minmax(0,1fr) 300px;height:100%}
+.ibl{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;background:#FAFBFC}
+.ibf{display:flex;gap:6px;padding:14px 14px 10px;flex-wrap:wrap}
+.chip{height:28px;padding:0 11px;border-radius:14px;font-size:12.5px;font-weight:500;color:#3E4853;background:#fff;box-shadow:0 0 0 1px var(--line2)}
+.chip.on{background:var(--gr);color:#fff;box-shadow:none}
+.ibs{overflow:auto;flex:1}
+.ii{display:flex;gap:10px;width:100%;padding:12px 14px;border-top:1px solid var(--line);position:relative}
+.ii:hover{background:#fff}
+.ii.on{background:#fff;box-shadow:inset 3px 0 0 var(--gr)}
+.ii .n{font-weight:600;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ii .tm{font-size:12px;color:var(--soft)}
+.ii .pv{font-size:13px;color:var(--mute);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ii.done .n,.ii.done .pv{color:var(--soft)}
+.ii .un{position:absolute;left:5px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.ibt{display:flex;flex-direction:column;min-width:0;min-height:0}
+.ibh{display:flex;align-items:center;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.ibm{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:72%;padding:10px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 .5px rgba(17,24,31,.08);align-self:flex-start;line-height:1.45}
+.msg.out{align-self:flex-end;background:var(--gr);color:#fff;box-shadow:none}
+.msg.sys{align-self:center;max-width:86%;background:rgba(17,24,31,.05);box-shadow:none;color:var(--mute);font-size:13px;text-align:center;border-radius:12px}
+.mmeta{font-size:11.5px;color:var(--soft);margin:-4px 4px 0}
+.mmeta.out{align-self:flex-end}
+.ctx{align-self:stretch;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 .5px rgba(17,24,31,.08)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cmp{border-top:1px solid var(--line);padding:12px 18px 16px;background:#fff}
+.cmp .tpl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.cmp .tpl button{height:26px;padding:0 10px;border-radius:13px;font-size:12px;background:rgba(17,24,31,.05);color:#3E4853}
+.cmp .tpl button:hover{background:rgba(17,24,31,.09)}
+.cmpr{display:flex;gap:10px;align-items:flex-end}
+.cmpr textarea{flex:1;resize:none;height:44px;border:0;outline:0;border-radius:12px;padding:12px 14px;background:var(--bg);font-size:14px}
+.cmpr select{height:36px;border-radius:10px;border:0;padding:0 8px;background:var(--bg);font-size:12.5px;color:#3E4853}
+.ibd{border-left:1px solid var(--line);overflow:auto;padding:20px;background:#FAFBFC}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv span:first-child{color:var(--mute)}
+.kv:last-child{border-bottom:0}
+.empty{flex:1;display:grid;place-items:center;color:var(--soft);text-align:center}
+/* schedule */
+.sch{display:flex;flex-direction:column;height:100%}
+.schh{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line)}
+.days{display:flex;gap:4px}
+.days button{height:32px;padding:0 12px;border-radius:9px;font-size:13px;font-weight:500;color:#3E4853}
+.days button.on{background:var(--gr);color:#fff}
+.days button.mt{position:relative}
+.days button.mt::after{content:"";position:absolute;right:5px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.cal{flex:1;overflow:auto;position:relative}
+.calh{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:64px repeat(3,minmax(220px,1fr));background:rgba(244,246,248,.96);border-bottom:1px solid var(--line)}
+.calh div{padding:10px 12px;display:flex;align-items:center;gap:10px}
+.calh b{display:block;font-size:13.5px}.calh span{display:block;font-size:12px;color:var(--mute)}
+.calb{display:grid;grid-template-columns:64px repeat(3,minmax(220px,1fr));position:relative}
+.hrs div{height:72px;font-size:11.5px;color:var(--soft);text-align:right;padding:4px 10px 0 0}
+.colm{position:relative;border-left:1px solid var(--line);background:repeating-linear-gradient(180deg,transparent 0 71px,var(--line) 71px 72px)}
+.colm .lunch{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,rgba(17,24,31,.035) 0 6px,transparent 6px 12px);display:grid;place-items:center;font-size:12px;color:var(--soft)}
+.ap{position:absolute;left:6px;right:6px;border-radius:10px;padding:7px 10px;overflow:hidden;font-size:12.5px;line-height:1.3;border-left:3px solid;background:#fff;box-shadow:0 0 0 .5px rgba(17,24,31,.08),0 1px 2px rgba(17,24,31,.05);text-align:left}
+.ap:hover{box-shadow:0 0 0 1px rgba(17,24,31,.18),0 4px 12px rgba(17,24,31,.1);z-index:3}
+.ap .an{font-weight:650;display:flex;align-items:center;gap:6px}
+.ap .an span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap .ar{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap.hyg{border-color:#5B9BD5;background:#F3F8FD}.ap.rest{border-color:#E07A8C;background:#FDF4F6}.ap.endo{border-color:#C9A227;background:#FCF8EC}.ap.pros{border-color:#8C9AA6;background:#F5F7F9}.ap.np{border-color:#3DAA6D;background:#F1FAF4}.ap.emg{border-color:var(--red);background:#FDEFF1}
+.ap.done{opacity:.55}
+.ap.me{box-shadow:0 0 0 2px var(--gr),0 6px 16px rgba(17,24,31,.14);z-index:2}
+.ap.free{border:1.5px dashed rgba(17,24,31,.18);background:transparent;box-shadow:none;color:var(--soft);display:grid;place-items:center;font-size:12px}
+.nowl{position:absolute;left:58px;right:0;height:0;border-top:2px solid var(--red);z-index:4;pointer-events:none}
+.nowl::before{content:attr(data-t);position:absolute;left:-58px;top:-10px;width:52px;text-align:right;font:600 11px system-ui;color:var(--red)}
+.st{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:9px;font:600 10.5px system-ui;white-space:nowrap}
+.st.unc{background:var(--amberbg);color:#8A5A10}.st.cf{background:rgba(17,24,31,.06);color:#3E4853}.st.arr{background:var(--bluebg);color:#245C97}.st.chair{background:var(--gr);color:#fff}.st.dn{background:var(--greenbg);color:#177A42}.st.late{background:var(--redbg);color:#B42339}
+/* drawer */
+#drawer{position:fixed;inset:0;z-index:50;pointer-events:none}
+#drawer.on{pointer-events:auto}
+#drawer .sc{position:absolute;inset:0;background:rgba(17,24,31,.18);opacity:0;transition:opacity .2s}
+#drawer.on .sc{opacity:1}
+#drawer .pn{position:absolute;right:0;top:0;bottom:0;width:400px;max-width:92vw;background:#fff;box-shadow:-12px 0 40px rgba(17,24,31,.16);transform:translateX(100%);transition:transform .25s cubic-bezier(.3,.7,.2,1);display:flex;flex-direction:column}
+#drawer.on .pn{transform:none}
+.pnh{padding:20px 22px 14px;border-bottom:1px solid var(--line)}
+.pnb{flex:1;overflow:auto;padding:18px 22px}
+.pnf{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.x{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.x:hover{background:var(--bg)}
+/* patients */
+table{width:100%;border-collapse:collapse}
+th{font:600 12px system-ui;color:var(--mute);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.cl{cursor:pointer}
+tr.cl:hover td{background:#FAFBFC}
+td.r,th.r{text-align:right}
+.ph{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{height:40px;padding:0 14px;font-weight:500;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--gr)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .e{position:relative;padding:0 0 16px}
+.tl .e::before{content:"";position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--soft)}
+.tl .e.app::before{box-shadow:0 0 0 2px var(--blue)}
+.tl .e.hot::before{box-shadow:0 0 0 2px var(--red)}
+.tl .e b{font-weight:600}
+.tl .e .w{font-size:12px;color:var(--soft)}
+/* odontogram */
+.odo{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.tth{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:10px}
+.tth:hover{background:var(--bg)}
+.tth.sel{background:var(--bluebg)}
+.tth svg{width:30px;height:40px}
+.tth .tn{font:600 11px system-ui;color:var(--mute)}
+.tth.up svg{transform:scaleY(-1)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+/* xray */
+.xr{position:relative;border-radius:14px;overflow:hidden;background:#0B1015}
+.xr img{display:block;width:100%}
+.fb{position:absolute;border:2px solid;border-radius:8px}
+.fb span{position:absolute;left:-2px;bottom:calc(100% + 4px);white-space:nowrap;font:600 11.5px system-ui;padding:3px 7px;border-radius:6px;color:#fff}
+.fb.r{border-color:#FF5470}.fb.r span{background:#E23B57}
+.fb.b{border-color:#6FB6FF}.fb.b span{background:#2E79C7}
+.fb.w{border-color:rgba(255,255,255,.8)}.fb.w span{background:rgba(255,255,255,.9);color:var(--ink)}
+/* pipeline */
+.kb{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;align-items:start}
+.kc{background:rgba(17,24,31,.035);border-radius:14px;padding:10px}
+.kch{display:flex;align-items:center;gap:8px;padding:4px 6px 10px}
+.kch b{flex:1}
+.kcard{display:block;width:100%;background:#fff;border-radius:12px;padding:12px 13px;margin-top:8px;box-shadow:0 0 0 .5px rgba(17,24,31,.08),0 1px 2px rgba(17,24,31,.04)}
+.kcard:hover{box-shadow:0 0 0 1px rgba(17,24,31,.18),0 4px 12px rgba(17,24,31,.08)}
+.kcard.me{box-shadow:0 0 0 2px var(--gr)}
+.kcard .p{font-weight:600}
+.kcard .q{font-size:12.5px;color:var(--mute);margin-top:2px}
+.kcard .m{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+/* charts */
+.chart svg{display:block;width:100%;height:auto}
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;transition:.25s;background:var(--gr);color:#fff;padding:11px 16px;border-radius:12px;font-weight:500;box-shadow:0 10px 30px rgba(17,24,31,.25);pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.live{position:fixed;right:18px;top:72px;z-index:55;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.lv{pointer-events:auto;width:320px;display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgba(17,24,31,.18),0 0 0 .5px rgba(17,24,31,.08);animation:lvin .35s cubic-bezier(.3,.7,.2,1)}
+@keyframes lvin{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:1240px){:root{--side:68px}.brand b,.brand span,.nv span,.sbh,.me div{display:none}.nv em{position:absolute;margin:0;transform:translate(16px,-10px);min-width:16px;height:16px;font-size:10px;padding:0 4px}.nv{position:relative;justify-content:center;padding:0}.brand{justify-content:center;padding:4px 0 18px}.me{justify-content:center;padding:6px 0}}
+@media (max-width:1180px){.ib{grid-template-columns:290px minmax(0,1fr)}.ibd{display:none}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid2,.cols{grid-template-columns:1fr}.top .pill.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <nav class="sb" id="sb"></nav>
+ <main>
+  <div class="top">
+   <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search patients, phone or claim number"></label>
+   <div class="sp"></div>
+   <span class="pill hide"><i class="dt"></i>Synced with the patient app</span>
+   <span class="pill" id="clock"></span>
+   <button class="btn" data-a="newappt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>New appointment</button>
+  </div>
+  <div class="view" id="view"></div>
+ </main>
+</div>
+<div id="drawer"><div class="sc" data-a="close"></div><div class="pn" id="pn"></div></div>
+<div class="live" id="live"></div>
+<div id="toast"></div>
+<script>
+/* Inside Dental clinic workspace.
+   Shares storage with the patient app (same origin): reads Marta's app state and writes back
+   check-ins, confirmations and replies, so both screens stay in step. */
+const SKEY='insideDental.v1',CKEY='insideDental.crm.v1',A='../app/assets/';
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+const t12=s=>{const[h,m]=s.split(':').map(Number);return `${(h+11)%12+1}:${String(m).padStart(2,'0')} ${h>=12?'PM':'AM'}`};
+const toMin=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};
+const fromMin=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const I={
+ today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></svg>',
+ inbox:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.5 3h5L16 13h4"/><path d="M5.5 5h13L21 13v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5z"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2"/></svg>',
+ plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>',
+ bill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',
+ rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>',
+ msg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>',
+ app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>',
+ web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9s1-6.3 3.5-9z"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+ box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+ alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ cog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>',
+ tooth:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7.5 3.5c-2.5 0-4 2-4 4.6 0 2.6 1.1 3.9 1.6 6.4.5 2.7.7 6 2.4 6 1.6 0 1.4-4.6 2.6-6.2.5-.7 1.3-.7 1.8 0 1.2 1.6 1 6.2 2.6 6.2 1.7 0 1.9-3.3 2.4-6 .5-2.5 1.6-3.8 1.6-6.4 0-2.6-1.5-4.6-4-4.6-1.9 0-2.6 1-4.5 1s-2.6-1-4.5-1z"/></svg>'
+};
+/* ---------- the clinic ---------- */
+const CLINIC={name:'Inside Dental',addr:'145 Front Street, Brooklyn, NY 11201'};
+const ROOMS=[{id:'h',room:'Room 1',who:'Sofia Reyes, RDH',role:'Hygiene',ini:'SR'},{id:'m',room:'Room 2',who:'Dr. Andrew Miller',role:'Prosthodontist',ini:'AM'},{id:'k',room:'Room 3',who:'Dr. Olivia Koval',role:'General dentist',ini:'OK'}];
+const PROC={
+ D0150:['Comprehensive exam',95],D0120:['Periodic exam',65],D0330:['Panoramic X-ray',145],D0140:['Limited exam, emergency',120],D1110:['Cleaning, adult',160],D2391:['Filling, 1 surface',220],D2392:['Filling, 2 surfaces',320],
+ D3330:['Root canal, molar',1050],D2950:['Core buildup',150],D2740:['Ceramic crown',1500],D6010:['Implant consult',150],D9310:['Consultation',120],D5410:['Denture adjustment',90]};
+const PLANS=['Harbor Dental PPO','Northline Dental PPO','Atlas Smiles PPO','Self-pay','Bayside Dental HMO'];
+const PAT=[
+ ['dkim','Daniel Kim',41,'(718) 555-0101',0,1,'Nov 3','Mar 3',0],['abello','Aisha Bello',29,'(347) 555-0102',4,1,'—','—',0],['trossi','Tom Rossi',57,'(718) 555-0103',1,0,'Dec 4','Dec 18',380],
+ ['pnair','Priya Nair',36,'(917) 555-0104',0,1,'Oct 22','Apr 22',0],['jlee','Jordan Lee',24,'(646) 555-0105',2,1,'Jun 9','Dec 4',0],['gokafor','Grace Okafor',45,'(718) 555-0106',0,1,'Nov 18','Dec 4',0],
+ ['sgold','Sam Goldberg',63,'(212) 555-0107',1,0,'Nov 16','Dec 7',0],['lmoreno','Lucia Moreno',33,'(347) 555-0108',2,1,'Sep 30','Dec 4',120],['ebrooks','Ethan Brooks',38,'(917) 555-0109',3,1,'—','Dec 4',0],
+ ['npetrova','Nina Petrova',52,'(718) 555-0110',0,1,'Aug 14','Dec 4',0],['ohaddad','Omar Haddad',47,'(646) 555-0111',1,0,'Nov 20','Dec 4',260],['hschultz','Hannah Schultz',60,'(212) 555-0112',3,0,'Jul 2','Dec 4',0],
+ ['crivera','Carlos Rivera',44,'(347) 555-0113',0,1,'Nov 25','Dec 4',0],['mchen','Mei Chen',31,'(917) 555-0114',4,1,'—','Dec 4',0],['lnovak','Leo Novak',27,'(718) 555-0115',2,1,'May 19','Jan 14',0],
+ ['zmartin','Zoe Martin',35,'(646) 555-0116',0,1,'Jun 4','Dec 4',0],['icohen','Isaac Cohen',68,'(212) 555-0117',1,0,'Nov 9','Dec 4',540],['radeyemi','Ruth Adeyemi',49,'(718) 555-0118',0,1,'Jun 1','Dec 4',0],
+ ['bwalsh','Ben Walsh',39,'(347) 555-0119',2,0,'Nov 27','Dec 4',0],['asilva','Ana Silva',42,'(917) 555-0120',3,1,'Apr 12','Oct 12',0],['kobrien','Kevin O\'Brien',71,'(718) 555-0121',1,0,'Oct 2','Dec 4',95],
+ ['ytanaka','Yuki Tanaka',30,'(646) 555-0122',0,1,'Jun 3','Dec 4',0],['fkhan','Fatima Khan',37,'(212) 555-0123',2,1,'Jun 8','Dec 4',0],['mjohnson','Marcus Johnson',46,'(718) 555-0124',0,0,'May 28','Dec 4',0]
+].map(r=>({id:r[0],name:r[1],ini:r[1].split(' ').map(w=>w[0]).join('').slice(0,2),age:r[2],phone:r[3],plan:PLANS[r[4]],app:!!r[5],last:r[6],next:r[7],bal:r[8]}));
+const MARTA={id:'marta',name:'Marta Ellis',ini:'ME',age:34,phone:'(917) 555-0128',plan:'Harbor Dental PPO',app:true,last:'Nov 20',bal:0};
+const pById=id=>id==='marta'?MARTA:PAT.find(p=>p.id===id);
+/* ---------- patient app state (shared) ---------- */
+let P={},lastSig='';
+function readP(){try{P=JSON.parse(localStorage.getItem(SKEY)||'null')||{}}catch(e){P={}}}
+function writeP(fn){readP();if(!P.day)P.day={id:'d4',d:'Fri',n:'Dec 4',rel:'In 2 days',t:['10:30','15:00']};if(!P.time)P.time='10:30';if(!P.phase)P.phase='before';if(!P.chat)P.chat=[];fn(P);try{localStorage.setItem(SKEY,JSON.stringify(P))}catch(e){}lastSig=sig();render()}
+readP();
+const mDay=()=>P.day||{id:'d4',d:'Fri',n:'Dec 4'};
+const mTime=()=>P.time||'10:30';
+const mPhase=()=>P.phase||'before';
+const mAfter=()=>mPhase()==='after';
+const visitTxt=()=>`${mDay().d}, ${mDay().n}, ${t12(mTime())}`;
+/* insurance estimate, same rules as the app: PPO 100/80/50, $50 deductible, $1,500 a year */
+const PRICE={c12:240,r20:1200,f36:220,imp:700,crown:800,clean:160};
+function insCalc(crownYear){const R={prev:1,basic:.8,major:.5},Y={},o={};
+ for(const [k,c,y0] of [['c12','prev',2026],['r20','major',2026],['f36','basic',2026],['imp','major',2027],['crown','major',2027],['clean','prev',2027]]){
+  const y=(k==='imp'||k==='crown')&&crownYear?crownYear:y0,p=PRICE[k],B=Y[y]||(Y[y]={used:0,ded:50});let d=0;if(c!=='prev'){d=Math.min(B.ded,p);B.ded-=d}
+  const ins=Math.round(Math.min((p-d)*R[c],1500-B.used));B.used+=ins;o[k]={p,ins,you:p-ins}}o.Y=Y;return o}
+/* ---------- clinic workspace state ---------- */
+let C={view:'today',sel:null,pid:'marta',ptab:'overview',date:null,f:'open',ch:'all',done:{},verified:{},seated:false,tooth:19,ai:true,claims:{},sent:{},extra:[]};
+try{Object.assign(C,JSON.parse(localStorage.getItem(CKEY)||'{}'))}catch(e){}
+const saveC=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch(e){}};
+/* ---------- days and appointments ---------- */
+const DAYS=[{id:'d3',d:'Thu',n:'Dec 3'},{id:'d4',d:'Fri',n:'Dec 4'},{id:'d7',d:'Mon',n:'Dec 7'},{id:'d8',d:'Tue',n:'Dec 8'},{id:'d9',d:'Wed',n:'Dec 9'},{id:'d10',d:'Thu',n:'Dec 10'}];
+/* Dr. Koval keeps the slots the app offers Marta free: 10:30 and 3:00 on Dec 4, 9:00 / 1:30 / 6:00 on Dec 7, and so on */
+const BASE={
+ d4:{h:[['8:00',60,'dkim','hyg','D1110'],['9:00',60,'radeyemi','hyg','D1110'],['10:00',60,'jlee','hyg','D1110'],['11:00',90,'ebrooks','np','D0150'],['13:30',60,'zmartin','hyg','D1110'],['14:30',60,'pnair','hyg','D1110'],['15:30',60,'ytanaka','hyg','D1110'],['16:30',60,'fkhan','hyg','D1110'],['17:30',60,'mjohnson','hyg','D1110']],
+     m:[['8:30',90,'hschultz','pros','D6010'],['10:30',120,'crivera','pros','D2740'],['13:30',90,'trossi','pros','D2740'],['15:30',60,'mchen','pros','D9310'],['17:00',60,'kobrien','pros','D5410']],
+     k:[['8:00',60,'gokafor','rest','D2392'],['9:10',70,'ohaddad','endo','D3330'],['11:20',50,'lmoreno','rest','D2391'],['13:30',80,'bwalsh','endo','D2950'],['16:00',40,'npetrova','rest','D2391'],['17:00',50,'icohen','rest','D0120']]},
+ d7:{h:[['8:00',60,'asilva','hyg','D1110'],['9:00',60,'lnovak','hyg','D1110'],['10:00',60,'radeyemi','hyg','D0120'],['11:00',60,'fkhan','hyg','D1110'],['13:30',60,'pnair','hyg','D1110'],['14:30',60,'dkim','hyg','D1110'],['16:00',60,'zmartin','hyg','D1110']],
+     m:[['8:30',90,'sgold','pros','D2740'],['10:30',90,'icohen','pros','D2740'],['13:30',120,'hschultz','pros','D6010'],['16:00',60,'kobrien','pros','D5410']],
+     k:[['8:00',50,'crivera','rest','D2391'],['10:00',80,'ohaddad','endo','D3330'],['11:30',50,'jlee','rest','D2392'],['14:30',60,'trossi','rest','D2392'],['16:00',50,'mchen','rest','D2391'],['17:00',50,'gokafor','rest','D0120']]},
+ d3:{h:[['8:00',60,'mjohnson','hyg','D1110'],['9:00',60,'ytanaka','hyg','D1110'],['10:30',60,'asilva','hyg','D1110'],['13:30',60,'lnovak','hyg','D1110'],['15:00',60,'jlee','hyg','D0120']],
+     m:[['9:00',90,'trossi','pros','D2740'],['13:00',120,'sgold','pros','D2740']],
+     k:[['8:00',60,'npetrova','rest','D2392'],['9:30',50,'zmartin','rest','D2391'],['11:00',80,'bwalsh','endo','D3330'],['14:00',50,'fkhan','rest','D2391'],['15:30',60,'radeyemi','rest','D2392']]}};
+function dayAppts(id){
+ let b=BASE[id];
+ if(!b){const k=['d3','d4','d7'][id.length%3];b=BASE[k]}
+ const out=[];
+ for(const col of ['h','m','k'])for(const [s,dur,pid,type,code] of b[col])out.push({id:id+col+s,col,start:toMin(s),dur,pid,type,code});
+ // keep the app's slots for Dr. Koval free on days that are not in BASE
+ if(!BASE[id]){const free=(DAY_SLOTS[id]||[]).map(toMin);for(let i=out.length-1;i>=0;i--){const a=out[i];if(a.col==='k'&&free.some(f=>f<a.start+a.dur&&a.start<f+50))out.splice(i,1)}}
+ if(mDay().id===id)out.push({id:'marta',col:'k',start:toMin(mTime()),dur:40,pid:'marta',type:'rest',code:'D2391',tooth:19});
+ for(const e of C.extra.filter(e=>e.day===id))out.push(e);
+ return out;
+}
+const DAY_SLOTS={d4:['10:30','15:00'],d7:['9:00','13:30','18:00'],d8:['16:30'],d10:['12:00','17:30']};
+const UNCONF=new Set(['zmartin','kobrien','fkhan']);
+/* where "now" is depends on the patient's moment in the app */
+function nowMin(){const p=mPhase(),t=toMin(mTime());if(C.date&&C.date!==mDay().id)return null;return p==='day'?t-70:p==='checkedin'?(C.seated?t+12:t-3):p==='after'?t+42:null}
+function apStatus(a){
+ if(a.pid==='marta'){const p=mPhase();if(p==='after')return 'dn';if(p==='checkedin')return C.seated?'chair':'arr';if(p==='before')return 'unc';return 'cf'}
+ const n=nowMin();if(a.id&&C.done[a.id])return 'dn';
+ if(n!=null&&a.start+a.dur<=n)return 'dn';if(n!=null&&a.start<=n)return 'chair';if(n!=null&&a.start-n<=15)return 'arr';
+ return UNCONF.has(a.pid)?'unc':'cf';
+}
+const ST={unc:'Unconfirmed',cf:'Confirmed',arr:'Arrived',chair:'In chair',dn:'Done',late:'Late'};
+/* ---------- inbox: requests from the app, texts, the website and the system ---------- */
+function inboxItems(){
+ const p=mPhase(),d=mDay(),L=[];
+ const chat=P.chat||[];
+ // Marta, from the app
+ if(p==='before')L.push({id:'m-unc',pid:'marta',ch:'app',kind:'Unconfirmed',tag:'a',time:'8:05 AM',title:'Filling not confirmed yet',text:`Reminder sent in the app for ${visitTxt()}. No answer so far.`,act:[['m-confirm','Mark confirmed (called)'],['m-nudge','Send a nudge']]});
+ if(d.id!=='d4'||mTime()!=='10:30')L.push({id:'m-res-'+d.id+mTime(),pid:'marta',ch:'app',kind:'Rescheduled',tag:'b',time:'Today',title:`Moved her filling to ${visitTxt()}`,text:`Picked a free slot of Dr. Koval in the app. The schedule is already updated; the old slot on Fri, Dec 4, 10:30 AM is open again.`,act:[['done','Got it']]});
+ if(P.late)L.push({id:'m-late-'+P.late+d.id,pid:'marta',ch:'app',kind:'Running late',tag:'r',time:t12(fromMin(toMin(mTime())-20)),title:`Running ${P.late} min late`,text:`Tapped "Running late" in the app. New arrival time ${t12(fromMin(toMin(mTime())+P.late))}.`,act:[['m-hold','Hold the chair'],['m-later','Offer a later time']]});
+ if(p==='checkedin')L.push({id:'m-in-'+d.id,pid:'marta',ch:'app',kind:'Checked in',tag:'g',time:t12(fromMin(toMin(mTime())-3)),title:'Checked in from the app',text:`Tapped "I'm here" at the front door. Room 3 with Dr. Koval.`,act:C.seated?[['done','Done']]:[['m-seat','Seat in Room 3']]});
+ chat.forEach((m,i)=>{if(!m.me)return;const nx=chat[i+1];if(nx&&nx.saved)return;const answered=chat.slice(i+1).some(x=>!x.me);L.push({id:'m-chat-'+i,pid:'marta',ch:'app',kind:answered?'Answered':'Message',tag:answered?'':'b',time:'Today',title:answered?'Answered: '+m.t:'New message for Dr. Koval',text:m.t,chat:true,auto:answered,act:[]})});
+ const asked=(P.asked||[]);if(asked.length)L.push({id:'m-faq-'+asked.length,pid:'marta',ch:'app',kind:'Saved answer',tag:'',time:'Today',title:`Asked "${asked[asked.length-1]}"`,text:'The app answered with Dr. Koval\'s saved answer. Nothing to do unless she writes back.',act:[['done','Done']]});
+ if(P.ins)L.push({id:'m-ins',pid:'marta',ch:'app',kind:'Insurance',tag:'b',time:'Today',title:'Insurance card added: Harbor Dental PPO',text:'Member ID HD 2093 4417, group 20417. Check eligibility before the visit, then file claims for Nov 12 and Nov 20 (she paid those herself).',act:C.verified.marta?[['done','Done']]:[['m-verify','Check eligibility']]});
+ if(P.b46)L.push({id:'m-b46',pid:'marta',ch:'app',kind:'Booked',tag:'g',time:'Today',title:`Booked impressions, tooth 30: ${P.b46.d}, ${P.b46.n}, ${t12(P.b46.t)}`,text:'Dr. Miller, 30 min. Order the 3D scan slot and tell the lab.',act:[['done','Got it']]});
+ if(P.bC)L.push({id:'m-bC',pid:'marta',ch:'app',kind:'Booked',tag:'g',time:'Today',title:`Booked a cleaning: ${P.bC.d}, ${P.bC.n}, ${t12(P.bC.t)}`,text:'Sofia Reyes, 50 min.',act:[['done','Got it']]});
+ // everyone else
+ L.push(
+  {id:'s-abello',pid:'abello',ch:'web',kind:'New patient',tag:'r',time:'7:48 AM',title:'Toothache, can I come today?',text:'Lower right, since last night, worse with cold. Booked through the website, no insurance yet.',act:[['s-emg','Book emergency 12:30 PM']]},
+  {id:'s-dkim',pid:'dkim',ch:'text',kind:'Reschedule',tag:'b',time:'7:31 AM',title:'Can I move Monday\'s cleaning after 5?',text:'Something came up at work. Any day next week after 5 works.',act:[['s-offer','Offer Tue, Dec 8, 5:30 PM']]},
+  {id:'s-pnair',pid:'pnair',ch:'system',kind:'Claim denied',tag:'r',time:'Yesterday',title:'Claim #48213 denied: missing pre-op X-ray',text:'Northline Dental PPO, D2740 crown on tooth 14, $1,500. Attach the periapical from Oct 22 and resubmit.',act:[['s-resubmit','Attach X-ray and resubmit']]},
+  {id:'s-lab',pid:'sgold',ch:'system',kind:'Lab',tag:'',time:'Yesterday',title:'Crown for tooth 8 delivered',text:'Brooklyn Dental Lab. Seat on Mon, Dec 7, 8:30 AM with Dr. Miller.',act:[['done','Got it']]},
+  {id:'s-trossi',pid:'trossi',ch:'review',kind:'Review',tag:'g',time:'Yesterday',title:'★★★★★ "Dr. Miller explained every step"',text:'"I could see my own tooth before the crown. Never had that at a dentist."',act:[['s-thank','Thank him']]},
+  {id:'s-mchen',pid:'mchen',ch:'text',kind:'Question',tag:'b',time:'Wed',title:'Do you take Bayside Dental HMO?',text:'New to Brooklyn, looking for a dentist close to DUMBO.',act:[['s-ins','Reply: in network']]}
+ );
+ return L.map(x=>({...x,isDone:!!C.done[x.id]||!!x.auto}));
+}
+const openCount=()=>inboxItems().filter(x=>!x.isDone).length;
+/* ---------- layout ---------- */
+function nav(){
+ const n=openCount(),it=(v,ic,l,b)=>`<button class="nv ${C.view===v?'on':''}" data-a="go" data-v="${v}">${I[ic]}<span>${l}</span>${b||''}</button>`;
+ return `<div class="brand"><i></i><div><b>Inside Dental</b><span>Front desk · DUMBO</span></div></div>`+
+ it('today','today','Today')+it('inbox','inbox','Inbox',n?`<em>${n}</em>`:'')+it('schedule','cal','Schedule')+it('patients','users','Patients')+
+ it('plans','plan','Treatment plans')+it('billing','bill','Insurance & billing')+it('reports','rep','Reports')+
+ `<div class="sbh">Today's team</div>`+ROOMS.map(r=>`<div class="nv" style="cursor:default"><span class="av s">${r.ini}</span><span>${r.who.replace(', RDH','')}</span></div>`).join('')+
+ `<div class="me"><span class="av">EC</span><div><b>Emma Clarke</b><span>Front desk coordinator</span></div></div>`;
+}
+function render(){
+ readP();
+ if(!C.date)C.date=mDay().id;
+ document.getElementById('sb').innerHTML=nav();
+ const v=document.getElementById('view');
+ const V={today,inbox,schedule,patients,patient,plans,billing,reports}[C.view]||today;
+ v.className='view'+(['inbox','schedule'].includes(C.view)?' np':'');
+ v.innerHTML=V();
+ const n=nowMin();document.getElementById('clock').innerHTML=`${I.clock.replace('<svg','<svg width="14" height="14"')}${DAYS.find(d=>d.id===mDay().id)?.d||'Fri'}, ${mDay().n}${n!=null?' · '+t12(fromMin(n)):''}`;
+ const thr=document.getElementById('thr');if(thr)thr.scrollTop=thr.scrollHeight;
+ const cal=document.getElementById('cal');if(cal&&!cal.dataset.s){const m=document.querySelector('.ap.me');cal.scrollTop=m?Math.max(0,parseInt(m.style.top)-160):0;cal.dataset.s=1}
+ saveC();
+}
+/* ---------- Today: the morning huddle ---------- */
+function today(){
+ const id=mDay().id,ap=dayAppts(id),prod=ap.reduce((s,a)=>s+(PROC[a.code]?.[1]||0),0),goal=9800;
+ const unc=ap.filter(a=>apStatus(a)==='unc'),items=inboxItems().filter(x=>!x.isDone);
+ const insNeed=ap.filter(a=>a.pid==='marta'?(P.ins&&!C.verified.marta):['abello','ebrooks','mchen'].includes(a.pid));
+ const unsched=18400;
+ let h=`<div class="hd"><div class="grow"><h1>Good morning, Emma</h1><div class="sub">${mDay().d}, ${mDay().n} · ${ap.length} appointments in 3 rooms · huddle at 7:45 AM</div></div><button class="btn sec" data-a="go" data-v="schedule">Open schedule</button></div>`;
+ h+=`<div class="kpis">
+  <div class="card kpi"><div class="l">Scheduled production</div><div class="v">${fmt(prod)}<small>of ${fmt(goal)}</small></div><div class="bar"><i style="width:${Math.min(100,prod/goal*100)}%"></i></div></div>
+  <div class="card kpi"><div class="l">Confirmed</div><div class="v">${ap.length-unc.length}<small>of ${ap.length}</small></div><div class="d">${unc.length} still unconfirmed</div></div>
+  <div class="card kpi"><div class="l">Open requests</div><div class="v">${items.length}</div><div class="d">${items.filter(x=>x.ch==='app').length} from the patient app</div></div>
+  <div class="card kpi"><div class="l">Insurance to check</div><div class="v">${insNeed.length}</div><div class="d">before patients arrive</div></div>
+  <div class="card kpi"><div class="l">Unscheduled treatment</div><div class="v">${fmt(unsched)}</div><div class="d">accepted, not booked · 11 patients</div></div></div>`;
+ // needs attention
+ const att=[];
+ unc.forEach(a=>{const p=pById(a.pid);att.push(`<button class="it" data-a="appt" data-v="${a.id}"><span class="ico a">${I.clock}</span><div class="grow"><div class="t">${p.name} · ${t12(fromMin(a.start))}</div><div class="s">Unconfirmed · ${PROC[a.code][0]} with ${ROOMS.find(r=>r.id===a.col).who}</div></div><span class="btn sm sec">${a.pid==='marta'?'Open':'Text reminder'}</span></button>`)});
+ items.slice(0,5).forEach(x=>{const p=pById(x.pid);att.push(`<button class="it" data-a="openmsg" data-v="${x.id}"><span class="ico ${x.tag==='r'?'r':x.ch==='app'?'b':''}">${I[chIcon(x.ch)]}</span><div class="grow"><div class="t">${p.name} · ${x.kind}</div><div class="s">${esc(x.title)}</div></div><span class="soft">${x.time}</span></button>`)});
+ h+=`<div class="grid2"><div class="card list"><div class="secH"><h2>Needs attention</h2><span class="tag">${att.length}</span></div>${att.join('')||'<div class="pad mute">All clear.</div>'}</div>`;
+ // case acceptance signals and flow
+ const ms=mPhase();
+ h+=`<div><div class="card list"><div class="secH"><h2>Signals from the app</h2></div>
+  <div class="it"><span class="ico b">${I.app}</span><div class="grow"><div class="t">Marta Ellis watched "What if I wait" to 2 years</div><div class="s">Then ${ms==='before'?'opened her visit but has not confirmed. A short call usually closes it.':'confirmed the filling. Good moment to present the crown financing.'}</div></div></div>
+  <div class="it"><span class="ico b">${I.app}</span><div class="grow"><div class="t">4 patients opened their plan this week</div><div class="s">Carlos Rivera viewed the crown price 3 times, no booking yet</div></div></div>
+  <div class="it"><span class="ico g">${I.check}</span><div class="grow"><div class="t">71% of today's patients confirmed in the app</div><div class="s">the rest by text reminder</div></div></div></div>
+  <div class="card pad" style="margin-top:16px"><h2>Huddle notes</h2><div class="mute" style="margin-top:8px;line-height:1.6">Room 3: Marta Ellis is anxious about pain, go slow and explain each step. Room 2: Carlos Rivera crown prep, lab pickup at 4 PM. Emergency slot at 12:30 PM is still open.</div></div></div></div>`;
+ return h;
+}
+const chIcon=ch=>({app:'app',text:'msg',web:'web',system:'alert',review:'star',call:'phone'}[ch]||'msg');
+const chName=ch=>({app:'Patient app',text:'Text',web:'Website booking',system:'System',review:'Review',call:'Call'}[ch]);
+/* ---------- Inbox ---------- */
+function inbox(){
+ const all=inboxItems();
+ let L=all.filter(x=>C.f==='open'?!x.isDone:x.isDone);
+ if(C.ch!=='all')L=L.filter(x=>x.ch===C.ch);
+ if(!C.sel||!all.find(x=>x.id===C.sel))C.sel=(L[0]||{}).id||null;
+ const sel=all.find(x=>x.id===C.sel);
+ const chips=[['all','All'],['app','App'],['text','Texts'],['web','Website'],['system','System']];
+ let h=`<div class="ib"><div class="ibl"><div class="ibf"><button class="chip ${C.f==='open'?'on':''}" data-a="f" data-v="open">Open · ${all.filter(x=>!x.isDone).length}</button><button class="chip ${C.f==='done'?'on':''}" data-a="f" data-v="done">Done</button></div><div class="ibf" style="padding-top:0">${chips.map(c=>`<button class="chip ${C.ch===c[0]?'on':''}" data-a="ch" data-v="${c[0]}">${c[1]}</button>`).join('')}</div><div class="ibs">`;
+ h+=L.map(x=>{const p=pById(x.pid);return `<button class="ii ${x.id===C.sel?'on':''} ${x.isDone?'done':''}" data-a="sel" data-v="${x.id}">${!x.isDone&&x.ch==='app'?'<i class="un"></i>':''}<span class="av">${p.ini}</span><div class="grow"><div class="row" style="gap:8px"><span class="n">${p.name}</span><span class="tm">${x.time}</span></div><div class="row" style="gap:6px;margin-top:3px"><span class="tag ${x.tag}">${x.kind}</span><span class="soft" style="font-size:12px">${chName(x.ch)}</span></div><div class="pv">${esc(x.title)}</div></div></button>`}).join('')||`<div class="empty pad" style="padding:40px 20px">Nothing here.</div>`;
+ h+=`</div></div>`;
+ if(!sel){h+=`<div class="ibt"><div class="empty">Pick a request on the left.</div></div><div class="ibd"></div></div>`;return h}
+ const p=pById(sel.pid);
+ h+=`<div class="ibt"><div class="ibh"><span class="av">${p.ini}</span><div class="grow"><h2>${p.name}</h2><div class="mute" style="font-size:12.5px">${chName(sel.ch)} · ${p.phone}</div></div>${sel.isDone?'<span class="tag g">Done</span>':`<button class="btn sm sec" data-a="done" data-v="${sel.id}">${I.check}Mark done</button>`}<button class="btn sm sec" data-a="pat" data-v="${p.id}">Open patient</button></div>`;
+ h+=`<div class="ibm" id="thr">`;
+ if(sel.pid==='marta')h+=thread(sel);
+ else h+=`<div class="msg${sel.ch==='system'?' sys':''}">${sel.ch==='review'?`<div style="color:#E0A43A">★★★★★</div>`:''}<b>${esc(sel.title)}</b><div style="margin-top:4px">${esc(sel.text)}</div></div>${(C.sent[sel.id]||[]).map(t=>`<div class="msg out">${esc(t)}</div><div class="mmeta out">Sent by text · Emma</div>`).join('')}`;
+ if(sel.act&&sel.act.length&&!sel.isDone)h+=`<div class="ctx"><div class="row" style="gap:8px"><span class="tag ${sel.tag}">${sel.kind}</span><span class="mute" style="font-size:12.5px">${esc(sel.title)}</span></div>${sel.pid==='marta'&&!sel.chat?`<div style="margin-top:8px">${esc(sel.text)}</div>`:''}<div class="acts">${sel.act.map((a,i)=>`<button class="btn sm ${i?'sec':''}" data-a="act" data-v="${a[0]}" data-i="${sel.id}">${a[1]}</button>`).join('')}</div></div>`;
+ h+=`</div>`;
+ const tpl=sel.pid==='marta'?['It will not hurt, we numb the area first.','No problem, we will hold your chair.','Your insurance is active, you pay $44 for the filling.']:['Thanks, booked you in.','Here are the next free times:','Yes, we are in network.'];
+ h+=`<div class="cmp"><div class="tpl">${tpl.map(t=>`<button data-a="tpl" data-v="${esc(t)}">${esc(t.length>34?t.slice(0,32)+'…':t)}</button>`).join('')}</div><div class="cmpr"><textarea id="rep" placeholder="Reply to ${p.name.split(' ')[0]}${sel.pid==='marta'?' in the app':' by text'}"></textarea>${sel.pid==='marta'?`<select id="as"><option value="Dr. Olivia Koval">as Dr. Koval</option><option value="Emma · front desk">as front desk</option></select>`:''}<button class="btn" data-a="send" data-v="${sel.id}">Send</button></div></div></div>`;
+ h+=`<div class="ibd">${sideCard(p)}</div></div>`;
+ return h;
+}
+function thread(sel){
+ const chat=P.chat||[];
+ let h=`<div class="msg sys">Conversation in the Inside Dental app · Dr. Olivia Koval</div>`;
+ h+=`<div class="msg">The root canal on tooth 30 is done. It may ache a little for 2 or 3 days. Write to me if it gets worse.</div><div class="mmeta">Dr. Koval · Fri, Nov 20</div><div class="msg out" style="align-self:flex-start;background:#fff;color:var(--ink);box-shadow:0 0 0 .5px rgba(17,24,31,.08)">All good, no pain at all.</div><div class="mmeta">Marta · Fri, Nov 20</div>`;
+ h+=chat.map(m=>m.me?`<div class="msg" style="background:var(--bluebg)">${m.t}</div><div class="mmeta">Marta · in the app</div>`:`<div class="msg out">${m.t}</div><div class="mmeta out">${m.by||'Dr. Koval'}${m.saved?' · saved answer':''}</div>`).join('');
+ if(!sel.chat&&sel.text)h+=`<div class="msg sys">${esc(sel.title)}</div>`;
+ return h;
+}
+function sideCard(p){
+ const m=p.id==='marta';
+ let h=`<div style="text-align:center"><span class="av l" style="margin:0 auto">${p.ini}</span><h2 style="margin-top:10px">${p.name}</h2><div class="mute" style="font-size:12.5px">${p.age} · ${p.phone}</div><div class="row" style="justify-content:center;gap:6px;margin-top:10px">${p.app?'<span class="tag b">'+I.app+'App user</span>':'<span class="tag">Texts only</span>'}${m?'<span class="tag r">Anxious, go slow</span>':''}</div></div>`;
+ h+=`<div class="card pad" style="margin-top:16px;padding:6px 16px">`;
+ if(m){const c=insCalc();h+=`<div class="kv"><span>Next visit</span><span>${mAfter()?'Impressions, Jan':visitTxt()}</span></div><div class="kv"><span>Treatment</span><span>Filling #19 · $220</span></div><div class="kv"><span>Insurance</span><span>${P.ins?(C.verified.marta?'<span class="dot g"></span> Verified':'<span class="dot a"></span> To check'):'Self-pay'}</span></div><div class="kv"><span>Patient pays</span><span>${P.ins?fmt(c.f36.you):'$220'}</span></div><div class="kv"><span>Plan</span><span>${fmt(mAfter()?1660:1440)} of $3,320</span></div>`}
+ else h+=`<div class="kv"><span>Next visit</span><span>${p.next}</span></div><div class="kv"><span>Last visit</span><span>${p.last}</span></div><div class="kv"><span>Insurance</span><span>${p.plan}</span></div><div class="kv"><span>Balance</span><span>${p.bal?fmt(p.bal):'—'}</span></div>`;
+ h+=`</div><button class="btn sec" style="width:100%;margin-top:12px" data-a="pat" data-v="${p.id}">Open patient</button>`;
+ return h;
+}
+/* ---------- Schedule ---------- */
+function schedule(){
+ const id=C.date,ap=dayAppts(id),S0=8*60,E0=19*60,PX=72/60,mid=mDay().id;
+ let h=`<div class="sch"><div class="schh"><h2 style="margin-right:8px">Schedule</h2><div class="days">${DAYS.map(d=>`<button class="${d.id===id?'on':''} ${d.id===mid?'mt':''}" data-a="day" data-v="${d.id}">${d.d} ${d.n.split(' ')[1]}</button>`).join('')}</div><div class="grow"></div><span class="mute" style="font-size:12.5px">${ap.length} appointments · ${fmt(ap.reduce((s,a)=>s+(PROC[a.code]?.[1]||0),0))}</span><button class="btn sm sec" data-a="go" data-v="inbox">${I.inbox}Requests</button></div>`;
+ h+=`<div class="cal" id="cal"><div class="calh"><div></div>${ROOMS.map(r=>`<div><span class="av s">${r.ini}</span><div><b>${r.who}</b><span>${r.room} · ${r.role}</span></div></div>`).join('')}</div><div class="calb"><div class="hrs">${Array.from({length:11},(_,i)=>`<div>${t12((8+i)+':00').replace(':00','')}</div>`).join('')}</div>`;
+ for(const r of ROOMS){
+  h+=`<div class="colm" style="height:${(E0-S0)*PX}px">${r.id==='k'&&id==='d4'?'':`<div class="lunch" style="top:${(12*60+30-S0)*PX}px;height:${60*PX}px">Lunch</div>`}`;
+  if(r.id==='k'){const mine=ap.filter(a=>a.col==='k');for(const s of (DAY_SLOTS[id]||[])){const st=toMin(s);if(!mine.some(a=>a.start<st+40&&st<a.start+a.dur))h+=`<div class="ap free" style="top:${(st-S0)*PX+2}px;height:${40*PX-4}px">Open in the app · ${t12(s)}</div>`}}
+  if(r.id==='k'&&id==='d4'&&!ap.some(a=>a.col==='k'&&a.start===12*60+30))h+=`<div class="ap free" style="top:${(12*60+30-S0)*PX+2}px;height:${50*PX-4}px">Emergency slot · 12:30 PM</div>`;
+  for(const a of ap.filter(a=>a.col===r.id)){
+   const p=pById(a.pid),st=apStatus(a),late=a.pid==='marta'&&P.late&&['day'].includes(mPhase());
+   h+=`<button class="ap ${a.type} ${st==='dn'?'done':''} ${a.pid==='marta'?'me':''}" data-a="appt" data-v="${a.id}" style="top:${(a.start-S0)*PX+2}px;height:${a.dur*PX-4}px"><div class="an"><span>${p.name}</span>${late?`<i class="st late">+${P.late} min</i>`:''}<i class="st ${st}">${ST[st]}</i></div><div class="ar">${t12(fromMin(a.start))} · ${PROC[a.code][0]}${a.tooth?' #'+a.tooth:''}</div>${a.dur>=60?`<div class="ar" style="margin-top:3px">${p.app?'App':'Text'} · ${p.plan}</div>`:''}</button>`;
+  }
+  h+=`</div>`;
+ }
+ const n=nowMin();if(n!=null&&n>=S0&&n<=E0)h+=`<div class="nowl" style="top:${(n-S0)*PX}px" data-t="${t12(fromMin(n)).replace(' ',' ')}"></div>`;
+ h+=`</div></div></div>`;
+ return h;
+}
+function apptPanel(aid){
+ const a=[...dayAppts(C.date)].find(x=>x.id===aid)||dayAppts(mDay().id).find(x=>x.id===aid);if(!a)return '';
+ const p=pById(a.pid),st=apStatus(a),r=ROOMS.find(x=>x.id===a.col),m=a.pid==='marta';
+ let h=`<button class="x" data-a="close">${I.x}</button><div class="pnh"><div class="row"><span class="av">${p.ini}</span><div><h2>${p.name}</h2><div class="mute" style="font-size:12.5px">${p.phone} · ${p.app?'uses the app':'texts only'}</div></div></div><div class="row" style="gap:6px;margin-top:12px"><i class="st ${st}">${ST[st]}</i>${m&&P.late&&mPhase()==='day'?`<i class="st late">+${P.late} min late</i>`:''}</div></div><div class="pnb">`;
+ h+=`<div class="kv"><span>When</span><span>${(DAYS.find(d=>d.id===(m?mDay().id:C.date))||{}).d}, ${(m?mDay():DAYS.find(d=>d.id===C.date)).n} · ${t12(fromMin(a.start))}, ${a.dur} min</span></div><div class="kv"><span>Where</span><span>${r.room} · ${r.who}</span></div><div class="kv"><span>Procedure</span><span>${a.code} · ${PROC[a.code][0]}${a.tooth?', #'+a.tooth:''}</span></div><div class="kv"><span>Fee</span><span>${fmt(PROC[a.code][1])}</span></div><div class="kv"><span>Insurance</span><span>${m?(P.ins?'Harbor Dental PPO':'Self-pay'):p.plan}</span></div>`;
+ if(m){const c=insCalc();h+=`<div class="kv"><span>Patient pays</span><span>${P.ins?fmt(c.f36.you)+' (insurance '+fmt(c.f36.ins)+')':'$220'}</span></div><div class="card pad" style="margin-top:16px;background:var(--bg);box-shadow:none"><h3>Before she sits down</h3><div class="mute" style="margin-top:6px;line-height:1.55">Anxious about pain: numb first and explain each step. She watched "What if I wait" in the app, so she knows why the filling matters. ${P.ins&&!C.verified.marta?'Insurance added in the app, not checked yet.':''}</div></div>`}
+ h+=`</div><div class="pnf">`;
+ if(m){const ph=mPhase();
+  if(ph==='before')h+=`<button class="btn" data-a="m-confirm">Mark confirmed</button><button class="btn sec" data-a="m-nudge">Send a nudge</button>`;
+  else if(ph==='confirmed'||ph==='day')h+=`<button class="btn" data-a="m-arrive">Mark arrived</button>`;
+  else if(ph==='checkedin'&&!C.seated)h+=`<button class="btn" data-a="m-seat">Seat in Room 3</button>`;
+  else if(ph==='checkedin')h+=`<button class="btn ok" data-a="m-complete">${I.check}Complete and check out</button>`;
+  else h+=`<span class="tag g">${I.check}Visit complete</span><button class="btn sec" data-a="pat" data-v="marta">Open chart</button>`;
+  h+=`<button class="btn sec" data-a="pat" data-v="marta">Open patient</button>`;
+ }else{
+  if(st==='unc')h+=`<button class="btn" data-a="a-conf" data-v="${a.id}">Mark confirmed</button><button class="btn sec" data-a="toast" data-v="Reminder sent to ${p.name}">Text reminder</button>`;
+  else if(st!=='dn')h+=`<button class="btn" data-a="a-done" data-v="${a.id}">Complete and check out</button>`;
+  h+=`<button class="btn sec" data-a="pat" data-v="${p.id}">Open patient</button>`;
+ }
+ return h+`</div>`;
+}
+/* ---------- Patients ---------- */
+function patients(){
+ const q=(document.getElementById('q')||{}).value||'';
+ const rows=[MARTA,...PAT].filter(p=>!q||(p.name+p.phone).toLowerCase().includes(q.toLowerCase()));
+ let h=`<div class="hd"><div class="grow"><h1>Patients</h1><div class="sub">${PAT.length+1} active · ${[MARTA,...PAT].filter(p=>p.app).length} use the app</div></div><button class="btn sec" data-a="toast" data-v="Recall list sent to 23 patients">Send recall texts</button></div>`;
+ h+=`<div class="card"><table><thead><tr><th>Patient</th><th>Phone</th><th>Insurance</th><th>Last visit</th><th>Next visit</th><th class="r">Balance</th><th>Channel</th></tr></thead><tbody>`;
+ h+=rows.map(p=>`<tr class="cl" data-a="pat" data-v="${p.id}"><td><div class="row"><span class="av s">${p.ini}</span><b>${p.name}</b>${p.id==='marta'?'<span class="tag r">Filling #19</span>':''}</div></td><td class="mute num">${p.phone}</td><td>${p.id==='marta'?(P.ins?'Harbor Dental PPO':'Self-pay'):p.plan}</td><td class="mute">${p.last}</td><td>${p.id==='marta'?(mAfter()?'Jan, impressions':mDay().n):p.next}</td><td class="r num">${p.bal?fmt(p.bal):'—'}</td><td>${p.app?'<span class="tag b">App</span>':'<span class="tag">Text</span>'}</td></tr>`).join('');
+ return h+`</tbody></table></div>`;
+}
+/* ---------- Patient record ---------- */
+function patient(){
+ const p=pById(C.pid)||MARTA,m=p.id==='marta';
+ let h=`<button class="btn sm sec" data-a="go" data-v="patients" style="margin-bottom:16px">‹ Patients</button><div class="ph"><span class="av l">${p.ini}</span><div class="grow"><h1>${p.name}</h1><div class="sub">${p.age} · ${p.phone} · ${m?(P.ins?'Harbor Dental PPO':'Self-pay'):p.plan} · patient since ${m?'Nov 12, 2026':'2024'}</div><div class="row" style="gap:6px;margin-top:8px">${p.app?'<span class="tag b">'+I.app+'Uses the app</span>':'<span class="tag">Texts only</span>'}${m?'<span class="tag r">Anxious about pain</span><span class="tag">Prefers texts</span>':''}</div></div><button class="btn sec" data-a="toast" data-v="Calling ${p.phone}">${I.phone}Call</button><button class="btn" data-a="pmsg" data-v="${p.id}">${I.msg}Message</button></div>`;
+ if(!m){
+  h+=`<div class="cols"><div class="card pad"><h2>Overview</h2><div style="margin-top:10px"><div class="kv"><span>Next visit</span><span>${p.next}</span></div><div class="kv"><span>Last visit</span><span>${p.last}</span></div><div class="kv"><span>Insurance</span><span>${p.plan}</span></div><div class="kv"><span>Balance</span><span>${p.bal?fmt(p.bal):'—'}</span></div></div></div><div class="card pad"><h2>Notes</h2><div class="mute" style="margin-top:8px">No alerts. Full chart and X-rays open the same way as for Marta Ellis.</div><button class="btn sec" style="margin-top:14px" data-a="pat" data-v="marta">See a full record: Marta Ellis</button></div></div>`;
+  return h;
+ }
+ const tabs=[['overview','Overview'],['chart','Chart'],['xray','X-rays'],['plan','Treatment plan'],['ins','Insurance & billing'],['msgs','Messages']];
+ h+=`<div class="tabs">${tabs.map(t=>`<button class="${C.ptab===t[0]?'on':''}" data-a="ptab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+ h+=({overview:pOverview,chart:pChart,xray:pXray,plan:pPlan,ins:pIns,msgs:pMsgs}[C.ptab]||pOverview)();
+ return h;
+}
+function appEvents(){
+ const E=[],ph=mPhase();
+ E.push(['app','Nov 12','Signed in from the SMS link','Saw the plan Dr. Koval made after the check-up']);
+ E.push(['hot','Nov 12','Watched "What if I wait" to 2 years','Tooth 19 decay reaching the nerve, $2,700 instead of $220']);
+ E.push(['','Nov 20','Root canal on tooth 30','Dr. Koval · paid $1,200 by card']);
+ if(ph!=='before')E.push(['app','Dec 2','Confirmed the filling in the app','']);
+ if(mDay().id!=='d4'||mTime()!=='10:30')E.push(['app','Today','Moved the filling',`to ${visitTxt()}`]);
+ (P.asked||[]).forEach(q=>E.push(['app','Today',`Asked "${q}"`,'Got Dr. Koval\'s saved answer']));
+ if(P.ins)E.push(['app','Today','Added insurance card','Harbor Dental PPO']);
+ if(P.late)E.push(['hot','Today',`Running ${P.late} min late`,'']);
+ if(ph==='checkedin'||ph==='after')E.push(['app','Today','Checked in with "I\'m here"','Room 3']);
+ if(ph==='after')E.push(['','Today','Filling on tooth 19 done',`Dr. Koval · paid ${P.ins?fmt(insCalc().f36.you):'$220'}`]);
+ if(P.b46)E.push(['app','Today','Booked impressions for the crown',`${P.b46.d}, ${P.b46.n}`]);
+ return E.reverse();
+}
+function pOverview(){
+ const ph=mPhase(),c=insCalc();
+ let h=`<div class="cols"><div><div class="card pad"><div class="row"><h2 class="grow">Next visit</h2><i class="st ${apStatus({pid:'marta'})}">${ST[apStatus({pid:'marta'})]}</i></div><div style="font:650 22px system-ui;margin-top:10px">${ph==='after'?'Impressions, tooth 30':'Filling, tooth 19'}</div><div class="mute" style="margin-top:4px">${ph==='after'?(P.b46?`${P.b46.d}, ${P.b46.n}, ${t12(P.b46.t)} · Dr. Miller`:'January · not booked yet'):visitTxt()+' · Room 3 · Dr. Koval · 40 min'}</div><div class="acts"><button class="btn sm" data-a="appt" data-v="marta">Open appointment</button><button class="btn sm sec" data-a="ptab" data-v="chart">Chart</button></div></div>`;
+ h+=`<div class="card pad" style="margin-top:16px"><h2>Activity</h2><div class="tl" style="margin-top:14px">${appEvents().map(e=>`<div class="e ${e[0]}"><b>${e[2]}</b>${e[3]?` <span class="mute">· ${e[3]}</span>`:''}<div class="w">${e[1]}${e[0]==='app'?' · in the app':''}</div></div>`).join('')}</div></div></div>`;
+ h+=`<div><div class="card pad"><h2>Plan</h2><div class="row" style="align-items:baseline;gap:8px;margin-top:10px"><span style="font:650 24px system-ui" class="num">${fmt(ph==='after'?1660:1440)}</span><span class="mute">paid of $3,320</span></div><div class="bar"><i style="width:${(ph==='after'?1660:1440)/3320*100}%"></i></div><div class="mute" style="margin-top:10px;font-size:13px">Accepted in the app on Nov 12. ${P.ins?'Patient share after insurance '+fmt(Object.keys(PRICE).reduce((s,k)=>s+c[k].you,0))+'.':'Self-pay so far.'}</div><button class="btn sm sec" style="margin-top:12px" data-a="ptab" data-v="plan">Open plan</button></div>`;
+ h+=`<div class="card pad" style="margin-top:16px"><h2>Medical alerts</h2><div class="mute" style="margin-top:8px">None reported. Medical history updated in the app on Nov 12.</div></div>`;
+ h+=`<div class="card pad" style="margin-top:16px"><h2>Care team</h2><div class="kv" style="margin-top:6px"><span>Dentist</span><span>Dr. Olivia Koval</span></div><div class="kv"><span>Crown</span><span>Dr. Andrew Miller</span></div><div class="kv"><span>Hygiene</span><span>Sofia Reyes</span></div></div></div></div>`;
+ return h;
+}
+/* odontogram in Universal numbering */
+function toothSvg(state){
+ const f={decay:'#FDE3E7',filled:'#E3F1E9',rct:'#E6EEF7',fill:'#EEF1F4',none:'#fff'}[state]||'#fff',s={decay:'#D93A52',filled:'#1F9D55',rct:'#2F6FB3',fill:'#8A949F',none:'#B9C1C9'}[state]||'#B9C1C9';
+ return `<svg viewBox="0 0 30 40"><path d="M6 4c-3 0-4.5 2.5-4.5 6 0 3.4 1.6 5 2.2 8.2.8 4.4 1 12.3 3.8 12.3 2.2 0 2-7.2 4-9 1.3-1.2 2.7-1.2 4 0 2 1.8 1.8 9 4 9 2.8 0 3-7.9 3.8-12.3.6-3.2 2.2-4.8 2.2-8.2 0-3.5-1.5-6-4.5-6-2.6 0-3.6 1.4-6 1.4S8.6 4 6 4z" fill="${f}" stroke="${s}" stroke-width="1.4"/>${state==='decay'?'<circle cx="15" cy="9" r="3.2" fill="#D93A52"/>':''}${state==='filled'?'<rect x="11" y="6" width="8" height="5" rx="2" fill="#1F9D55"/>':''}${state==='fill'?'<rect x="11" y="6" width="8" height="5" rx="2" fill="#8A949F"/>':''}${state==='rct'?'<path d="M11 14l-3 14M19 14l3 14" stroke="#2F6FB3" stroke-width="2" stroke-linecap="round"/><rect x="7" y="3.5" width="16" height="7" rx="3" fill="#B9C9DB"/>':''}</svg>`;
+}
+const TINFO={
+ 19:()=>mAfter()?['filled','Tooth 19 · lower left first molar','Composite filling done today, D2391, 1 surface. Cold may feel sharp for a few days.']:['decay','Tooth 19 · lower left first molar','Early decay in the enamel, found on the panoramic X-ray on Nov 12. Planned: D2391, 1 surface, 40 min.'],
+ 30:()=>['rct','Tooth 30 · lower right first molar','Root canal D3330 and core buildup D2950 on Nov 20. Temporary crown. Ceramic crown D2740 with Dr. Miller in January.'],
+ 3:()=>['fill','Tooth 3 · upper right first molar','Old amalgam filling, margins intact. Nothing to do.']};
+function pChart(){
+ const st=n=>TINFO[n]?TINFO[n]()[0]:'none';
+ const up=Array.from({length:16},(_,i)=>i+1),lo=Array.from({length:16},(_,i)=>32-i);
+ const cell=(n,u)=>`<button class="tth ${u?'up':''} ${C.tooth===n?'sel':''}" data-a="tooth" data-v="${n}">${u?`<span class="tn">${n}</span>`:''}${toothSvg(st(n))}${u?'':`<span class="tn">${n}</span>`}</button>`;
+ const info=TINFO[C.tooth]?TINFO[C.tooth]():['none',`Tooth ${C.tooth}`,'Healthy. No findings on the Nov 12 X-ray.'];
+ let h=`<div class="cols"><div class="card pad"><div class="row"><h2 class="grow">Tooth chart</h2><span class="mute" style="font-size:12.5px">Universal numbering · patient's right on the left</span></div><div style="margin-top:16px"><div class="odo">${up.map(n=>cell(n,1)).join('')}</div><div style="height:14px"></div><div class="odo">${lo.map(n=>cell(n,0)).join('')}</div></div><div class="legend" style="margin-top:18px"><span><i style="background:#FDE3E7;box-shadow:inset 0 0 0 1.4px #D93A52"></i>Planned</span><span><i style="background:#E3F1E9;box-shadow:inset 0 0 0 1.4px #1F9D55"></i>Done here</span><span><i style="background:#E6EEF7;box-shadow:inset 0 0 0 1.4px #2F6FB3"></i>Root canal</span><span><i style="background:#EEF1F4;box-shadow:inset 0 0 0 1.4px #8A949F"></i>Existing</span></div></div>`;
+ h+=`<div class="card pad"><h2>${info[1]}</h2><div class="mute" style="margin-top:8px;line-height:1.55">${info[2]}</div>${C.tooth===19||C.tooth===30?`<div style="margin-top:14px;border-radius:14px;background:linear-gradient(180deg,#EEF3F7,#DCE4EA);height:230px;display:grid;place-items:center"><img src="${A}${C.tooth===19?(mAfter()?'tooth36-filled.webp':'tooth.webp'):'tooth46.webp'}" alt="" style="height:210px"></div><div class="soft" style="font-size:12px;margin-top:8px">The same glass tooth the patient sees in the app.</div>`:''}</div></div>`;
+ return h;
+}
+function pXray(){
+ const W=1396,H=688,box=(x,y,w,hh,c,l)=>`<div class="fb ${c}" style="left:${x/W*100}%;top:${y/H*100}%;width:${w/W*100}%;height:${hh/H*100}%"><span>${l}</span></div>`;
+ let h=`<div class="cols"><div class="card pad"><div class="row"><h2 class="grow">Panoramic X-ray · Nov 12</h2><button class="btn sm sec" data-a="ai">${C.ai?'Hide':'Show'} AI findings</button></div><div class="xr" style="margin-top:14px"><img src="${A}xray.webp" alt="Panoramic X-ray">${C.ai?box(905,360,95,120,mAfter()?'w':'r',mAfter()?'#19 filled':'Caries #19 · 91%')+box(395,360,100,190,'b','Root canal #30')+box(385,290,85,100,'w','Restoration #3'):''}<span style="position:absolute;left:12px;top:10px;color:rgba(255,255,255,.55);font:700 12px system-ui">R</span><span style="position:absolute;right:12px;top:10px;color:rgba(255,255,255,.55);font:700 12px system-ui">L</span></div><div class="soft" style="font-size:12px;margin-top:10px">AI marks are a second opinion for the dentist. Dr. Koval confirmed each finding.</div></div>`;
+ h+=`<div class="card list"><div class="secH"><h2>Findings</h2></div><div class="it"><span class="dot ${mAfter()?'g':'r'}"></span><div class="grow"><div class="t">#19 ${mAfter()?'filled today':'early decay'}</div><div class="s">Enamel only · ${mAfter()?'D2391 done':'filling planned'}</div></div></div><div class="it"><span class="dot b"></span><div class="grow"><div class="t">#30 root canal treated</div><div class="s">Nov 20 · crown in January</div></div></div><div class="it"><span class="dot"></span><div class="grow"><div class="t">#3 old filling</div><div class="s">Margins intact</div></div></div><div class="it"><span class="dot g"></span><div class="grow"><div class="t">Bone level normal</div><div class="s">No periapical lesions</div></div></div><div class="pad" style="padding-top:6px"><span class="tag b">${I.app}Shared with the patient in the app</span></div></div></div>`;
+ return h;
+}
+function pPlan(){
+ const c=insCalc(),ins=!!P.ins,A_=mAfter();
+ const rows=[['Nov 12','D0150','Comprehensive exam','',95,'c12',1],['Nov 12','D0330','Panoramic X-ray','',145,'c12',1],['Nov 20','D3330','Root canal, molar','30',1050,'r20',1],['Nov 20','D2950','Core buildup','30',150,'r20',1],
+  [A_?'Today':mDay().n,'D2391','Filling, 1 surface','19',220,'f36',A_?1:2],['January','D2740','Crown prep and 3D scan','30',700,'imp',P.b46?2:0],['January','D2740','Ceramic crown fitted','30',800,'crown',0],['February','D1110','Cleaning, adult','',160,'clean',P.bC?2:0]];
+ const share=(k,fee)=>{if(!ins)return fee;const g=c[k],part=fee/g.p;return Math.round(g.you*part)};
+ const stx=s=>s===1?'<span class="tag g">Done</span>':s===2?'<span class="tag b">Scheduled</span>':'<span class="tag a">Not booked</span>';
+ let h=`<div class="card"><div class="secH"><h2>Treatment plan</h2><span class="tag g">${I.check}Accepted in the app · Nov 12</span><button class="btn sm sec" data-a="toast" data-v="Plan PDF sent to Marta in the app">Send PDF</button></div><table><thead><tr><th>When</th><th>Code</th><th>Procedure</th><th>Tooth</th><th class="r">Fee</th><th class="r">${ins?'Insurance':'—'}</th><th class="r">Patient</th><th>Status</th></tr></thead><tbody>`;
+ let tf=0,tp=0;
+ h+=rows.map(r=>{const pt=share(r[5],r[4]);tf+=r[4];tp+=pt;return `<tr><td class="mute">${r[0]}</td><td class="num">${r[1]}</td><td>${r[2]}</td><td>${r[3]?'#'+r[3]:''}</td><td class="r num">${fmt(r[4])}</td><td class="r num mute">${ins?fmt(r[4]-pt):''}</td><td class="r num"><b>${fmt(pt)}</b></td><td>${stx(r[6])}</td></tr>`}).join('');
+ h+=`<tr><td colspan="4"><b>Total</b></td><td class="r num"><b>${fmt(tf)}</b></td><td class="r num mute">${ins?fmt(tf-tp):''}</td><td class="r num"><b>${fmt(tp)}</b></td><td></td></tr></tbody></table></div>`;
+ if(ins)h+=`<div class="card pad" style="margin-top:16px"><div class="row"><span class="ico g">$</span><div class="grow"><b>Crown in January saves her ${fmt((insCalc(2026).imp.you+insCalc(2026).crown.you)-(c.imp.you+c.crown.you))}</b><div class="mute" style="font-size:13px">2026 benefits are nearly used. The app already explains this to her.</div></div></div></div>`;
+ return h;
+}
+function pIns(){
+ const c=insCalc(),ins=!!P.ins;
+ if(!ins)return `<div class="cols"><div class="card pad"><h2>No insurance on file</h2><div class="mute" style="margin-top:8px;line-height:1.55">Marta pays herself so far: $1,440 for Nov 12 and Nov 20. She can scan her card in the app; it will show up here and in the inbox for an eligibility check.</div></div>${ledger(c,false)}</div>`;
+ const v=C.verified.marta;
+ let h=`<div class="cols"><div><div class="card pad"><div class="row"><h2 class="grow">Harbor Dental PPO</h2>${v?'<span class="tag g">'+I.check+'Eligibility verified</span>':'<button class="btn sm" data-a="m-verify">Check eligibility</button>'}</div><div class="kv" style="margin-top:8px"><span>Member</span><span>Marta Ellis · HD 2093 4417</span></div><div class="kv"><span>Group</span><span>20417</span></div><div class="kv"><span>Coverage</span><span>Preventive 100% · basic 80% · major 50%</span></div><div class="kv"><span>Deductible</span><span>$50 · ${v?'met on Nov 20 claim':'—'}</span></div><div class="kv"><span>2026 maximum</span><span>${v?fmt(c.Y[2026].used)+' of $1,500 used':'check eligibility'}</span></div><div class="kv"><span>Source</span><span>Card scanned in the app</span></div></div>`;
+ const cl=[['#51807','Nov 12','D0150, D0330',240,c.c12.ins],['#51842','Nov 20','D3330, D2950',1200,c.r20.ins]];if(mAfter())cl.push(['#51903','Today','D2391 #19',220,c.f36.ins]);
+ h+=`<div class="card" style="margin-top:16px"><div class="secH"><h2>Claims</h2></div><table><thead><tr><th>Claim</th><th>Date</th><th>Codes</th><th class="r">Billed</th><th class="r">Expected</th><th>Status</th></tr></thead><tbody>${cl.map(r=>{const s=C.claims[r[0]]||(v?'sub':'new');return `<tr><td class="num">${r[0]}</td><td class="mute">${r[1]}</td><td>${r[2]}</td><td class="r num">${fmt(r[3])}</td><td class="r num">${fmt(r[4])}</td><td>${s==='sub'?'<span class="tag b">Submitted</span>':s==='paid'?'<span class="tag g">Paid</span>':`<button class="btn sm" data-a="claim" data-v="${r[0]}">Submit</button>`}</td></tr>`}).join('')}</tbody></table></div></div>`;
+ h+=ledger(c,true)+`</div>`;
+ return h;
+}
+function ledger(c,ins){
+ const L=[['Nov 12','Exam and panoramic X-ray',240,0],['Nov 12','Card payment',0,-240],['Nov 20','Root canal and buildup, #30',1200,0],['Nov 20','Card payment',0,-1200]];
+ if(mAfter())L.push(['Today','Filling #19',220,0],['Today','Card payment',0,-(ins?c.f36.you:220)]);
+ if(ins){L.push(['Pending','Insurance, claims #51807 and #51842',0,-(c.c12.ins+c.r20.ins)]);if(mAfter())L.push(['Pending','Insurance, claim #51903',0,-c.f36.ins])}
+ let bal=0;
+ const rows=L.map(r=>{bal+=r[2]+r[3];return `<div class="kv"><span>${r[0]} · ${r[1]}</span><span class="num">${r[2]?fmt(r[2]):'−'+fmt(-r[3])}</span></div>`}).join('');
+ const credit=-bal;
+ return `<div class="card pad"><h2>Ledger</h2><div style="margin-top:8px">${rows}</div><div class="row" style="margin-top:12px"><b class="grow">${credit>0?'Refund due to patient':'Balance'}</b><b class="num" style="color:${credit>0?'var(--green)':'inherit'}">${fmt(Math.abs(bal))}</b></div>${credit>0?'<div class="mute" style="font-size:12.5px;margin-top:4px">After insurance pays. She sees "Refund on the way" in the app.</div>':''}</div>`;
+}
+function pMsgs(){
+ let h=`<div class="card" style="display:flex;flex-direction:column;height:calc(100vh - 290px);min-height:420px"><div class="ibm" id="thr">${thread({chat:true})}</div><div class="cmp"><div class="cmpr"><textarea id="rep" placeholder="Reply to Marta in the app"></textarea><select id="as"><option value="Dr. Olivia Koval">as Dr. Koval</option><option value="Emma · front desk">as front desk</option></select><button class="btn" data-a="send" data-v="pmsg">Send</button></div></div></div>`;
+ return h;
+}
+/* ---------- Treatment plans: case acceptance pipeline ---------- */
+function plans(){
+ const ph=mPhase(),c=insCalc();
+ const M={pid:'marta',plan:'Filling #19, crown #30, cleaning',total:3320,you:P.ins?Object.keys(PRICE).reduce((s,k)=>s+c[k].you,0):3320,sig:['Accepted in the app','"What if I wait" × 1']};
+ const stage=ph==='after'?(P.b46?'sched':'acc'):'sched';
+ const K=[
+  ['pres','Presented',[{pid:'crivera',plan:'Crown #19',total:1500,you:750,sig:['Viewed price 3×'],d:'6 days'},{pid:'hschultz',plan:'Implant #14 with crown',total:4200,you:2100,sig:['Financing asked'],d:'2 days'},{pid:'icohen',plan:'Two fillings, #4 #5',total:540,you:108,sig:['Texts only'],d:'12 days'}]],
+  ['view','Opened in the app',[{pid:'lnovak',plan:'Night guard',total:450,you:450,sig:['Opened 2×'],d:'1 day'},{pid:'asilva',plan:'Filling #30',total:220,you:44,sig:['"What if I wait" × 2'],d:'3 days'}]],
+  ['acc','Accepted, not booked',[{pid:'ohaddad',plan:'Crown #3',total:1500,you:750,sig:['Accepted in the app'],d:'4 days'},{pid:'bwalsh',plan:'Crown #14',total:1500,you:1500,sig:['Self-pay, financing'],d:'9 days'}]],
+  ['sched','Scheduled',[{pid:'gokafor',plan:'Fillings #14 #15',total:640,you:128,sig:['Today'],d:''},{pid:'trossi',plan:'Crown #8',total:1500,you:750,sig:['Today'],d:''}]],
+  ['done','Completed this month',[{pid:'npetrova',plan:'Filling #20',total:220,you:44,sig:['Paid'],d:''},{pid:'dkim',plan:'Cleaning',total:160,you:0,sig:['Paid'],d:''}]]];
+ K.find(k=>k[0]===stage)[2].unshift({...M,me:1,d:''});
+ const tot=k=>k[2].reduce((s,x)=>s+x.total,0);
+ let h=`<div class="hd"><div class="grow"><h1>Treatment plans</h1><div class="sub">From diagnosis to the chair. Patients who open their plan in the app accept more often.</div></div></div>`;
+ h+=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px"><div class="card kpi"><div class="l">Case acceptance, 30 days</div><div class="v">64%</div><div class="d">app users 78% · texts only 41%</div></div><div class="card kpi"><div class="l">Presented, open</div><div class="v">${fmt(tot(K[0])+tot(K[1]))}</div><div class="d">${K[0][2].length+K[1][2].length} plans</div></div><div class="card kpi"><div class="l">Accepted, not booked</div><div class="v">${fmt(tot(K[2]))}</div><div class="d">call these first</div></div><div class="card kpi"><div class="l">Average plan</div><div class="v">$1,290</div><div class="d">patient share $560</div></div></div>`;
+ h+=`<div class="kb">${K.map(k=>`<div class="kc"><div class="kch"><b>${k[1]}</b><span class="mute num" style="font-size:12.5px">${fmt(tot(k))}</span></div>${k[2].map(x=>{const p=pById(x.pid);return `<button class="kcard ${x.me?'me':''}" data-a="pat" data-v="${x.pid}"><div class="row" style="gap:8px"><span class="av s">${p.ini}</span><span class="p grow">${p.name}</span>${x.d?`<span class="soft" style="font-size:12px">${x.d}</span>`:''}</div><div class="q">${x.plan}</div><div class="row" style="justify-content:space-between;margin-top:8px"><b class="num">${fmt(x.total)}</b><span class="mute num" style="font-size:12.5px">patient ${fmt(x.you)}</span></div><div class="m">${x.sig.map(s=>`<span class="tag ${/app|wait|Viewed|Opened/i.test(s)?'b':''}">${s}</span>`).join('')}</div></button>`}).join('')}</div>`).join('')}</div>`;
+ return h;
+}
+/* ---------- Insurance & billing ---------- */
+function billing(){
+ const ap=dayAppts(mDay().id),c=insCalc();
+ const el=[...new Set(ap.map(a=>a.pid))].slice(0,9).map(pid=>{const p=pById(pid),m=pid==='marta';const st=m?(P.ins?(C.verified.marta?'ok':'chk'):'self'):(p.plan==='Self-pay'?'self':['abello','ebrooks','mchen'].includes(pid)?'chk':'ok');return {p,st,m}});
+ let h=`<div class="hd"><div class="grow"><h1>Insurance & billing</h1><div class="sub">Eligibility before every visit, clean claims, clear patient balances.</div></div><button class="btn" data-a="verifyall">Check all eligibility</button></div>`;
+ h+=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px"><div class="card kpi"><div class="l">Claims in flight</div><div class="v">23</div><div class="d">${fmt(14260)} expected</div></div><div class="card kpi"><div class="l">Denied</div><div class="v">1</div><div class="d">missing pre-op X-ray</div></div><div class="card kpi"><div class="l">Average days to pay</div><div class="v">11</div><div class="d">clearinghouse, e-claims</div></div><div class="card kpi"><div class="l">Refunds due</div><div class="v">${P.ins?fmt(c.c12.ins+c.r20.ins):'$0'}</div><div class="d">${P.ins?'Marta Ellis, after claims pay':'none'}</div></div></div>`;
+ h+=`<div class="grid2"><div class="card"><div class="secH"><h2>Eligibility for ${mDay().d}, ${mDay().n}</h2></div><table><thead><tr><th>Patient</th><th>Plan</th><th>Status</th><th></th></tr></thead><tbody>${el.map(e=>`<tr><td><div class="row"><span class="av s">${e.p.ini}</span>${e.p.name}</div></td><td class="mute">${e.m?(P.ins?'Harbor Dental PPO':'Self-pay'):e.p.plan}</td><td>${e.st==='ok'?'<span class="tag g">Verified</span>':e.st==='chk'?'<span class="tag a">To check</span>':'<span class="tag">Self-pay</span>'}</td><td class="r">${e.st==='chk'?`<button class="btn sm" data-a="${e.m?'m-verify':'toast'}" data-v="Eligibility verified for ${e.p.name}">Check</button>`:''}</td></tr>`).join('')}</tbody></table></div>`;
+ const claims=[['#48213','Priya Nair','D2740 #14',1500,'den'],['#51807','Marta Ellis','D0150, D0330',240,P.ins?(C.verified.marta?'sub':'new'):'na'],['#51842','Marta Ellis','D3330, D2950',1200,P.ins?(C.verified.marta?'sub':'new'):'na'],['#51766','Omar Haddad','D3330 #3',1050,'paid'],['#51790','Grace Okafor','D2392 #14',320,'sub'],['#51811','Tom Rossi','D2740 #8',1500,'sub']].filter(r=>r[4]!=='na');
+ h+=`<div class="card"><div class="secH"><h2>Claims</h2></div><table><thead><tr><th>Claim</th><th>Patient</th><th>Codes</th><th class="r">Billed</th><th>Status</th></tr></thead><tbody>${claims.map(r=>`<tr><td class="num">${r[0]}</td><td>${r[1]}</td><td class="mute">${r[2]}</td><td class="r num">${fmt(r[3])}</td><td>${r[4]==='den'?'<span class="tag r">Denied</span>':r[4]==='paid'?'<span class="tag g">Paid</span>':r[4]==='new'?'<span class="tag a">Verify first</span>':'<span class="tag b">Submitted</span>'}</td></tr>`).join('')}</tbody></table></div></div>`;
+ return h;
+}
+/* ---------- Reports ---------- */
+function bars(vals,labels,goal,col){
+ const W=560,H=200,mx=Math.max(...vals,goal||0)*1.1,bw=W/vals.length;
+ return `<svg viewBox="0 0 ${W} ${H+24}">${goal?`<line x1="0" x2="${W}" y1="${H-goal/mx*H}" y2="${H-goal/mx*H}" stroke="#D93A52" stroke-dasharray="4 4"/>`:''}${vals.map((v,i)=>`<rect x="${i*bw+bw*.22}" y="${H-v/mx*H}" width="${bw*.56}" height="${v/mx*H}" rx="5" fill="${i===vals.length-1?'#1E252C':col||'#C9D3DB'}"/><text x="${i*bw+bw/2}" y="${H+17}" text-anchor="middle" font-size="12" fill="#8A949F" font-family="system-ui">${labels[i]}</text>`).join('')}</svg>`;
+}
+function reports(){
+ let h=`<div class="hd"><div class="grow"><h1>Reports</h1><div class="sub">November and the first days of December</div></div></div>`;
+ h+=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="card kpi"><div class="l">Production, November</div><div class="v">$184,600</div><div class="d">goal $175,000</div></div><div class="card kpi"><div class="l">No-show rate</div><div class="v">2.8%</div><div class="d">down from 6.1% before the app</div></div><div class="card kpi"><div class="l">Patients using the app</div><div class="v">71%</div><div class="d">412 of 580 active</div></div><div class="card kpi"><div class="l">Hygiene recall</div><div class="v">83%</div><div class="d">booked within 6 months</div></div></div>`;
+ h+=`<div class="grid2"><div class="card pad chart"><h2>Production by week</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">Dashed line: weekly goal</div>${bars([38.2,41.5,44.1,39.8,47.3,45.9],['Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30'],43.75)}</div>`;
+ h+=`<div class="card pad chart"><h2>How patients confirm</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">Share of confirmed visits, %</div>${bars([22,38,51,63,71],['Aug','Sep','Oct','Nov','Dec'],0,'#B9D3EC')}<div class="row" style="gap:16px;margin-top:6px;font-size:12.5px" class="mute"><span><span class="dot" style="background:#1E252C"></span> In the app</span><span class="mute">The rest confirm by text or phone</span></div></div></div>`;
+ return h;
+}
+/* ---------- actions ---------- */
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function drawer(html){const d=document.getElementById('drawer');document.getElementById('pn').innerHTML=html;d.classList.toggle('on',!!html)}
+function done(id){C.done[id]=true;saveC()}
+function appMsg(t,by){writeP(s=>{s.chat=(s.chat||[]).map(x=>({...x,sent:0}));s.chat.push({t:esc(t),by:by&&by!=='Dr. Olivia Koval'?by:undefined})})}
+const ACT={
+ go:v=>{C.view=v;C.sel=C.view==='inbox'?C.sel:null;drawer('');render()},
+ f:v=>{C.f=v;C.sel=null;render()},ch:v=>{C.ch=v;C.sel=null;render()},sel:v=>{C.sel=v;render()},
+ openmsg:v=>{C.view='inbox';C.f='open';C.ch='all';C.sel=v;render()},
+ done:v=>{done(v||C.sel);toast('Done');render()},
+ pat:v=>{C.view='patient';C.pid=v;if(v==='marta'&&!C.ptab)C.ptab='overview';drawer('');render()},
+ pmsg:v=>{C.view='patient';C.pid=v;if(v==='marta'){C.ptab='msgs';render()}else{C.view='inbox';render()}},
+ ptab:v=>{C.ptab=v;render()},tooth:v=>{C.tooth=+v;render()},ai:()=>{C.ai=!C.ai;render()},
+ day:v=>{C.date=v;const c=document.getElementById('cal');if(c)delete c.dataset.s;render()},
+ appt:v=>{if(v==='marta'&&C.view!=='schedule'){C.date=mDay().id}drawer(apptPanel(v))},
+ close:()=>drawer(''),
+ tpl:v=>{const t=document.getElementById('rep');if(t){t.value=v;t.focus()}},
+ send:v=>{const t=document.getElementById('rep'),txt=(t&&t.value||'').trim();if(!txt)return;
+  const sel=inboxItems().find(x=>x.id===v);
+  if(v==='pmsg'||(sel&&sel.pid==='marta')){appMsg(txt,(document.getElementById('as')||{}).value);if(sel)done(sel.id);toast('Sent to Marta in the app')}
+  else{C.sent[v]=[...(C.sent[v]||[]),txt];toast('Text sent');render()}},
+ act:(v,el)=>{const id=el.dataset.i;(ACT[v]||(()=>{}))(id);if(['done','m-hold','m-later','s-emg','s-offer','s-resubmit','s-thank','s-ins','m-nudge','m-confirm','m-verify','m-seat'].includes(v)){done(id);render()}},
+ 'm-confirm':()=>{writeP(s=>{if(s.phase==='before')s.phase='confirmed'});toast('Marked confirmed · the app shows it too');drawer('')},
+ 'm-nudge':()=>{appMsg('Hi Marta, just checking: does your visit time still work? You can confirm or move it right in the app.','Emma · front desk');toast('Nudge sent in the app')},
+ 'm-hold':()=>{appMsg(`No problem, Marta. We will hold your chair until ${t12(fromMin(toMin(mTime())+P.late+5))}.`,'Emma · front desk');toast('Reply sent in the app')},
+ 'm-later':()=>{appMsg('If it helps, Dr. Koval has a free slot at 3:00 PM today. Tap Change in the app to move.','Emma · front desk');toast('Offer sent in the app')},
+ 'm-arrive':()=>{writeP(s=>{s.phase='checkedin';s.late=0});C.seated=false;toast('Marta is checked in');drawer(apptPanel('marta'))},
+ 'm-seat':()=>{C.seated=true;saveC();toast('Seated in Room 3');render();if(document.getElementById('drawer').classList.contains('on'))drawer(apptPanel('marta'))},
+ 'm-complete':()=>{writeP(s=>{s.phase='after';s.late=0});C.seated=false;toast('Visit complete · aftercare sent to the app');drawer(apptPanel('marta'))},
+ 'm-verify':()=>{C.verified.marta=true;saveC();toast('Eligibility verified: active, deductible met, $685 left in 2026');render()},
+ claim:v=>{C.claims[v]='sub';saveC();toast('Claim '+v+' submitted');render()},
+ verifyall:()=>{if(P.ins)C.verified.marta=true;saveC();toast('Eligibility checked for today\'s patients');render()},
+ 'a-conf':v=>{UNCONF.delete((dayAppts(C.date).find(a=>a.id===v)||{}).pid);toast('Marked confirmed');drawer('');render()},
+ 'a-done':v=>{C.done[v]=true;saveC();toast('Checked out');drawer('');render()},
+ 's-emg':()=>{C.extra.push({id:'emg1',col:'k',start:12*60+30,dur:50,pid:'abello',type:'emg',code:'D0140',day:mDay().id});toast('Aisha Bello booked at 12:30 PM, Room 3')},
+ 's-offer':v=>{C.sent['s-dkim']=[...(C.sent['s-dkim']||[]),'Hi Daniel, we can do Tue, Dec 8 at 5:30 PM with Sofia. Reply YES to book.'];toast('Offer sent by text')},
+ 's-resubmit':()=>toast('X-ray attached, claim #48213 resubmitted'),
+ 's-thank':()=>{C.sent['s-trossi']=['Thank you, Tom! See you at your next cleaning.'];toast('Reply posted')},
+ 's-ins':()=>{C.sent['s-mchen']=['Hi Mei, yes, we are in network with Bayside Dental HMO. Want us to book a first visit?'];toast('Text sent')},
+ newappt:()=>toast('Pick a free slot in the schedule'),
+ toast:v=>toast(v)
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;if(ACT[a]){e.preventDefault();ACT[a](v,b)}});
+document.getElementById('q').addEventListener('input',()=>{if(C.view!=='patients'){C.view='patients'}render();const q=document.getElementById('q');q.focus()});
+/* live: changes from the patient app arrive here */
+function sig(){return JSON.stringify([P.phase,P.day&&P.day.id,P.time,P.late,(P.chat||[]).length,P.ins,!!P.b46,!!P.bC,(P.asked||[]).length])}
+function popLive(t,s){const L=document.getElementById('live');const d=document.createElement('div');d.className='lv';d.innerHTML=`<span class="ico b">${I.app}</span><div class="grow"><b>Marta Ellis</b><div class="mute" style="font-size:12.5px">${t}</div></div>`;d.onclick=()=>{ACT.go('inbox')};L.prepend(d);setTimeout(()=>d.remove(),5200)}
+function onApp(){const prev=JSON.parse(lastSig||'[]');readP();const now=sig();if(now===lastSig)return;
+ if(prev.length){const [ph,dy,tm,lt,cl,ins,b46,bc,ak]=JSON.parse(now);
+  if(ph!==prev[0]&&ph==='confirmed')popLive('Confirmed the filling in the app');
+  if(ph!==prev[0]&&ph==='checkedin')popLive('Checked in: "I\'m here"');
+  if(dy!==prev[1]||tm!==prev[2])popLive('Moved the visit to '+visitTxt());
+  if(lt&&lt!==prev[3])popLive(`Running ${lt} min late`);
+  if(cl>prev[4]){const last=(P.chat||[])[cl-1];if(last&&last.me)popLive('New message: "'+String(last.t).slice(0,60)+'"')}
+  if(ins&&!prev[5])popLive('Added an insurance card');
+  if(b46&&!prev[6])popLive('Booked impressions for the crown');
+  if(bc&&!prev[7])popLive('Booked a cleaning');}
+ lastSig=now;render()}
+addEventListener('storage',e=>{if(e.key===SKEY)onApp()});
+setInterval(onApp,1500);
+readP();lastSig=sig();render();
+</script>
+</body>
+</html>

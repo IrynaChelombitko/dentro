@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inside Dental · patient app and clinic, live</title>
+<meta name="description" content="The Inside Dental patient app next to the clinic workspace. Act in one, watch the other update.">
+<link rel="icon" type="image/png" href="../app/pwa/icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:400 14px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:#11181F;background:#E3E8EC;display:flex;flex-direction:column;overflow:hidden}
+header{flex:0 0 auto;display:flex;align-items:center;gap:14px;padding:12px 20px}
+header i{width:30px;height:30px;border-radius:8px;background:url(../app/assets/appicon.webp) center/cover;box-shadow:0 1px 3px rgba(17,24,31,.15)}
+header b{font-size:15px}
+header span{color:#5E6872}
+header .sp{flex:1}
+header button,header a{font:600 13px system-ui;height:32px;padding:0 12px;border-radius:9px;border:0;background:#fff;color:#11181F;text-decoration:none;display:inline-flex;align-items:center;box-shadow:0 0 0 1px rgba(17,24,31,.12);cursor:pointer}
+.stage{flex:1;min-height:0;display:flex;gap:16px;padding:0 16px 16px}
+.phone{flex:0 0 auto;height:100%;aspect-ratio:390/844;max-width:44vw;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 0 0 8px #11181F,0 20px 50px rgba(17,24,31,.25);margin:8px 8px 8px 12px}
+.crm{flex:1;min-width:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(17,24,31,.1),0 20px 50px rgba(17,24,31,.12)}
+iframe{display:block;width:100%;height:100%;border:0}
+.lab{position:absolute;font:600 12px system-ui;color:#5E6872}
+@media (max-width:900px){.stage{flex-direction:column}.phone{height:60vh;margin:8px auto}.crm{min-height:70vh}}
+</style>
+<script>
+/* start the demo on the patient's home screen, past the first-launch steps */
+try{if(!localStorage.getItem('insideDental.v1'))localStorage.setItem('insideDental.v1',JSON.stringify({ob:null}))}catch(e){}
+</script>
+</head>
+<body>
+<header><i></i><b>Inside Dental</b><span>Patient app on the left, clinic workspace on the right. Tap something in the app and watch the clinic.</span><div class="sp"></div><button id="reset">Start over</button><a href="../">Clinic website</a></header>
+<div class="stage">
+ <div class="phone"><iframe src="../app/" title="Inside Dental patient app"></iframe></div>
+ <div class="crm"><iframe src="../crm/" title="Inside Dental clinic workspace"></iframe></div>
+</div>
+<script>
+document.getElementById('reset').onclick=()=>{try{localStorage.removeItem('insideDental.crm.v1');localStorage.setItem('insideDental.v1',JSON.stringify({ob:null}))}catch(e){}document.querySelectorAll('iframe').forEach(f=>f.contentWindow.location.reload())};
+</script>
+</body>
+</html>

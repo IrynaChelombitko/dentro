@@ -6,6 +6,8 @@ Personal Behance case by Iryna Chelombitko. Inside Dental is not a real clinic: 
 
 **Open the app:** https://irynachelombitko.github.io/dentro/app/
 **Clinic website:** https://irynachelombitko.github.io/dentro/
+**Clinic workspace (CRM):** https://irynachelombitko.github.io/dentro/crm/
+**Both side by side, live:** https://irynachelombitko.github.io/dentro/demo/
 
 ![Inside Dental app screens](assets/screens/home.webp)
 
@@ -28,8 +30,21 @@ What you can do in it:
 
 On a computer, the Moments panel next to the phone switches between moments: first launch, before the visit, confirmed, Live Activity, visit day, after the visit and the What if I wait timeline. On a phone, the same panel opens from the button in the corner.
 
+## The clinic side
+
+The front desk works in a separate workspace that shares data with the patient app. Open the side-by-side demo: tap Confirm, write to the dentist or press Running late in the app, and the request lands in the clinic inbox; mark the patient arrived or reply in the workspace, and the app updates.
+
+- **Today:** the morning huddle in numbers: scheduled production against the goal, unconfirmed visits, open requests, insurance to check, unscheduled treatment, and signals from the app (who watched "What if I wait", who opened a plan).
+- **Inbox:** one queue for the app, texts, website bookings, reviews and system alerts, each with the action it needs: hold the chair, offer a slot, check eligibility, resubmit a claim.
+- **Schedule:** a day by room and provider, with statuses from Unconfirmed to Done and the slots the app offers patients.
+- **Patients:** Marta's full record: activity from the app, tooth chart in Universal numbering, panoramic X-ray with AI findings, treatment plan with CDT codes and insurance share, eligibility, claims and ledger, and the same conversation as in the app.
+- **Treatment plans:** case acceptance as a pipeline from Presented to Completed, with app engagement on each card.
+- **Insurance & billing and Reports:** eligibility for the day, claims, refunds, production, no-shows and how patients confirm.
+
 ## Files
 
+- `crm/`: the clinic workspace
+- `demo/`: the app and the workspace side by side
 - `app/`: the patient app (`index.html`, images in `app/assets/`, install icons in `app/pwa/`)
 - `index.html`: clinic homepage
 - `CONCEPT.md`: concept, site structure and patient app (in Ukrainian)
