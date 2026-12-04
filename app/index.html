@@ -893,9 +893,11 @@ function lockScreen(){
  return {html:h,cls:'lk'};
 }
 /* sheets */
+/* times the clinic booked from its side disappear from the app */
+const freeT=(d,act)=>d.t.filter(x=>act!=='applySlot'||!(S.blocked||[]).includes(d.id+'|'+x)||(S.day&&S.day.id===d.id&&S.time===x));
 function slotSheet(title,sub,days,act){
- const s=S.sheet;const d=s.day||days[0];const t=s.time||d.t[0];
- return `<div class="t22">${title}</div><div class="t15" style="margin-top:4px">${sub}</div><div class="days">${days.map(x=>`<button class="${x.id===d.id?'on':''}" data-a="sday" data-v="${x.id}"><b>${x.d}</b><span>${x.n}</span></button>`).join('')}</div><div class="times">${d.t.map(x=>`<button class="${x===t?'on':''}" data-a="stime" data-v="${x}">${t12(x)}</button>`).join('')}</div><div class="btns"><button class="btn" data-a="${act}">${act==='applySlot'?'Move to':'Book'} ${d.d}, ${d.n}, ${t12(t)}</button></div>`;
+ const s=S.sheet;const d=s.day||days[0];const tt=freeT(d,act);const t=s.time&&tt.includes(s.time)?s.time:tt[0];
+ return `<div class="t22">${title}</div><div class="t15" style="margin-top:4px">${sub}</div><div class="days">${days.map(x=>`<button class="${x.id===d.id?'on':''}" data-a="sday" data-v="${x.id}"><b>${x.d}</b><span>${x.n}</span></button>`).join('')}</div><div class="times">${tt.map(x=>`<button class="${x===t?'on':''}" data-a="stime" data-v="${x}">${t12(x)}</button>`).join('')}</div><div class="btns">${t?`<button class="btn" data-a="${act}">${act==='applySlot'?'Move to':'Book'} ${d.d}, ${d.n}, ${t12(t)}</button>`:'<div class="t15">The clinic just booked these times. Pick another day.</div>'}</div>`;
 }
 function sheet(){
  const s=S.sheet;if(!s)return '';
@@ -996,7 +998,7 @@ phone.addEventListener('click',e=>{
   case 'close':S.sheet=null;render();break;
   case 'sday':{const all=[...DAYS36,...DAYS46,...DAYSC];S.sheet.day=all.find(x=>x.id===v);S.sheet.time=S.sheet.day.t[0];render();break}
   case 'stime':S.sheet.time=v;render();break;
-  case 'applySlot':{const d=S.sheet.day||DAYS36[0],t=S.sheet.time||d.t[0];S.day=d;S.time=t;S.sheet=null;if(!after())S.phase='confirmed';S.late=0;toast('Moved to '+visitStr());break}
+  case 'applySlot':{const d=S.sheet.day||DAYS36[0],ft=freeT(d,'applySlot'),t=S.sheet.time&&ft.includes(S.sheet.time)?S.sheet.time:ft[0];if(!t)break;S.day=d;S.time=t;S.sheet=null;if(!after())S.phase='confirmed';S.late=0;toast('Moved to '+visitStr());break}
   case 'apply46':{const d=S.sheet.day||DAYS46[0],t=S.sheet.time||d.t[0];S.b46={...d,t};S.sheet=null;toast(`Impressions booked, ${d.d}, ${d.n}, ${t12(t)}`);break}
   case 'applyC':{const d=S.sheet.day||DAYSC[0],t=S.sheet.time||d.t[0];S.bC={...d,t};S.sheet=null;toast(`Cleaning booked, ${d.d}, ${d.n}`);break}
   case 'lateM':S.sheet.m=v;render();break;
@@ -1029,12 +1031,13 @@ addEventListener('resize',fit);fit();restore();render();
 /* the clinic workspace (crm/) shares this storage: take its changes without losing where the patient is in the app */
 addEventListener('storage',e=>{if(e.key!==SKEY||!e.newValue)return;let o;try{o=JSON.parse(e.newValue)}catch(err){return}
  const keep={tab:S.tab,stack:S.stack,sheet:S.sheet,ob:S.ob,lock:S.lock,la:S.la,wait:S.wait,teeth:S.teeth,sel:S.sel,ri:S.ri,insStep:S.insStep};
- const before=(S.chat||[]).length,ph=S.phase;S={...S0(),...o,...keep,typing:false,waitPlay:false};render();
+ const before=(S.chat||[]).length,ph=S.phase,dv=S.day&&S.day.id+S.time;S={...S0(),...o,...keep,typing:false,waitPlay:false};render();
  const n=(S.chat||[]).length,l=(S.chat||[])[n-1];
  if(n>before&&l&&!l.me&&S.stack[S.stack.length-1]!=='chat')toast('New message from Inside Dental');
  else if(S.phase!==ph&&S.phase==='checkedin')toast('Checked in at the front desk');
  else if(S.phase!==ph&&S.phase==='after')toast('Visit complete · aftercare is here');
- else if(S.phase!==ph&&S.phase==='confirmed')toast('Your visit is confirmed');});
+ else if(S.phase!==ph&&S.phase==='confirmed')toast('Your visit is confirmed');
+ else if(dv!==(S.day&&S.day.id+S.time))toast('The clinic moved your visit to '+visitStr());});
 Object.values(IMG).forEach(u=>{const i=new Image();i.src=u});
 }
 </script>

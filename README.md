@@ -6,7 +6,7 @@ Personal Behance case by Iryna Chelombitko. Inside Dental is not a real clinic: 
 
 **Open the app:** https://irynachelombitko.github.io/dentro/app/
 **Clinic website:** https://irynachelombitko.github.io/dentro/
-**Clinic workspace (CRM):** https://irynachelombitko.github.io/dentro/crm/
+**Clinic workspace (CRM):** https://irynachelombitko.github.io/dentro/crm/ (every case is listed in [crm/FLOWS.md](crm/FLOWS.md))
 **Both side by side, live:** https://irynachelombitko.github.io/dentro/demo/
 
 ![Inside Dental app screens](assets/screens/home.webp)
@@ -43,7 +43,7 @@ The front desk works in a separate workspace that shares data with the patient a
 
 ## Files
 
-- `crm/`: the clinic workspace
+- `crm/`: the clinic workspace: front desk, dentist and billing, 28 scenarios
 - `demo/`: the app and the workspace side by side
 - `app/`: the patient app (`index.html`, images in `app/assets/`, install icons in `app/pwa/`)
 - `index.html`: clinic homepage

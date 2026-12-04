@@ -29,13 +29,13 @@ try{if(!localStorage.getItem('insideDental.v1'))localStorage.setItem('insideDent
 </script>
 </head>
 <body>
-<header><i></i><b>Inside Dental</b><span>Patient app on the left, clinic workspace on the right. Tap something in the app and watch the clinic.</span><div class="sp"></div><button id="reset">Start over</button><a href="../">Clinic website</a></header>
+<header><i></i><b>Inside Dental</b><span>Patient app on the left, clinic workspace on the right. Tap something in the app and watch the clinic.</span><div class="sp"></div><a href="../crm/#flows" target="crm">Scenarios</a><button id="reset">Start over</button><a href="../crm/" target="_blank" rel="noopener">Workspace full screen</a><a href="../">Clinic website</a></header>
 <div class="stage">
  <div class="phone"><iframe src="../app/" title="Inside Dental patient app"></iframe></div>
- <div class="crm"><iframe src="../crm/" title="Inside Dental clinic workspace"></iframe></div>
+ <div class="crm"><iframe name="crm" src="../crm/" title="Inside Dental clinic workspace"></iframe></div>
 </div>
 <script>
-document.getElementById('reset').onclick=()=>{try{localStorage.removeItem('insideDental.crm.v1');localStorage.setItem('insideDental.v1',JSON.stringify({ob:null}))}catch(e){}document.querySelectorAll('iframe').forEach(f=>f.contentWindow.location.reload())};
+document.getElementById('reset').onclick=()=>{try{localStorage.removeItem('insideDental.crm.v1');localStorage.removeItem('insideDental.crm.v2');localStorage.setItem('insideDental.v1',JSON.stringify({ob:null}))}catch(e){}document.querySelectorAll('iframe').forEach(f=>f.contentWindow.location.reload())};
 </script>
 </body>
 </html>
