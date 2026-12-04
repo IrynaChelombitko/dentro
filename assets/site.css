@@ -195,3 +195,5 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
   .mbar .btn-line{flex:0 0 96px}
   .foot{padding-bottom:110px}
 }
+
+img.mono{object-fit:cover;padding:0;border:2px solid #fff}
