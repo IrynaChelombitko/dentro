@@ -114,13 +114,16 @@ function thread(pid,sel){
 }
 function sideCard(p){
  const m=p.id==='marta';
- let h=`<div style="text-align:center">${av(p,'l')}<h2 style="margin-top:10px">${p.name}</h2><div class="mute" style="font-size:12.5px">${p.age||''}${p.age?' · ':''}${p.phone}</div><div class="row" style="justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap">${p.lead?tag('Not a patient yet','a'):p.app?tag('App user','b','app'):tag('Texts only')}${(p.alerts||[]).slice(0,1).map(a=>tag(a,'r')).join('')}</div></div>`;
+ let h=`<div class="hero">${av(p,'xl')}<h2>${p.name}</h2><div class="mute" style="font-size:12.5px">${p.age?p.age+' · ':''}${p.phone}</div><div class="row" style="justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap">${p.lead?tag('Not a patient yet','a'):p.app?tag('App user','b','app'):tag('Texts only')}${(p.alerts||[]).slice(0,1).map(a=>tag(a,'r')).join('')}</div>
+  <div class="qa">${p.lead?`<button data-a="callback" data-v="${p.id}" title="Call back">${I.phone}</button><button data-a="np-create" data-v="${p.id}" title="Create patient">${I.uplus}</button>`:`<button data-a="callp" data-v="${p.id}" title="Call">${I.phone}</button><button data-a="newappt-p" data-v="${p.id}" title="Book a visit">${I.cal}</button><button data-a="pat" data-v="${p.id}" title="Open the record">${I.doc}</button>`}</div></div>`;
  if(p.lead)return h+`<div class="card pad" style="margin-top:16px;padding:6px 16px">${kv('Source',chName(p.src))}${kv('Insurance',p.plan)}${kv('Reason',esc(p.reason))}</div>`;
- const nv=nextVisit(p.id),bal=balance(p.id);
+ const nv=nextVisit(p.id),bal=balance(p.id),S=chartOf(p.id),teeth=Object.keys(S);
  h+=`<div class="card pad" style="margin-top:16px;padding:6px 16px">`;
  if(m){const c=insCalc();h+=kv('Next visit',nv?nv.txt:'Not booked')+kv('Treatment','Filling #19 · $220')+kv('Insurance',P.ins?(eligSt('marta')==='ok'?'<span class="dot g"></span> Verified':'<span class="dot a"></span> To check'):'Self-pay')+kv('She pays',P.ins?fmt(c.f36.you):'$220')+kv('Plan paid',`${fmt(mAfter()?1660:1440)} of $3,320`)}
  else h+=kv('Next visit',nv?nv.txt:'Not booked')+kv('Last visit',p.last||'—')+kv('Insurance',p.plan+(eligSt(p.id)==='ok'?' <span class="dot g"></span>':eligSt(p.id)==='inactive'?' <span class="dot r"></span>':''))+kv('Balance',bal>0?`<b>${fmt(bal)}</b>`:'—');
- h+=`</div><button class="btn sec" style="width:100%;margin-top:12px" data-a="pat" data-v="${p.id}">Open patient</button>`;
+ h+=`</div>`;
+ if(nv&&nv.a)h+=`<div class="card pad" style="margin-top:12px"><div class="mute" style="font-size:12.5px;margin-bottom:10px">${nv.what} · ${nv.txt.split(', ').slice(-1)[0]}</div>${visitPath(nv.a)}</div>`;
+ if(teeth.length)h+=`<button class="card pad mm" style="margin-top:12px" data-a="pat" data-v="${p.id}">${arch(S,m?19:+teeth[0],76)}<div class="grow">${teeth.slice(0,3).map(n=>`<div class="mml"><span class="dot" style="background:${ARCH_COL[S[n]]||'#8695A9'}"></span>#${n} ${({decay:'planned',crownp:'crown planned',filled:'filled',rct:'root canal',crown:'crown',fill:'old filling',watch:'watch',missing:'missing'})[S[n]]}</div>`).join('')}</div></button>`;
  const lg=C.log.filter(l=>l.pid===p.id).slice(0,4);if(lg.length)h+=`<h3 style="margin:18px 0 8px">Recent</h3>${lg.map(l=>`<div class="lg"><b>${esc(l.t)}</b><span>${l.who} · ${l.at}</span></div>`).join('')}`;
  return h;
 }

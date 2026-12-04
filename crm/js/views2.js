@@ -18,7 +18,14 @@ function patient(){
  const p=pat(C.pid),m=p.id==='marta';
  if(p.lead){C.view='inbox';return inbox()}
  const nv=nextVisit(p.id),b=balance(p.id);
- let h=`<button class="btn sm sec" data-a="go" data-v="patients" style="margin-bottom:16px">${I.back}Patients</button><div class="ph">${av(p,'l')}<div class="grow"><h1>${p.name}</h1><div class="sub">${p.age} · ${p.dob} · ${p.phone} · ${planOf(p.id)} · patient since ${m?'Nov 12, 2026':p.since}</div><div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">${p.app?tag('Uses the app','b','app'):tag('Texts only')}${(p.alerts||[]).map(a=>tag(a,'r')).join('')}${b>0?tag('Balance '+fmt(b),'a'):''}${m?tag('Prefers the app chat'):''}</div></div>${btn('callp','Call',{v:p.id,c:'sec',ic:'phone'})}${btn('pmsg','Message',{v:p.id,c:'sec',ic:'msg'})}${btn('newappt-p','Book',{v:p.id,ic:'plus'})}</div>`;
+ const S=chartOf(p.id),teeth=Object.keys(S),e=eligSt(p.id),T=C.tp.filter(t=>t.pid===p.id&&t.stage!=='done'&&t.stage!=='dec');
+ let h=`<button class="btn sm sec" data-a="go" data-v="patients" style="margin-bottom:14px">${I.back}Patients</button><div class="phx"><div class="ph">${av(p,'xl')}<div class="grow"><h1>${p.name}</h1><div class="sub">${p.age} · born ${p.dob} · ${p.phone} · patient since ${m?'Nov 12, 2026':p.since}</div><div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap">${p.app?tag('Uses the app','b','app'):tag('Texts only')}${(p.alerts||[]).map(a=>tag(a,'r')).join('')}${m?tag('Prefers the app chat'):''}</div></div>
+  <button class="mmh" data-a="ptab" data-v="chart" title="Open the tooth chart">${arch(S,m?19:+teeth[0]||0,92,1)}<span>${teeth.length?teeth.length+(teeth.length>1?' teeth':' tooth')+' with work':'No findings'}</span></button>
+  <div class="pha">${btn('newappt-p','Book',{v:p.id,ic:'plus'})}<div class="row" style="gap:8px">${btn('callp','Call',{v:p.id,c:'sec',ic:'phone'})}${btn('pmsg','Message',{v:p.id,c:'sec',ic:'msg'})}</div></div></div>
+  <div class="facts"><button data-a="ptab" data-v="overview"><span>Next visit</span><b>${nv?nv.txt:'Not booked'}</b><em>${nv?nv.what:(recallList().some(x=>x.p.id===p.id)?'Cleaning is due':'Nothing planned')}</em></button>
+  <button data-a="ptab" data-v="ins"><span>Insurance</span><b>${planOf(p.id)}</b><em class="${e==='ok'?'g':e==='todo'?'a':e==='inactive'?'r':''}">${e==='ok'?'Verified':e==='todo'?'Not checked yet':e==='inactive'?'Coverage ended':'Pays out of pocket'}</em></button>
+  <button data-a="ptab" data-v="ins"><span>Balance</span><b>${b>0?fmt(b):b<0?fmt(-b)+' credit':'$0'}</b><em class="${b>0?'a':''}">${b>0?'due now':pendingIns(p.id)?fmt(pendingIns(p.id))+' insurance pending':'all settled'}</em></button>
+  <button data-a="ptab" data-v="plan"><span>Treatment plan</span><b>${m?fmt(mAfter()?1660:1440)+' of $3,320':T.length?fmt(T.reduce((s,t)=>s+tpTotal(t),0)):'None'}</b><em>${m?'accepted in the app':T.length?T.map(t=>TPS[t.stage]).join(', ').toLowerCase():'healthy at the last exam'}</em></button></div></div>`;
  const tabs=[['overview','Overview'],['chart','Chart'],['xray','X-rays'],['plan','Treatment plan'],['ins','Insurance & billing'],['docs','Forms'],['msgs','Messages']];
  h+=`<div class="tabs">${tabs.map(t=>`<button class="${C.ptab===t[0]?'on':''}" data-a="ptab" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>`;
  h+=({overview:pOverview,chart:pChart,xray:pXray,plan:pPlan,ins:pIns,docs:pDocs,msgs:pMsgs}[C.ptab]||pOverview)(p);
@@ -48,7 +55,7 @@ function events(p){
 function pOverview(p){
  const m=p.id==='marta',nv=nextVisit(p.id),a=nv&&nv.a;
  let h=`<div class="cols"><div><div class="card pad"><div class="row"><h2 class="grow">Next visit</h2>${a?stTag(apSt(a)):''}</div>`;
- if(nv)h+=`<div class="big2">${nv.what}</div><div class="mute" style="margin-top:4px">${nv.txt}${a?` · ${room(a.col).room} · ${room(a.col).short} · ${a.dur} min`:''}</div><div class="acts">${a?btn('appt','Open appointment',{v:a.id,c:'sm'})+btn('resched','Reschedule',{v:a.id,c:'sm sec'}):''}</div>`;
+ if(nv)h+=`<div class="big2">${nv.what}</div><div class="mute" style="margin-top:4px">${nv.txt}${a?` · ${room(a.col).room} · ${room(a.col).short} · ${a.dur} min`:''}</div>${a?`<div style="margin:18px 0 6px;max-width:520px">${visitPath(a)}</div>`:''}<div class="acts">${a?btn('appt','Open appointment',{v:a.id,c:'sm'})+btn('resched','Reschedule',{v:a.id,c:'sm sec'}):''}</div>`;
  else h+=`<div class="mute" style="margin-top:8px">Nothing booked.${recallList().some(x=>x.p.id===p.id)?' Cleaning is due.':''}</div><div class="acts">${btn('newappt-p','Book a visit',{v:p.id,c:'sm'})}</div>`;
  h+=`</div><div class="card pad" style="margin-top:16px"><h2>Activity</h2><div class="tl" style="margin-top:14px">${events(p).map(e=>`<div class="e ${e[0]}"><b>${esc(e[2])}</b>${e[3]?` <span class="mute">· ${esc(e[3])}</span>`:''}<div class="w">${e[1]}${e[0]==='app'?' · in the app':''}</div></div>`).join('')||'<div class="mute">No activity yet.</div>'}</div></div></div>`;
  h+=`<div>`;
@@ -72,7 +79,7 @@ function chartOf(pid){
  for(const a of C.appts.filter(a=>a.pid===pid&&a.tooth)){const s=apSt(a),c=codesOf(a);S[a.tooth]=c.includes('D3330')?(s==='done'?'rct':'decay'):c.includes('D2740')?(s==='done'&&a.kind==='seat'?'crown':'crownp'):c.includes('D2950')?'rct':s==='done'?'filled':'decay'}
  return S;
 }
-const TNAME=n=>{const L=['','third molar','second molar','first molar','second premolar','first premolar','canine','lateral incisor','central incisor'];const i=n<=16?(n<=8?n:17-n):(n<=24?25-n:n-24);return `${n<=16?'upper':'lower'} ${n<=8||(n>=25)?'right':'left'} ${L[Math.min(8,i)]}`};
+const TNAME=n=>{const L=['','third molar','second molar','first molar','second premolar','first premolar','canine','lateral incisor','central incisor'];const i=n<=16?(n<=8?n:17-n):(n<=24?n-16:33-n);return `${n<=16?'upper':'lower'} ${n<=8||(n>=25)?'right':'left'} ${L[Math.min(8,i)]}`};
 function toothInfo(pid,n,st){
  if(pid==='marta'){const T={19:mAfter()?'Composite filling done today, D2391, 1 surface. Cold may feel sharp for a few days.':'Early decay in the enamel, found on the panoramic X-ray on Nov 12. Planned: D2391, 1 surface, 40 min.',30:'Root canal D3330 and core buildup D2950 on Nov 20. Temporary crown. Ceramic crown D2740 with Dr. Miller in January.',3:'Old amalgam filling, margins intact. Nothing to do.',14:'AI flagged a shadow at 58%. Dr. Koval decided to watch it and recheck on the next X-ray.'};return T[n]}
  return {decay:'Planned treatment. See the treatment plan for fees and dates.',filled:'Filling done at Inside Dental.',fill:'Existing filling, margins intact.',rct:'Root canal treated.',crown:'Crown done at Inside Dental.',crownp:'Crown planned or in progress with Dr. Miller.',missing:'Missing tooth. Implant planned.',watch:'Watching, recheck at the next visit.'}[st];

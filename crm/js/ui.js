@@ -90,3 +90,26 @@ function searchDrop(){
  if(Lb.length)h+=`<div class="sh">Lab cases</div>`+Lb.map(l=>`<button data-a="labcase" data-v="${l.id}"><span class="ico">${I.lab}</span><div class="grow"><b>${l.id} · ${pat(l.pid).name}</b><span>${l.item} #${l.tooth}</span></div></button>`).join('');
  box.innerHTML=h||`<div class="pad mute">Nothing found for "${esc(q)}"</div>`;box.classList.add('on');
 }
+
+/* ---------- mouth map: the whole mouth at a glance, patient's right on the left ---------- */
+const ARCH_COL={decay:'#D93A52',crownp:'#D93A52',filled:'#1A9A5A',rct:'#2D63E2',crown:'#C08A1E',fill:'#8695A9',watch:'#E0A43A'};
+function arch(S,focus,size,lab){
+ /* teeth sit on two arcs; molars take more room than incisors, like in a real mouth */
+ const cx=44,rx=33,ryU=35,ryL=32,cyU=43,cyL=51,W=[1.3,1.3,1.3,1,1,.95,.85,.9],R=[4.1,4.1,4.1,3.2,3.2,3,2.6,2.8];
+ const tot=2*W.reduce((s,x)=>s+x,0),small=(size||56)<50;let h=small?`<path d="M${cx-rx} ${cyU}A${rx} ${ryU} 0 0 1 ${cx+rx} ${cyU}M${cx-rx} ${cyL}A${rx} ${ryL} 0 0 0 ${cx+rx} ${cyL}" fill="none" stroke="#D5DDE8" stroke-width="6" stroke-linecap="round"/>`:'';
+ const pos=i=>{let acc=0;for(let j=0;j<i;j++)acc+=W[j<8?j:15-j];return (acc+W[i<8?i:15-i]/2)/tot};
+ for(let n=1;n<=32;n++){const up=n<=16,i=up?n-1:n-17,k=i<8?i:15-i,t=pos(i);let x,y;
+  if(up){const a=Math.PI*(1-t);x=cx+rx*Math.cos(a);y=cyU-ryU*Math.sin(a)}else{const a=Math.PI*t;x=cx+rx*Math.cos(a);y=cyL+ryL*Math.sin(a)}
+  const st=S[n],f=ARCH_COL[st]||'#CDD6E3',r=small?6.5:R[k];if(small&&(!st||st==='missing'))continue;if(small&&st==='fill'&&n!==+focus)continue;
+  h+=st==='missing'?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r-.6}" fill="none" stroke="#A9B5C6" stroke-width="1.1" stroke-dasharray="1.8 1.5"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${f}"/>`;
+  if(n===+focus&&!small)h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r+3.2}" fill="none" stroke="${ARCH_COL[st]||'#2D63E2'}" stroke-width="1.6"/>`}
+ return `<svg class="arch" viewBox="0 0 88 96" width="${size||56}" height="${Math.round((size||56)*96/88)}" aria-hidden="true">${h}</svg>`;
+}
+const archFor=(pid,focus,size,lab)=>arch(chartOf(pid),focus,size,lab);
+/* ---------- the visit path: the same steps the patient sees in the app ---------- */
+function visitPath(a){
+ const st=apSt(a),idx={unc:0,conf:1,late:1,arr:2,chair:3,done:4,ns:1,cxl:0,moved:0}[st]||0;
+ const L=['Booked','Confirmed','Arrived','In chair','Done'];
+ if(st==='late')L[2]='Not here yet';if(st==='ns')L[2]='No-show';if(st==='cxl')L[1]='Cancelled';
+ return `<div class="vp">${L.map((t,i)=>{const bad=(i===2&&(st==='late'||st==='ns'))||(i===1&&st==='cxl');return `<div class="${bad?'bad':i<idx?'ok':i===idx?'on':''}"><i>${i<idx&&!bad?I.check:''}</i><span>${t}</span></div>`}).join('')}</div>`;
+}

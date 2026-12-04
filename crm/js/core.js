@@ -96,7 +96,7 @@ function seedPlans(){return [
  {id:'tp4',pid:'lnovak',title:'Night guard',items:[['D9944',0]],stage:'view',sig:['Opened 2 times'],age:'1 day'},
  {id:'tp5',pid:'asilva',title:'Filling #30',items:[['D2391',30]],stage:'view',sig:['"What if I wait" × 2'],age:'3 days'},
  {id:'tp6',pid:'ohaddad',title:'Crown #3 after root canal',items:[['D2950',3],['D2740',3]],stage:'acc',sig:['Accepted by text'],age:'4 days'},
- {id:'tp7',pid:'bwalsh',title:'Crown #14',items:[['D2740',14]],stage:'acc',sig:['Self-pay, asked about monthly payments'],age:'9 days'},
+ {id:'tp7',pid:'bwalsh',title:'Crown #14',items:[['D2740',14]],stage:'acc',sig:['Asked about monthly payments'],age:'9 days'},
  {id:'tp8',pid:'gokafor',title:'Fillings #14 and #15',items:[['D2392',14],['D2391',15]],stage:'sched',sig:['Today'],age:''},
  {id:'tp9',pid:'crivera',title:'Crown #18',items:[['D2740',18]],stage:'sched',sig:['Prep today'],age:''},
  {id:'tp10',pid:'rpatel',title:'Filling #15',items:[['D2391',15]],stage:'done',sig:['Paid'],age:''},

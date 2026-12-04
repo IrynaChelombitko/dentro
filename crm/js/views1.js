@@ -7,43 +7,70 @@ const unsigned=()=>apptsOn(TODAY).filter(a=>a.col==='k'&&apSt(a)==='done'&&!(C.n
 function hello(){const n=nowMin();return n<12*60?'Good morning':n<17*60?'Good afternoon':'Good evening'}
 function today(){return C.role==='doc'?todayDoc():C.role==='bill'?todayBill():todayDesk()}
 function apRow(a,right){const p=pat(a.pid),s=apSt(a);return `<button class="it" data-a="appt" data-v="${a.id}"><span class="tm0">${tm(a.start)}</span>${av(p,'s')}<div class="grow"><div class="t">${p.name}${a.pid==='marta'?' '+tag('App','b'):''}</div><div class="s">${apTitle(a)} · ${room(a.col).short}</div></div>${right||stTag(s)}</button>`}
+/* what the desk should know before a patient walks in */
+function readiness(a){
+ const p=pat(a.pid),st=apSt(a),e=eligSt(a.pid),b=a.pid==='marta'?0:balance(a.pid),R=[];
+ R.push(st==='late'?['Not here yet','r','clock']:st==='unc'?['Unconfirmed','a','clock']:['Confirmed','g','check']);
+ R.push(e==='ok'?['Insurance checked','g','shield']:e==='todo'?['Insurance to check','a','shield']:e==='inactive'?['Coverage ended','r','shield']:['Self-pay','','card']);
+ if(p.forms==='sent')R.push(['Forms not back','a','doc']);
+ if(b>0)R.push([fmt(b)+' due','a','cash']);
+ (p.alerts||[]).slice(0,1).forEach(x=>R.push([x,'r','alert']));
+ return R;
+}
+function nextArrivals(){
+ const n=nowMin(),L=apptsOn(TODAY).filter(a=>['unc','conf','late'].includes(apSt(a))&&a.start+a.dur>n).slice(0,4);
+ return `<div class="card"><div class="secH"><h2>Next to arrive</h2><span class="mute" style="font-size:12.5px">ready or not</span></div>${L.map(a=>{const p=pat(a.pid),R=readiness(a),ok=R.every(r=>r[1]==='g'||r[1]==='');
+  return `<button class="arr" data-a="appt" data-v="${a.id}">${av(p,'m')}<div class="grow"><div class="row" style="gap:8px"><b>${p.name}</b>${ok?`<span class="rdy">${I.check}Ready</span>`:''}<span class="grow"></span><span class="tmr">${tm(a.start)}</span></div><div class="s">${apTitle(a)} · ${room(a.col).room}</div><div class="chk3">${R.map(r=>`<span class="${r[1]}">${I[r[2]]}${esc(r[0])}</span>`).join('')}</div></div></button>`}).join('')||`<div class="pad">${empty('Nobody else today')}</div>`}</div>`;
+}
+/* the whole day on one strip: three rooms, every visit, and where "now" is */
+function dayRibbon(only){
+ const ap=apptsOn(TODAY).filter(a=>!only||a.col===only),S0=HOURS.open,E0=HOURS.close,T=E0-S0,n=nowMin(),pc=t=>((t-S0)/T*100).toFixed(2);
+ const done=ap.filter(a=>apSt(a)==='done').length,chair=ap.filter(a=>apSt(a)==='chair').length,wait=ap.filter(a=>apSt(a)==='arr').length;
+ let h=`<div class="card rib"><div class="ribh"><h2>${only?'My day':'The day'}</h2><span class="ribs"><b>${done}</b> done</span><span class="ribs"><b>${chair}</b> in the chair</span>${wait?`<span class="ribs w"><b>${wait}</b> waiting</span>`:''}<span class="ribs"><b>${ap.length-done-chair-wait}</b> to come</span><span class="grow"></span><span class="mute" style="font-size:12.5px">Click a visit to open it</span></div><div class="ribb"><div class="ribax"><div></div><div class="ax">${Array.from({length:12},(_,i)=>`<span style="left:${(i*60/T*100).toFixed(2)}%">${t12((8+i)+':00').replace(':00','').replace(' ','')}</span>`).join('')}</div></div>`;
+ for(const r of ROOMS.filter(r=>!only||r.id===only)){
+  const L=ap.filter(a=>a.col===r.id),lunch=!(r.id==='k');
+  h+=`<div class="lane"><div class="lwho">${sav(r.sk,'s')}<div><b>${r.short}</b><span>${r.room}</span></div></div><div class="trk">${Array.from({length:11},(_,i)=>`<i class="hr" style="left:${(i*60/T*100).toFixed(2)}%"></i>`).join('')}${lunch?`<i class="ln" style="left:${pc(HOURS.lunch[0])}%;width:${(60/T*100).toFixed(2)}%"></i>`:''}`;
+  if(r.id==='k'){for(const s0 of (APP_SLOTS[TODAY]||[])){const st=toMin(s0);if(!L.some(a=>a.start<st+40&&st<a.start+a.dur)&&st>=n)h+=`<button class="rb free" data-a="slot" data-v="${TODAY}|k|${st}" style="left:${pc(st)}%;width:${(40/T*100).toFixed(2)}%" title="Open in the app · ${t12(s0)}">${I.app}</button>`}
+   if(!L.some(a=>a.start<13*60+20&&12*60+30<a.start+a.dur)&&n<13*60)h+=`<button class="rb free emg" data-a="slot" data-v="${TODAY}|k|${12*60+30}" style="left:${pc(12*60+30)}%;width:${(50/T*100).toFixed(2)}%" title="Emergency slot · 12:30 PM">${I.plus}</button>`}
+  for(const a of L){const p=pat(a.pid),st=apSt(a);h+=`<button class="rb ${apType(a)} s-${st} ${a.pid==='marta'?'me':''}" data-a="appt" data-v="${a.id}" style="left:${pc(a.start)}%;width:calc(${(a.dur/T*100).toFixed(2)}% - 3px)" title="${esc(p.name)} · ${tm(a.start)} · ${esc(apTitle(a))} · ${ST[st]}">${a.dur>=50?av(p,'xs'):''}<span>${a.dur<40?p.ini:first(p.name)}</span></button>`}
+  h+=`</div></div>`;
+ }
+ if(n>=S0&&n<=E0)h+=`<div class="ribnow" style="--x:${pc(n)}"><i>${nowTxt()}</i></div>`;
+ return h+`</div></div>`;
+}
 function todayDesk(){
  const ap=apptsOn(TODAY),act=ap.filter(a=>!['ns'].includes(apSt(a))),prod=act.reduce((s,a)=>s+apFee(a),0),goal=9800;
  const unc=ap.filter(a=>apSt(a)==='unc'),late=ap.filter(a=>apSt(a)==='late'),arr=ap.filter(a=>apSt(a)==='arr'),ready=ap.filter(a=>apSt(a)==='chair'&&a.start+a.dur-nowMin()<=15);
  const items=myOpen(),insNeed=ap.filter(a=>eligSt(a.pid)==='todo'),cx=C.appts.filter(a=>a.day===TODAY&&a.st==='cxl').length;
- let h=`<div class="hd"><div class="grow"><h1>${hello()}, Emma</h1><div class="sub">Fri, Dec 4 · ${ap.length} visits in 3 rooms${cx?` · ${cx} cancelled`:''} · huddle at 7:45 AM</div></div><div class="duty"><span class="stack">${ROOMS.map(r=>sav(r.sk,'s')).join('')}</span>On duty</div>${unc.length&&!fx().remind?btn('remind-all',`Remind ${unc.length+C.appts.filter(a=>dayOf(a.day).date>4&&apSt(a)==='unc').length} unconfirmed`,{c:'sec',ic:'send'}):''}${btn('go','Open schedule',{v:'schedule'})}</div>`;
- h+=`<div class="kpis">
+ let h=`<div class="hd"><div class="grow"><h1>${hello()}, Emma</h1><div class="sub">Fri, Dec 4 · ${ap.length} visits in 3 rooms${cx?` · ${cx} cancelled`:''} · huddle at 7:45 AM</div></div>${unc.length&&!fx().remind?btn('remind-all',`Remind ${unc.length+C.appts.filter(a=>dayOf(a.day).date>4&&apSt(a)==='unc').length} unconfirmed`,{c:'sec',ic:'send'}):''}${btn('go','Open schedule',{v:'schedule',c:'sec',ic:'cal'})}</div>`;
+ h+=dayRibbon();
+ h+=`<div class="kpis" style="margin-top:16px">
   <div class="card kpi"><div class="l">Scheduled production</div><div class="v">${fmt(prod)}<small>of ${fmt(goal)}</small></div><div class="bar"><i style="width:${Math.min(100,prod/goal*100)}%"></i></div></div>
   <div class="card kpi"><div class="l">Confirmed</div><div class="v">${ap.filter(a=>!['unc','late'].includes(apSt(a))).length}<small>of ${ap.length}</small></div><div class="d">${unc.length?unc.length+' still unconfirmed':'everyone confirmed'}</div></div>
   <div class="card kpi"><div class="l">Open requests</div><div class="v">${items.length}</div><div class="d">${items.filter(x=>x.ch==='app').length} from the patient app</div></div>
   <div class="card kpi"><div class="l">Collected today</div><div class="v">${fmt(collected())}</div><div class="d">${C.pays.filter(x=>x.day===TODAY&&x.amt>0).length} payments</div></div>
   <div class="card kpi"><div class="l">Insurance to check</div><div class="v">${insNeed.length}</div><div class="d">${insNeed.length?'before they arrive':'all verified'}</div></div></div>`;
- const att=[];
- late.forEach(a=>{const p=pat(a.pid);att.push(`<button class="it" data-a="appt" data-v="${a.id}">${av(p,'',bdg('clock','r'))}<div class="grow"><div class="t">${p.name} is not here yet</div><div class="s">${tm(a.start)} · ${apTitle(a)} · ${nowMin()-a.start} min late${a.pid==='marta'&&P.late?' · told us in the app':''}</div></div><span class="btn sm sec">Call or mark no-show</span></button>`)});
- arr.forEach(a=>{const p=pat(a.pid);att.push(`<button class="it" data-a="appt" data-v="${a.id}">${av(p,'',bdg('door','g'))}<div class="grow"><div class="t">${p.name} is in the waiting room</div><div class="s">${room(a.col).room} · ${room(a.col).short}</div></div><span class="btn sm">Seat</span></button>`)});
- ready.forEach(a=>{const p=pat(a.pid);att.push(`<button class="it" data-a="checkout" data-v="${a.id}">${av(p,'',bdg('card','b'))}<div class="grow"><div class="t">${p.name} finishes at ${tm(a.start+a.dur)}</div><div class="s">${apTitle(a)} · ready to check out</div></div><span class="btn sm sec">Check out</span></button>`)});
- unc.forEach(a=>{const p=pat(a.pid);att.push(`<button class="it" data-a="appt" data-v="${a.id}">${av(p,'',bdg('clock','a'))}<div class="grow"><div class="t">${p.name} · ${tm(a.start)}</div><div class="s">Unconfirmed · ${apTitle(a)} with ${room(a.col).short}</div></div><span class="btn sm sec">${a.pid==='marta'?'Open':'Confirm'}</span></button>`)});
- labRisk().forEach(l=>att.push(`<button class="it" data-a="labcase" data-v="${l.id}"><span class="ico r">${I.lab}</span><div class="grow"><div class="t">Lab case ${l.id} at risk</div><div class="s">${pat(l.pid).name} · due ${l.due}, seat ${dayTxt(l.seat)}</div></div></button>`));
- items.slice(0,6).forEach(x=>{const p=pat(x.pid);att.push(`<button class="it" data-a="openmsg" data-v="${x.id}">${p.lead||x.pid?av(p,'',bdg(chIcon(x.ch),x.tag==='r'?'r':x.ch==='app'?'b':'')):''}<div class="grow"><div class="t">${p.name} · ${x.kind}</div><div class="s">${esc(x.title)}</div></div><span class="soft">${x.time}</span></button>`)});
- h+=`<div class="grid2"><div class="card list"><div class="secH"><h2>Needs attention</h2>${tag(att.length)}</div>${att.join('')||`<div class="pad">${empty('All clear','Nothing waits for you right now.')}</div>`}</div>`;
- h+=`<div>${flowNow()}<div class="card list" style="margin-top:16px"><div class="secH"><h2>Signals from the app</h2></div>
+ const G=[[],[],[]];
+ late.forEach(a=>{const p=pat(a.pid);G[0].push(`<button class="it" data-a="appt" data-v="${a.id}">${av(p,'',bdg('clock','r'))}<div class="grow"><div class="t">${p.name} is not here yet</div><div class="s">${tm(a.start)} · ${apTitle(a)} · ${nowMin()-a.start} min late${a.pid==='marta'&&P.late?' · told us in the app':''}</div></div><span class="btn sm sec">Call or mark no-show</span></button>`)});
+ arr.forEach(a=>{const p=pat(a.pid);G[0].push(`<button class="it" data-a="appt" data-v="${a.id}">${av(p,'',bdg('door','g'))}<div class="grow"><div class="t">${p.name} is in the waiting room</div><div class="s">${room(a.col).room} · ${room(a.col).short}</div></div><span class="btn sm">Seat</span></button>`)});
+ ready.forEach(a=>{const p=pat(a.pid);G[0].push(`<button class="it" data-a="checkout" data-v="${a.id}">${av(p,'',bdg('card','b'))}<div class="grow"><div class="t">${p.name} finishes at ${tm(a.start+a.dur)}</div><div class="s">${apTitle(a)} · ready to check out</div></div><span class="btn sm sec">Check out</span></button>`)});
+ unc.forEach(a=>{const p=pat(a.pid);G[1].push(`<button class="it" data-a="appt" data-v="${a.id}">${av(p,'',bdg('clock','a'))}<div class="grow"><div class="t">${p.name} · ${tm(a.start)}</div><div class="s">Unconfirmed · ${apTitle(a)} with ${room(a.col).short}</div></div><span class="btn sm sec">${a.pid==='marta'?'Open':'Confirm'}</span></button>`)});
+ labRisk().forEach(l=>G[1].push(`<button class="it" data-a="labcase" data-v="${l.id}">${av(pat(l.pid),'',bdg('lab','r'))}<div class="grow"><div class="t">Lab case ${l.id} at risk</div><div class="s">${pat(l.pid).name} · due ${l.due}, seat ${dayTxt(l.seat)}</div></div></button>`));
+ items.slice(0,6).forEach(x=>{const p=pat(x.pid);G[2].push(`<button class="it" data-a="openmsg" data-v="${x.id}">${av(p,'',bdg(chIcon(x.ch),x.tag==='r'?'r':x.ch==='app'?'b':''))}<div class="grow"><div class="t">${p.name} · ${x.kind}</div><div class="s">${esc(x.title)}</div></div><span class="soft">${x.time}</span></button>`)});
+ const tot=G[0].length+G[1].length+G[2].length,grp=(t,L)=>L.length?`<div class="grp">${t}<i>${L.length}</i></div>${L.join('')}`:'';
+ h+=`<div class="grid2"><div class="card list"><div class="secH"><h2>Needs attention</h2>${tag(tot)}</div>${grp('In the clinic now',G[0])+grp('Before they arrive',G[1])+grp('Requests',G[2])||`<div class="pad">${empty('All clear','Nothing waits for you right now.')}</div>`}</div>`;
+ h+=`<div>${nextArrivals()}<div class="card list" style="margin-top:16px"><div class="secH"><h2>Signals from the app</h2></div>
   <button class="it" data-a="pat" data-v="marta">${av(MARTA,'',bdg('app','b'))}<div class="grow"><div class="t">Marta Ellis watched "What if I wait" to 2 years</div><div class="s">${mPhase()==='before'?'Then opened her visit but did not confirm. A short call usually closes it.':'Then confirmed the filling. Good moment to talk about the crown in January.'}</div></div></button>
   <button class="it" data-a="pat" data-v="dgarcia">${av(pat('dgarcia'),'',bdg('eye','b'))}<div class="grow"><div class="t">Diego Garcia viewed the crown price 3 times</div><div class="s">Plan presented 6 days ago, not accepted yet</div></div></button>
   <div class="it"><span class="ico g">${I.check}</span><div class="grow"><div class="t">71% of today's patients confirmed in the app</div><div class="s">the rest by text reminder</div></div></div></div>
   <div class="card pad" style="margin-top:16px"><h2>Huddle notes</h2><div class="mute" style="margin-top:8px;line-height:1.6">Room 3: Marta Ellis is anxious about pain, go slow and explain each step. Isaac Cohen takes a blood thinner. Room 2: Carlos Rivera crown prep, lab pickup at 4 PM. Emergency slot at 12:30 PM in Room 3 ${apptsOn(TODAY).some(a=>a.col==='k'&&a.start===12*60+30)?'is booked':'is still open'}.</div></div></div></div>`;
  return h;
 }
-function flowNow(){
- const ap=apptsOn(TODAY),n=nowMin();
- const rows=ROOMS.map(r=>{const L=ap.filter(a=>a.col===r.id);const cur=L.find(a=>['chair'].includes(apSt(a)));const nx=L.find(a=>a.start>=n&&!['done','ns','chair'].includes(apSt(a)));
-  return `<div class="fr">${sav(r.sk)}<div class="grow"><b>${r.room}</b><div class="s">${cur?`${pat(cur.pid).name} · until ${tm(cur.start+cur.dur)}`:'<span class="soft">Free now</span>'}</div></div><div class="nx">${nx?`Next ${tm(nx.start)}<br><b>${pat(nx.pid).name}</b> ${stTag(apSt(nx))}`:'<span class="soft">No more today</span>'}</div></div>`}).join('');
- const wait=ap.filter(a=>apSt(a)==='arr');
- return `<div class="card"><div class="secH"><h2>Right now · ${nowTxt()}</h2>${wait.length?tag(wait.length+' waiting','g'):''}</div>${rows}${wait.length?`<div class="fr"><span class="ico g">${I.door}</span><div class="grow"><b>Waiting room</b><div class="s">${wait.map(a=>pat(a.pid).name).join(', ')}</div></div></div>`:''}</div>`;
-}
 function todayDoc(){
  const ap=apptsOn(TODAY).filter(a=>a.col==='k'),uns=unsigned(),qs=inboxItems().filter(x=>!x.isDone&&x.to==='koval'),pres=C.tp.filter(t=>t.stage==='pres');
  let h=`<div class="hd"><div class="grow"><h1>${hello()}, Dr. Koval</h1><div class="sub">Room 3 · ${ap.length} patients today · ${fmt(ap.reduce((s,a)=>s+apFee(a),0))} scheduled</div></div>${btn('godate','My schedule',{v:TODAY,c:'sec'})}</div>`;
- h+=`<div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="card kpi"><div class="l">Patients today</div><div class="v">${ap.filter(a=>apSt(a)==='done').length}<small>of ${ap.length} done</small></div></div><div class="card kpi"><div class="l">Notes to sign</div><div class="v">${uns.length}</div><div class="d">${uns.length?'sign before you leave':'all signed'}</div></div><div class="card kpi"><div class="l">Questions for you</div><div class="v">${qs.length}</div><div class="d">from patients</div></div><div class="card kpi"><div class="l">Plans waiting for an answer</div><div class="v">${pres.length}</div><div class="d">${fmt(pres.reduce((s,t)=>s+tpTotal(t),0))} presented</div></div></div>`;
+ h+=dayRibbon('k');
+ h+=`<div class="kpis" style="margin-top:16px"><div class="card kpi"><div class="l">Patients today</div><div class="v">${ap.filter(a=>apSt(a)==='done').length}<small>of ${ap.length} done</small></div></div><div class="card kpi"><div class="l">Notes to sign</div><div class="v">${uns.length}</div><div class="d">${uns.length?'sign before you leave':'all signed'}</div></div><div class="card kpi"><div class="l">Questions for you</div><div class="v">${qs.length}</div><div class="d">from patients</div></div><div class="card kpi"><div class="l">Plans waiting for an answer</div><div class="v">${pres.length}</div><div class="d">${fmt(pres.reduce((s,t)=>s+tpTotal(t),0))} presented</div></div></div>`;
  h+=`<div class="grid2"><div class="card list"><div class="secH"><h2>My patients</h2></div>${ap.map(a=>{const p=pat(a.pid),s=apSt(a),n=C.notes[a.id];return `<div class="it dr"><span class="tm0">${tm(a.start)}</span>${av(p,'s')}<div class="grow"><div class="t">${p.name}${(p.alerts||[]).length?' '+tag(p.alerts[0],'r'):''}</div><div class="s">${apTitle(a)} · ${a.dur} min${a.pid==='marta'?' · watched "What if I wait" in the app':''}</div></div>${stTag(s)}${s==='done'||s==='chair'?btn('note',n&&n.signed?'Note signed':'Write note',{v:a.id,c:'sm '+(n&&n.signed?'sec':''),ic:n&&n.signed?'check':'note'}):btn('pat',`Chart`,{v:a.pid,c:'sm sec'})}</div>`}).join('')}</div>`;
  h+=`<div><div class="card list"><div class="secH"><h2>Questions for you</h2>${tag(qs.length)}</div>${qs.map(x=>{const p=pat(x.pid);return `<button class="it" data-a="openmsg" data-v="${x.id}"><span class="ico ${x.ch==='app'?'b':'a'}">${I[chIcon(x.ch)]}</span><div class="grow"><div class="t">${p.name}</div><div class="s">${esc(x.title)}</div></div></button>`}).join('')||`<div class="pad">${empty('No questions','Patients wait less than 2 hours for an answer.')}</div>`}</div>`;
  h+=`<div class="card list" style="margin-top:16px"><div class="secH"><h2>To review</h2></div>
@@ -78,11 +105,12 @@ function schedule(){
  let h=`<div class="sch"><div class="schh"><div class="days">${DAYS.map(d=>`<button class="${d.id===id?'on':''} ${d.id===mid?'mt':''}" data-a="day" data-v="${d.id}">${d.id===TODAY?'Today':d.d+' '+d.n.split(' ')[1]}</button>`).join('')}</div><div class="grow"></div>
   ${seg('prov',C.prov||'',[['','All rooms'],['h','Sofia'],['m','Dr. Miller'],['k','Dr. Koval']])}
   <span class="mute" style="font-size:12.5px">${ap.length} visits · ${fmt(ap.filter(a=>apSt(a)!=='ns').reduce((s,a)=>s+apFee(a),0))}${cx.length?` · ${cx.length} cancelled`:''}</span></div>`;
- h+=`<div class="cal" id="cal" style="--cols:${cols.length}"><div class="calh"><div></div>${cols.map(r=>`<div>${sav(r.sk)}<div><b>${r.who}</b><span>${r.room} · ${r.role}</span></div></div>`).join('')}</div><div class="calb"><div class="hrs">${Array.from({length:11},(_,i)=>`<div>${t12((8+i)+':00').replace(':00','')}</div>`).join('')}</div>`;
+ h+=`<div class="cal" id="cal" style="--cols:${cols.length}"><div class="calh"><div></div>${cols.map(r=>{const L=ap.filter(a=>a.col===r.id),bk=L.reduce((s,a)=>s+a.dur,0),tot=(HOURS.close-HOURS.open)-(r.id==='k'&&id===TODAY?0:60),pct=Math.round(bk/tot*100);return `<div><span class="ring" style="--p:${pct}" title="${pct}% of the day is booked">${sav(r.sk)}</span><div><b>${r.who}</b><span>${r.room} · ${L.length} visits · ${pct}% booked</span></div></div>`}).join('')}</div><div class="calb"><div class="hrs">${Array.from({length:11},(_,i)=>`<div>${t12((8+i)+':00').replace(':00','')}</div>`).join('')}</div>`;
  const n=nowMin(),past=dayOf(id).date<4;
  for(const r of cols){
   const lunch=!(r.id==='k'&&id===TODAY);
   h+=`<div class="colm" style="height:${(E0-S0)*PX}px">${lunch?`<div class="lunch" style="top:${(HOURS.lunch[0]-S0)*PX}px;height:${60*PX}px">Lunch</div>`:''}`;
+  if(past||id===TODAY&&n>S0)h+=`<div class="pastt" style="height:${past?(E0-S0)*PX:Math.min(E0-S0,n-S0)*PX}px"></div>`;
   /* free time you can book */
   if(!past)for(const [s,e] of gaps(id,r.id,30)){const s2=id===TODAY?Math.max(s,Math.ceil(n/10)*10):s;if(e-s2<30)continue;h+=`<button class="gap" data-a="slot" data-v="${id}|${r.id}|${s2}" style="top:${(s2-S0)*PX+2}px;height:${(e-s2)*PX-4}px"><span>${I.plus}Book ${tm(s2)}</span></button>`}
   if(r.id==='k'){const mine=ap.filter(a=>a.col==='k');for(const s of (APP_SLOTS[id]||[])){const st=toMin(s);if(!mine.some(a=>a.start<st+40&&st<a.start+a.dur)&&!(id===TODAY&&st<n))h+=`<div class="ap free" style="top:${(st-S0)*PX+2}px;height:${40*PX-4}px">${I.app} Open in the app · ${t12(s)}</div>`}}
@@ -103,7 +131,8 @@ function schedule(){
 function apptPanel(aid){
  const a=apptById(aid);if(!a)return '';
  const p=pat(a.pid),st=apSt(a),r=room(a.col),m=a.pid==='marta',lines=codesOf(a).map(c=>[c,a.tooth]),E=estimate(a.pid,lines),ins=sum(E,'ins'),you=sum(E,'you');
- let h=`<button class="x" data-a="close">${I.x}</button><div class="pnh"><div class="row">${av(p)}<div><h2>${p.name}</h2><div class="mute" style="font-size:12.5px">${p.phone} · ${p.app?'uses the app':'texts only'}</div></div></div><div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap">${stTag(st)}${m&&P.late&&mPhase()==='day'?`<i class="st late">+${P.late} min late</i>`:''}${(p.alerts||[]).map(x=>tag(x,'r')).join('')}</div></div><div class="pnb">`;
+ let h=`<button class="x" data-a="close">${I.x}</button><div class="pnh"><div class="row">${av(p)}<div><h2>${p.name}</h2><div class="mute" style="font-size:12.5px">${p.phone} · ${p.app?'uses the app':'texts only'}</div></div></div><div class="row" style="gap:6px;margin-top:12px;flex-wrap:wrap">${stTag(st)}${m&&P.late&&mPhase()==='day'?`<i class="st late">+${P.late} min late</i>`:''}${(p.alerts||[]).map(x=>tag(x,'r')).join('')}</div></div><div class="pnb">${visitPath(a)}`;
+ if(a.tooth)h+=`<div class="mm flat">${archFor(a.pid,a.tooth,72)}<div class="grow"><b>Tooth ${a.tooth}</b><div class="mute" style="font-size:12.5px;text-transform:capitalize">${TNAME(a.tooth)}</div></div></div>`;
  h+=kv('When',`${dayTxt(a.day)} · ${tm(a.start)}, ${a.dur} min`)+kv('Where',`${r.room} · ${r.who}`)+kv('Procedure',`${codesOf(a).join(', ')} · ${apTitle(a)}`)+kv('Fee',fmt(sum(E,'fee')))+kv('Insurance',`${planOf(a.pid)} ${eligSt(a.pid)==='ok'?tag('Verified','g'):eligSt(a.pid)==='todo'?`<button class="lnk" data-a="elig" data-v="${a.pid}">Check</button>`:eligSt(a.pid)==='inactive'?tag('Inactive','r'):''}`)+kv('Patient pays',`<b>${fmt(you)}</b>${ins?` <span class="mute">· insurance ${fmt(ins)}</span>`:''}`);
  if(a.src)h+=kv('Booked',a.src==='app'?'In the app':a.src==='desk'?'Front desk':a.src);
  if(m){h+=`<div class="card pad soft0" style="margin-top:16px"><h3>Before she sits down</h3><div class="mute" style="margin-top:6px;line-height:1.55">Anxious about pain: numb first and explain each step. She watched "What if I wait" in the app, so she knows why the filling matters. ${P.ins&&eligSt('marta')!=='ok'?'Insurance added in the app, not checked yet.':''}</div></div>`}
