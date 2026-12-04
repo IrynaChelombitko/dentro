@@ -303,3 +303,22 @@ main{background:#F8FAFC;box-shadow:0 0 0 1px rgba(14,32,64,.06),0 8px 24px rgba(
 .hab em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
 .hab .ok{color:#158049;font-weight:600}.hab .ok i{background:var(--green);color:#fff}.hab .ok i::before{display:none}
 @media (prefers-reduced-motion:reduce){.cday.full .tooth img,.spk{animation:none}}
+
+/* day strip, larger and easier to read from a standing desk */
+.ribh{padding:18px 22px 8px}.ribh h2{font-size:19px}.ribs{font-size:14px}
+.ribb{padding:6px 22px 20px}
+.ribax{height:28px}.ribax .ax span{font:600 12.5px system-ui;color:#6B7A90;top:5px}
+.lane{height:66px}.lane .lwho b{font-size:14.5px}.lane .lwho span{font-size:12.5px}
+.trk{height:54px;border-radius:13px}
+.rb{top:4px;bottom:4px;padding:0 9px;gap:8px;border-radius:10px;border-left-width:4px}
+.rb span.av{flex:0 0 26px;width:26px;height:26px}
+.rb .rbn{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.rb .rbn b{font:650 13px system-ui;overflow:hidden;text-overflow:ellipsis}
+.rb .rbn i{font:500 11.5px system-ui;font-style:normal;color:#55657C;font-variant-numeric:tabular-nums}
+.rb.free svg{width:16px;height:16px}
+.ribnow{top:34px;bottom:18px;left:calc(172px + (100% - 194px) * var(--x) / 100);border-left-width:2.5px}
+.ribnow i{top:-24px;font:650 12px system-ui;padding:3px 8px;border-radius:7px}
+@media (max-width:1180px){.ribnow{left:calc(66px + (100% - 88px) * var(--x) / 100)}}
+.rb.v{flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:0 2px;border-left-width:3px}
+.rb.v span.av{flex:0 0 22px;width:22px;height:22px}
+.rb.v .rbn{align-items:center;max-width:100%}.rb.v .rbn i{display:none}.rb.v .rbn b{font-size:11.5px;font-weight:600;max-width:100%}
