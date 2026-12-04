@@ -424,7 +424,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 {
 const A='assets/';
-const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
+const IMG={map:A+'map.webp',checkup:A+'checkup.webp',tooth:A+'tooth.webp',wA:A+'wait-a.webp',wB:A+'wait-b.webp',wC:A+'wait-c.webp',t36f:A+'tooth36-filled.webp',t46:A+'tooth46.webp',chart:A+'chart-a.webp',smNow:A+'smile-now-a.webp',smMid:A+'smile-mid-a.webp',smAfter:A+'smile-after-a.webp',molarA:A+'molar-a.webp',molarB:A+'molar-b.webp',preA:A+'premolar-a.webp',preB:A+'premolar-b.webp'};
 const CK='<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC={
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
@@ -542,6 +542,8 @@ function waitView(){
  let h=SB()+`<button class="ibtn back lg" data-a="waitOff" aria-label="Back">${IC.back}</button><div class="ttl" style="top:110px"><div class="t34">Tooth 19</div><div class="t15">What happens if you wait</div></div>`;
  h+=`<i class="shadow" style="left:32px;top:432px;width:210px;height:44px"></i>`;
  h+=img(IMG.tooth,H.l,H.t,H.w,H.h);
+ /* three rendered stages of the same tooth fade in over the months */
+ h+=[IMG.wA,IMG.wB,IMG.wC].map((u,i)=>`<i class="x" id="wI${i+1}" style="background-image:url(${u});left:${H.l}px;top:${H.t}px;width:${H.w}px;height:${H.h}px;opacity:0"></i>`).join('');
  h+=`<svg class="dsv" viewBox="0 0 540 760" style="left:${H.l}px;top:${H.t}px;width:${H.w}px;height:${H.h}px"><defs>
 <radialGradient id="gDk"><stop offset="0" stop-color="#3A1810" stop-opacity=".95"/><stop offset=".6" stop-color="#6E3020" stop-opacity=".6"/><stop offset="1" stop-color="#8A4030" stop-opacity="0"/></radialGradient>
 <radialGradient id="gPu"><stop offset="0" stop-color="#FF1F45" stop-opacity=".95"/><stop offset=".55" stop-color="#E8203F" stop-opacity=".55"/><stop offset="1" stop-color="#E8203F" stop-opacity="0"/></radialGradient>
@@ -574,9 +576,8 @@ function wUpdate(m){
  document.querySelectorAll('.wlb button').forEach(b=>b.classList.toggle('on',+b.dataset.v===S.wait));
  /* decay grows from the spot on the crown down toward the pulp */
  const k=Math.min(1,f*1.6),front=112+(330-112)*k,cx=309+(274-309)*k,cy=(100+front)/2,ry=(front-100)/2+16,rx=18+34*k;
- const dk=$('wDk');dk.setAttribute('cx',cx);dk.setAttribute('cy',cy);dk.setAttribute('rx',rx);dk.setAttribute('ry',ry);dk.setAttribute('opacity',.45+.45*k);
- $('wPuE').setAttribute('opacity',Math.max(0,Math.min(1,(wM-9)/6))*.8);
- $('wAb').setAttribute('opacity',Math.max(0,Math.min(1,(wM-17)/5))*.9);
+ const cl=v=>Math.max(0,Math.min(1,v));$('wDk').setAttribute('opacity',0);
+ $('wI1').style.opacity=cl((wM-.5)/3.5);$('wI2').style.opacity=cl((wM-6)/4);$('wI3').style.opacity=cl((wM-14)/4);
  const H=WH,sc=H.w/540,fx=H.l+cx*sc,fy=H.t+(front-6)*sc;
  $('wLd').setAttribute('d',`M${fx} ${fy} L250 270 L258 270`);$('wLc').setAttribute('cx',fx);$('wLc').setAttribute('cy',fy);
 }
