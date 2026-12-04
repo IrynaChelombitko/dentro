@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Inside Dental screens</title>
+<style>body{font:14px system-ui;margin:20px;background:#eef1f5}img{height:260px;margin:6px;border-radius:8px;cursor:pointer}</style>
+<p>Screens for mockups. Click one to copy it as PNG.</p><div id="g"></div><pre id="o"></pre>
+<script>
+const L='home_before tooth19 wait_1yr teeth lock plan home_day tooth30_crown chat home_after pay xray crm_today crm_inbox crm_chart crm_schedule'.split(' ');
+async function cp(n){const im=new Image();im.src=n+'.jpg';await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+ const b=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);document.getElementById('o').textContent='copied '+n+' '+c.width+'x'+c.height;return 'copied '+n}
+window.cp=cp;for(const n of L){const i=new Image();i.src=n+'.jpg';i.title=n;i.onclick=()=>cp(n);document.getElementById('g').append(i)}
+</script>
