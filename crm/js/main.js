@@ -51,7 +51,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.id==='q'){const b=document.querySelector('#sres button');if(b)b.click()}
 });
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')modal('')});
-addEventListener('storage',e=>{if(e.key===SKEY)onApp();if(e.key===CKEY&&e.newValue){try{const o=JSON.parse(e.newValue);if(o.v===3){const keep={view:C.view,sel:C.sel,pid:C.pid,ptab:C.ptab,date:C.date,role:C.role,f:C.f,ch:C.ch};C={...C0(),...o,...keep};render()}}catch(err){}}});
+addEventListener('storage',e=>{if(e.key===SKEY)onApp();if(e.key===CKEY&&e.newValue){try{const o=JSON.parse(e.newValue);if(o.v===4){const keep={view:C.view,sel:C.sel,pid:C.pid,ptab:C.ptab,date:C.date,role:C.role,f:C.f,ch:C.ch};C={...C0(),...o,...keep};render()}}catch(err){}}});
 /* track what has been seen, for the scenarios */
 const _render=render;render=function(){C.seen=C.seen||{};const k=C.view;C.seen[k]=1;if(['today','billing'].includes(k))C.seen[k+':'+C.role]=1;if(k==='schedule')C.seen['schedule:'+C.date]=1;if(k==='inbox'&&C.sel)C.seen['ib:'+C.sel]=1;if(k==='patient')C.seen[`pt:${C.pid}:${C.ptab}`]=1;_render()};
 const _openModal=openModal;openModal=function(fn,wide){(C.seen=C.seen||{})['m:'+fn.name]=1;_openModal(fn,wide);guide()};

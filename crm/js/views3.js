@@ -97,17 +97,22 @@ function labPanel(id){
  return h+btn('pat','Open patient',{v:l.pid,c:'sec'})+`</div>`;
 }
 /* ---------- reports ---------- */
-function bars(vals,labels,goal,col){
- const W=560,H=200,mx=Math.max(...vals,goal||0)*1.1,bw=W/vals.length;
- return `<svg viewBox="0 0 ${W} ${H+24}">${goal?`<line x1="0" x2="${W}" y1="${H-goal/mx*H}" y2="${H-goal/mx*H}" stroke="#D93A52" stroke-dasharray="4 4"/>`:''}${vals.map((v,i)=>`<rect x="${i*bw+bw*.22}" y="${H-v/mx*H}" width="${bw*.56}" height="${v/mx*H}" rx="5" fill="${i===vals.length-1?'#1E252C':col||'#C9D3DB'}"/><text x="${i*bw+bw/2}" y="${H+17}" text-anchor="middle" font-size="12" fill="#8A949F" font-family="system-ui">${labels[i]}</text>`).join('')}</svg>`;
+function bars(vals,labels,goal,col,f,W){
+ f=f||(v=>v);W=W||480;const H=184,T=28,mx=Math.max(...vals,goal||0)*1.12,bw=W/vals.length,bwid=Math.min(bw*.58,96),y=v=>T+H-v/mx*H,last=vals.length-1;
+ let s=`<svg viewBox="0 0 ${W} ${T+H+28}" font-family="system-ui" style="font-variant-numeric:tabular-nums">`;
+ for(let k=1;k<=3;k++){const g=T+H-H*k/4;s+=`<line x1="0" x2="${W}" y1="${g}" y2="${g}" stroke="#EEF2F7"/>`}
+ s+=`<line x1="0" x2="${W}" y1="${T+H}" y2="${T+H}" stroke="#D9E0EA"/>`;
+ if(goal)s+=`<line x1="0" x2="${W}" y1="${y(goal)}" y2="${y(goal)}" stroke="#D93A52" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+ s+=vals.map((v,i)=>{const x=i*bw+(bw-bwid)/2,on=i===last;return `<rect x="${x}" y="${y(v)}" width="${bwid}" height="${T+H-y(v)}" rx="6" fill="${on?'#1E252C':col||'#C9D3DB'}"/><text x="${x+bwid/2}" y="${y(v)-8}" text-anchor="middle" font-size="13" font-weight="${on?650:500}" fill="${on?'#0E1B2E':'#5B6B80'}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${f(v)}</text><text x="${x+bwid/2}" y="${T+H+20}" text-anchor="middle" font-size="12" fill="${on?'#0E1B2E':'#8A949F'}" font-weight="${on?600:400}">${labels[i]}</text>`}).join('');
+ return s+'</svg>';
 }
 function reports(){
  const ap=apptsOn(TODAY),done=ap.filter(a=>apSt(a)==='done'),ns=C.appts.filter(a=>['d3','d4'].includes(a.day)&&a.st==='ns').length,cx=C.appts.filter(a=>a.day===TODAY&&a.st==='cxl').length;
  let h=`<div class="hd"><div class="grow"><h1>Reports</h1><div class="sub">Today live, November for the trend</div></div></div>`;
  h+=`<div class="kpis"><div class="card kpi"><div class="l">Production today</div><div class="v">${fmt(done.reduce((s,a)=>s+apFee(a),0))}</div><div class="d">done so far of ${fmt(ap.reduce((s,a)=>s+apFee(a),0))}</div></div><div class="card kpi"><div class="l">Collected today</div><div class="v">${fmt(collected())}</div><div class="d">patients · insurance posted ${fmt(C.claims.filter(c=>c.st==='paid'&&c.paidOn==='Today').reduce((s,c)=>s+c.paid,0))}</div></div><div class="card kpi"><div class="l">No-shows, 2 days</div><div class="v">${ns}</div><div class="d">${cx} cancelled today</div></div><div class="card kpi"><div class="l">Patients using the app</div><div class="v">71%</div><div class="d">412 of 580 active</div></div><div class="card kpi"><div class="l">Hygiene recall</div><div class="v">83%</div><div class="d">booked within 6 months</div></div></div>`;
- h+=`<div class="grid2"><div class="card pad chart"><h2>Production by week</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">Thousands of dollars · dashed line: weekly goal</div>${bars([38.2,41.5,44.1,39.8,47.3,45.9],['Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30'],43.75)}</div>`;
- h+=`<div class="card pad chart"><h2>Confirmed in the app</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">Share of confirmed visits, %</div>${bars([22,38,51,63,71],['Aug','Sep','Oct','Nov','Dec'],0,'#B9D3EC')}</div></div>`;
- h+=`<div class="grid2"><div class="card pad chart"><h2>No-show rate</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">% of booked visits</div>${bars([6.1,5.4,4.2,3.3,2.8],['Aug','Sep','Oct','Nov','Dec'],0,'#F3C3CC')}</div><div class="card pad chart"><h2>Case acceptance</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">%, app users vs texts only</div>${bars([78,41],['App users','Texts only'],0,'#C9D3DB')}</div></div>`;
+ h+=`<div class="grid2"><div class="card pad chart"><h2>Production by week</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">Thousands of dollars, last 6 weeks · <span style="color:#D93A52">- - goal $43.8k</span></div>${bars([38.2,41.5,44.1,39.8,47.3,45.9],['Oct 26','Nov 2','Nov 9','Nov 16','Nov 23','Nov 30'],43.75,0,v=>'$'+v.toFixed(1)+'k',680)}</div>`;
+ h+=`<div class="card pad chart"><h2>Confirmed in the app</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">Share of confirmed visits, %</div>${bars([22,38,51,63,71],['Aug','Sep','Oct','Nov','Dec'],0,'#B9D3EC',v=>v+'%')}</div></div>`;
+ h+=`<div class="grid2"><div class="card pad chart"><h2>No-show rate</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">% of booked visits</div>${bars([6.1,5.4,4.2,3.3,2.8],['Aug','Sep','Oct','Nov','Dec'],0,'#F3C3CC',v=>v+'%',680)}</div><div class="card pad chart"><h2>Case acceptance</h2><div class="mute" style="font-size:12.5px;margin:4px 0 12px">%, app users vs texts only</div>${bars([78,41],['App users','Texts only'],0,'#C9D3DB',v=>v+'%')}</div></div>`;
  return h;
 }
 /* ---------- settings ---------- */

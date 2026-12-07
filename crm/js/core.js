@@ -114,10 +114,12 @@ function seedMsgs(){
  M.lgray=[{from:'us',t:'Sorry we missed your call! This is Inside Dental in DUMBO. How can we help? You can also book at insidedental.app',at:'7:59 AM',ch:'text',auto:1,by:'Auto text-back'},{from:'them',t:'Hi, I need cleanings for me and my son, he is 9. Do you take Atlas Smiles?',at:'8:03 AM',ch:'text'}];
  return M}
 function C0(){return {
- v:3,view:'today',role:'desk',sel:null,pid:'marta',ptab:'overview',date:TODAY,f:'open',ch:'all',mine:false,tooth:19,ai:true,clk:null,pf:'all',bt:'elig',rt:'due',st:'practice',lt:'all',
+ v:4,view:'today',role:'desk',sel:null,pid:'marta',ptab:'overview',date:TODAY,f:'open',ch:'all',mine:false,tooth:19,ai:true,clk:null,pf:'all',bt:'elig',rt:'due',st:'practice',lt:'all',
  seated:{},appts:seedAppts(),pats:{},newPats:[],ib:{},ibx:[],claims:seedClaims(),pays:[],elig:seedElig(),lab:seedLab(),notes:{},tp:seedPlans(),wait:seedWait(),recall:{},
  set:SET0(),log:[],notif:[],msgs:seedMsgs(),pend:[],flow:null,fx:{},seq:900,xr:{},calls:[],led:{},refund:null,pred:null,closed:false,pre:{}}}
-function loadC(){try{const o=JSON.parse(localStorage.getItem(CKEY)||'null');if(o&&o.v===3){C={...C0(),...o};return}}catch(e){}C=C0()}
+function loadC(){try{const o=JSON.parse(localStorage.getItem(CKEY)||'null');if(o&&o.v===4){C={...C0(),...o};return}}catch(e){}C=C0();seedPays()}
+/* visits already closed this morning, so the day opens with real money in the drawer */
+function seedPays(){for(const [pid,at] of [['rpatel','8:58 AM'],['hschultz','10:04 AM'],['ohaddad','10:22 AM']]){const a=C.appts.find(x=>x.pid===pid&&x.day===TODAY);if(!a)continue;const p=pat(pid),you=sum(estimate(pid,codesOf(a).map(c=>[c,a.tooth])),'you');if(!you)continue;(C.led[pid]=C.led[pid]||[]).push({d:'Today',t:apTitle(a)+', your part',amt:you},{d:'Today',t:'Payment, '+p.card,amt:-you,k:'pay'});C.pays.push({pid,amt:you,m:p.card,for:apTitle(a),appt:a.id,day:TODAY,at})}}
 const saveC=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch(e){}};
 const nid=p=>(p||'x')+(++C.seq);
 
